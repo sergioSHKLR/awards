@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ribbon QC</title>
+<style>
+  body { font-family: system-ui, sans-serif; background:#f8f9fa; margin:16px; }
+  .controls { margin-bottom:12px; }
+  .controls select, .controls button { margin-right:8px; padding:4px 8px; }
+  table { width:100%; border-collapse:collapse; background:white; font-size:0.75rem; }
+  th, td { border:1px solid #ddd; padding:4px; vertical-align:middle; }
+  th { background:#f1f3f5; position:sticky; top:0; }
+  .num { font-weight:600; text-align:right; }
+  .ribbon svg { width:140px; height:auto; display:block; }
+  .ref img { height:28px; cursor:pointer; }
+  .wiki { font-size:0.7rem; }
+  .wiki a { color:#0366d6; }
+  .modal { display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,.5); }
+  .modal-content { background:#fff; margin:10% auto; padding:16px; max-width:480px; border-radius:8px; text-align:center; }
+  .modal-close { float:right; cursor:pointer; font-size:1.4rem; }
+</style>
+</head>
+<body>
+<h1>Ribbon QC</h1>
+<p>122 awards · Fixed DOD precedence · Haskins + Wikimedia + Doc</p>
+<div class="controls">
+  <label>Branch: <select id="branch"><option value="all">ALL</option></select></label>
+  <button id="sortName">Sort by Name</button>
+  <button id="sortPrec">Sort by Precedence</button>
+</div>
+<table>
+<thead>
+<tr>
+  <th>#</th><th>Long Name</th><th>Abbrev</th><th>Branch</th><th>Doc</th><th>Recipe</th><th>Geo</th><th>Color</th><th>Haskins</th><th>Wikimedia</th>
+</tr>
+</thead>
+<tbody>
+<tr data-branch="DOD" data-name="Medal of Honor" data-num="1">
+  <td class="num">1</td><td>Medal of Honor</td><td>MOH</td><td>DOD</td><td>11589/112</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g1">G</label><label><input type="radio" name="g1">B</label></td>
+  <td><label><input type="radio" name="c1">G</label><label><input type="radio" name="c1">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p03-Image37.png" data-full="haskins-extracted/p03-Image37.png"></td>
+  <td class="wiki">—</td>
+</tr>
+<tr data-branch="AFSF" data-name="Air Force Cross" data-num="2">
+  <td class="num">2</td><td>Air Force Cross</td><td>AFC</td><td>AFSF</td><td>11589/577</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg"><rect x="0.0" y="0" width="23.3" height="280" fill="#DC2626"/><rect x="23.3" y="0" width="69.8" height="280" fill="#DC2626"/><rect x="93.1" y="0" width="46.5" height="280" fill="#FFFFFF"/><rect x="139.6" y="0" width="744.7" height="280" fill="#888888"/><rect x="884.4" y="0" width="46.5" height="280" fill="#FFFFFF"/><rect x="930.9" y="0" width="69.8" height="280" fill="#DC2626"/><rect x="1000.7" y="0" width="23.3" height="280" fill="#DC2626"/><rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/></svg></td>
+  <td><label><input type="radio" name="g2">G</label><label><input type="radio" name="g2">B</label></td>
+  <td><label><input type="radio" name="c2">G</label><label><input type="radio" name="c2">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p03-Image39.png" data-full="haskins-extracted/p03-Image39.png"></td>
+  <td class="wiki">—</td>
+</tr>
+<tr data-branch="NAVY" data-name="Navy Cross" data-num="3">
+  <td class="num">3</td><td>Navy Cross</td><td>NC</td><td>NAVY</td><td>11589/101</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg"><rect x="0.0" y="0" width="23.3" height="280" fill="#5F9BC4"/><rect x="23.3" y="0" width="81.5" height="280" fill="#5F9BC4"/><rect x="104.7" y="0" width="46.5" height="280" fill="#888888"/><rect x="151.3" y="0" width="46.5" height="280" fill="#5F9BC4"/><rect x="197.8" y="0" width="34.9" height="280" fill="#888888"/><rect x="232.7" y="0" width="58.2" height="280" fill="#5F9BC4"/><rect x="290.9" y="0" width="23.3" height="280" fill="#B91C1C"/><rect x="314.2" y="0" width="395.6" height="280" fill="#5F9BC4"/><rect x="709.8" y="0" width="23.3" height="280" fill="#B91C1C"/><rect x="733.1" y="0" width="58.2" height="280" fill="#5F9BC4"/><rect x="791.3" y="0" width="34.9" height="280" fill="#888888"/><rect x="826.2" y="0" width="46.5" height="280" fill="#5F9BC4"/><rect x="872.7" y="0" width="46.5" height="280" fill="#888888"/><rect x="919.3" y="0" width="81.5" height="280" fill="#5F9BC4"/><rect x="1000.7" y="0" width="23.3" height="280" fill="#5F9BC4"/><rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/></svg></td>
+  <td><label><input type="radio" name="g3">G</label><label><input type="radio" name="g3">B</label></td>
+  <td><label><input type="radio" name="c3">G</label><label><input type="radio" name="c3">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p03-Image41.png" data-full="haskins-extracted/p03-Image41.png"></td>
+  <td class="wiki">—</td>
+</tr>
+<tr data-branch="ARMY" data-name="Distinguished Service Cross" data-num="4">
+  <td class="num">4</td><td>Distinguished Service Cross</td><td>DSC</td><td>ARMY</td><td>11589/51</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g4">G</label><label><input type="radio" name="g4">B</label></td>
+  <td><label><input type="radio" name="c4">G</label><label><input type="radio" name="c4">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p03-Image43.png" data-full="haskins-extracted/p03-Image43.png"></td>
+  <td class="wiki">—</td>
+</tr>
+<tr data-branch="DOD" data-name="Defense Distinguished Service Medal" data-num="5">
+  <td class="num">5</td><td>Defense Distinguished Service Medal</td><td>DDSM</td><td>DOD</td><td>11589/51</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.00" y="0" width="23.27" height="280" fill="#4F8FC0"/><rect x="23.27" y="0" width="256.00" height="280" fill="#4F8FC0"/><rect x="279.27" y="0" width="186.18" height="280" fill="#EAB308"/><rect x="465.45" y="0" width="93.09" height="280" fill="#B91C1C"/><rect x="558.55" y="0" width="186.18" height="280" fill="#EAB308"/><rect x="744.73" y="0" width="256.00" height="280" fill="#4F8FC0"/><rect x="1000.73" y="0" width="23.27" height="280" fill="#4F8FC0"/>
+  <rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/>
+</svg></td>
+  <td><label><input type="radio" name="g5">G</label><label><input type="radio" name="g5">B</label></td>
+  <td><label><input type="radio" name="c5">G</label><label><input type="radio" name="c5">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p03-Image45.png" data-full="haskins-extracted/p03-Image45.png"></td>
+  <td class="wiki">—</td>
+</tr>
+<tr data-branch="AFSF" data-name="Air Force Distinguished Service Medal" data-num="6">
+  <td class="num">6</td><td>Air Force Distinguished Service Medal</td><td>AFDSM</td><td>AFSF</td><td>11589/577</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g6">G</label><label><input type="radio" name="g6">B</label></td>
+  <td><label><input type="radio" name="c6">G</label><label><input type="radio" name="c6">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p03-Image47.png" data-full="haskins-extracted/p03-Image47.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Air_Force_Distinguished_Service_Medal_ribbon.svg" target="_blank">Air_Force_Distinguished_Service_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="ARMY" data-name="Distinguished Service Medal (Army)" data-num="7">
+  <td class="num">7</td><td>Distinguished Service Medal (Army)</td><td>DSM</td><td>ARMY</td><td>11589/51</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g7">G</label><label><input type="radio" name="g7">B</label></td>
+  <td><label><input type="radio" name="c7">G</label><label><input type="radio" name="c7">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p03-Image49.png" data-full="haskins-extracted/p03-Image49.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:U.S._Army_Distinguished_Service_Medal_ribbon.svg" target="_blank">U.S._Army_Distinguished_Service_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Navy Distinguished Service Medal" data-num="8">
+  <td class="num">8</td><td>Navy Distinguished Service Medal</td><td>NDSM</td><td>NAVY</td><td>11589/51</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g8">G</label><label><input type="radio" name="g8">B</label></td>
+  <td><label><input type="radio" name="c8">G</label><label><input type="radio" name="c8">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p03-Image51.png" data-full="haskins-extracted/p03-Image51.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Navy_Distinguished_Service_Medal_ribbon.svg" target="_blank">Navy_Distinguished_Service_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="USCG" data-name="Coast Guard Distinguished Service Medal" data-num="9">
+  <td class="num">9</td><td>Coast Guard Distinguished Service Medal</td><td>CGDSM</td><td>USCG</td><td>11589/51</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g9">G</label><label><input type="radio" name="g9">B</label></td>
+  <td><label><input type="radio" name="c9">G</label><label><input type="radio" name="c9">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p03-Image53.png" data-full="haskins-extracted/p03-Image53.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Coast_Guard_Distinguished_Service_Medal_ribbon.svg" target="_blank">Coast_Guard_Distinguished_Service_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="DOD" data-name="Silver Star Medal" data-num="10">
+  <td class="num">10</td><td>Silver Star Medal</td><td>SS</td><td>DOD</td><td>11589/135</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg"><rect x="0.0" y="0" width="23.3" height="280" fill="#DC2626"/><rect x="23.3" y="0" width="69.8" height="280" fill="#DC2626"/><rect x="93.1" y="0" width="46.5" height="280" fill="#FFFFFF"/><rect x="139.6" y="0" width="744.7" height="280" fill="#888888"/><rect x="884.4" y="0" width="46.5" height="280" fill="#FFFFFF"/><rect x="930.9" y="0" width="69.8" height="280" fill="#DC2626"/><rect x="1000.7" y="0" width="23.3" height="280" fill="#DC2626"/><rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/></svg></td>
+  <td><label><input type="radio" name="g10">G</label><label><input type="radio" name="g10">B</label></td>
+  <td><label><input type="radio" name="c10">G</label><label><input type="radio" name="c10">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p03-Image55.png" data-full="haskins-extracted/p03-Image55.png"></td>
+  <td class="wiki">—</td>
+</tr>
+<tr data-branch="DOD" data-name="Defense Superior Service Medal" data-num="11">
+  <td class="num">11</td><td>Defense Superior Service Medal</td><td>DSSM</td><td>DOD</td><td>11589/51</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.00" y="0" width="23.27" height="280" fill="#EAB308"/><rect x="23.27" y="0" width="116.36" height="280" fill="#EAB308"/><rect x="139.64" y="0" width="186.18" height="280" fill="#4F8FC0"/><rect x="325.82" y="0" width="139.64" height="280" fill="#FFFFFF"/><rect x="465.45" y="0" width="93.09" height="280" fill="#B91C1C"/><rect x="558.55" y="0" width="139.64" height="280" fill="#FFFFFF"/><rect x="698.18" y="0" width="186.18" height="280" fill="#4F8FC0"/><rect x="884.36" y="0" width="116.36" height="280" fill="#EAB308"/><rect x="1000.73" y="0" width="23.27" height="280" fill="#EAB308"/>
+  <rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/>
+</svg></td>
+  <td><label><input type="radio" name="g11">G</label><label><input type="radio" name="g11">B</label></td>
+  <td><label><input type="radio" name="c11">G</label><label><input type="radio" name="c11">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p03-Image57.png" data-full="haskins-extracted/p03-Image57.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Defense_Distinguished_Service_Medal_ribbon.svg" target="_blank">Defense_Distinguished_Service_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="DOD" data-name="Legion of Merit" data-num="12">
+  <td class="num">12</td><td>Legion of Merit</td><td>LOM</td><td>DOD</td><td>11589/80</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g12">G</label><label><input type="radio" name="g12">B</label></td>
+  <td><label><input type="radio" name="c12">G</label><label><input type="radio" name="c12">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p03-Image59.png" data-full="haskins-extracted/p03-Image59.png"></td>
+  <td class="wiki">—</td>
+</tr>
+<tr data-branch="DOD" data-name="Distinguished Flying Cross" data-num="13">
+  <td class="num">13</td><td>Distinguished Flying Cross</td><td>DFC</td><td>DOD</td><td>11589/50</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g13">G</label><label><input type="radio" name="g13">B</label></td>
+  <td><label><input type="radio" name="c13">G</label><label><input type="radio" name="c13">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p03-Image61.png" data-full="haskins-extracted/p03-Image61.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Distinguished_Flying_Cross_ribbon.svg" target="_blank">Distinguished_Flying_Cross_ribbon.svg</a></td>
+</tr>
+<tr data-branch="AFSF" data-name="Airman's Medal" data-num="14">
+  <td class="num">14</td><td>Airman's Medal</td><td>AmnM</td><td>AFSF</td><td>11589/6</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg"><rect x="0.0" y="0" width="23.3" height="280" fill="#888888"/><rect x="23.3" y="0" width="186.2" height="280" fill="#888888"/><rect x="209.5" y="0" width="46.5" height="280" fill="#888888"/><rect x="256.0" y="0" width="46.5" height="280" fill="#5F9BC4"/><rect x="302.5" y="0" width="46.5" height="280" fill="#888888"/><rect x="349.1" y="0" width="46.5" height="280" fill="#5F9BC4"/><rect x="395.6" y="0" width="46.5" height="280" fill="#888888"/><rect x="442.2" y="0" width="46.5" height="280" fill="#5F9BC4"/><rect x="488.7" y="0" width="46.5" height="280" fill="#888888"/><rect x="535.3" y="0" width="46.5" height="280" fill="#5F9BC4"/><rect x="581.8" y="0" width="46.5" height="280" fill="#888888"/><rect x="628.4" y="0" width="46.5" height="280" fill="#5F9BC4"/><rect x="674.9" y="0" width="46.5" height="280" fill="#888888"/><rect x="721.5" y="0" width="46.5" height="280" fill="#5F9BC4"/><rect x="768.0" y="0" width="46.5" height="280" fill="#888888"/><rect x="814.5" y="0" width="186.2" height="280" fill="#888888"/><rect x="1000.7" y="0" width="23.3" height="280" fill="#888888"/><rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/></svg></td>
+  <td><label><input type="radio" name="g14">G</label><label><input type="radio" name="g14">B</label></td>
+  <td><label><input type="radio" name="c14">G</label><label><input type="radio" name="c14">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p03-Image63.png" data-full="haskins-extracted/p03-Image63.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Airman%27s_Medal_ribbon.svg" target="_blank">Airman%27s_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="ARMY" data-name="Soldier's Medal" data-num="15">
+  <td class="num">15</td><td>Soldier's Medal</td><td>SM</td><td>ARMY</td><td>11589/6</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg"><rect x="0.0" y="0" width="23.3" height="280" fill="#888888"/><rect x="23.3" y="0" width="162.9" height="280" fill="#888888"/><rect x="186.2" y="0" width="46.5" height="280" fill="#888888"/><rect x="232.7" y="0" width="558.5" height="280" fill="#888888"/><rect x="791.3" y="0" width="46.5" height="280" fill="#888888"/><rect x="837.8" y="0" width="162.9" height="280" fill="#888888"/><rect x="1000.7" y="0" width="23.3" height="280" fill="#888888"/><rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/></svg></td>
+  <td><label><input type="radio" name="g15">G</label><label><input type="radio" name="g15">B</label></td>
+  <td><label><input type="radio" name="c15">G</label><label><input type="radio" name="c15">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p03-Image65.png" data-full="haskins-extracted/p03-Image65.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Soldier%27s_Medal_ribbon.svg" target="_blank">Soldier%27s_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Navy and Marine Corps Medal" data-num="16">
+  <td class="num">16</td><td>Navy and Marine Corps Medal</td><td>NMCM</td><td>NAVY</td><td>11589/577</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g16">G</label><label><input type="radio" name="g16">B</label></td>
+  <td><label><input type="radio" name="c16">G</label><label><input type="radio" name="c16">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p03-Image67.png" data-full="haskins-extracted/p03-Image67.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Navy_and_Marine_Corps_Medal_ribbon.svg" target="_blank">Navy_and_Marine_Corps_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="USCG" data-name="Coast Guard Medal" data-num="17">
+  <td class="num">17</td><td>Coast Guard Medal</td><td>CGM</td><td>USCG</td><td>11589/145</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g17">G</label><label><input type="radio" name="g17">B</label></td>
+  <td><label><input type="radio" name="c17">G</label><label><input type="radio" name="c17">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p03-Image69.png" data-full="haskins-extracted/p03-Image69.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Coast_Guard_Medal_ribbon.svg" target="_blank">Coast_Guard_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="USCG" data-name="Coast Guard Medal (1998–2001)" data-num="18">
+  <td class="num">18</td><td>Coast Guard Medal (1998–2001)</td><td>CGM (98-01)</td><td>USCG</td><td>11589/145</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g18">G</label><label><input type="radio" name="g18">B</label></td>
+  <td><label><input type="radio" name="c18">G</label><label><input type="radio" name="c18">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p03-Image71.png" data-full="haskins-extracted/p03-Image71.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Coast_Guard_Medal_ribbon.svg" target="_blank">Coast_Guard_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="DOD" data-name="Bronze Star Medal" data-num="19">
+  <td class="num">19</td><td>Bronze Star Medal</td><td>BSM</td><td>DOD</td><td>11589/18</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.00" y="0" width="23.27" height="280" fill="#FFFFFF"/><rect x="23.27" y="0" width="418.91" height="280" fill="#B91C1C"/><rect x="442.18" y="0" width="23.27" height="280" fill="#FFFFFF"/><rect x="465.45" y="0" width="93.09" height="280" fill="#5F9BC4"/><rect x="558.55" y="0" width="23.27" height="280" fill="#FFFFFF"/><rect x="581.82" y="0" width="418.91" height="280" fill="#B91C1C"/><rect x="1000.73" y="0" width="23.27" height="280" fill="#FFFFFF"/>
+  <rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/>
+</svg></td>
+  <td><label><input type="radio" name="g19">G</label><label><input type="radio" name="g19">B</label></td>
+  <td><label><input type="radio" name="c19">G</label><label><input type="radio" name="c19">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p03-Image73.png" data-full="haskins-extracted/p03-Image73.png"></td>
+  <td class="wiki">—</td>
+</tr>
+<tr data-branch="DOD" data-name="Purple Heart" data-num="20">
+  <td class="num">20</td><td>Purple Heart</td><td>PH</td><td>DOD</td><td>11589/126</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g20">G</label><label><input type="radio" name="g20">B</label></td>
+  <td><label><input type="radio" name="c20">G</label><label><input type="radio" name="c20">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p03-Image75.png" data-full="haskins-extracted/p03-Image75.png"></td>
+  <td class="wiki">—</td>
+</tr>
+<tr data-branch="DOD" data-name="Defense Meritorious Service Medal" data-num="21">
+  <td class="num">21</td><td>Defense Meritorious Service Medal</td><td>DMSM</td><td>DOD</td><td>11589/51</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g21">G</label><label><input type="radio" name="g21">B</label></td>
+  <td><label><input type="radio" name="c21">G</label><label><input type="radio" name="c21">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p03-Image77.png" data-full="haskins-extracted/p03-Image77.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Defense_Meritorious_Service_Medal_ribbon.svg" target="_blank">Defense_Meritorious_Service_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="DOD" data-name="Meritorious Service Medal" data-num="22">
+  <td class="num">22</td><td>Meritorious Service Medal</td><td>MSM</td><td>DOD</td><td>11589/51</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g22">G</label><label><input type="radio" name="g22">B</label></td>
+  <td><label><input type="radio" name="c22">G</label><label><input type="radio" name="c22">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p03-Image79.png" data-full="haskins-extracted/p03-Image79.png"></td>
+  <td class="wiki">—</td>
+</tr>
+<tr data-branch="DOD" data-name="Air Medal" data-num="23">
+  <td class="num">23</td><td>Air Medal</td><td>AM</td><td>DOD</td><td>11589/577</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg"><rect x="0.0" y="0" width="23.3" height="280" fill="#888888"/><rect x="23.3" y="0" width="46.5" height="280" fill="#888888"/><rect x="69.8" y="0" width="46.5" height="280" fill="#B91C1C"/><rect x="116.4" y="0" width="162.9" height="280" fill="#5F9BC4"/><rect x="279.3" y="0" width="46.5" height="280" fill="#888888"/><rect x="325.8" y="0" width="69.8" height="280" fill="#FFFFFF"/><rect x="395.6" y="0" width="232.7" height="280" fill="#888888"/><rect x="628.4" y="0" width="69.8" height="280" fill="#FFFFFF"/><rect x="698.2" y="0" width="46.5" height="280" fill="#888888"/><rect x="744.7" y="0" width="162.9" height="280" fill="#5F9BC4"/><rect x="907.6" y="0" width="46.5" height="280" fill="#B91C1C"/><rect x="954.2" y="0" width="46.5" height="280" fill="#888888"/><rect x="1000.7" y="0" width="23.3" height="280" fill="#888888"/><rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/></svg></td>
+  <td><label><input type="radio" name="g23">G</label><label><input type="radio" name="g23">B</label></td>
+  <td><label><input type="radio" name="c23">G</label><label><input type="radio" name="c23">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p03-Image81.png" data-full="haskins-extracted/p03-Image81.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Air_Medal_ribbon.svg" target="_blank">Air_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="AFSF" data-name="Aerial Achievement Medal (Air Force)" data-num="24">
+  <td class="num">24</td><td>Aerial Achievement Medal (Air Force)</td><td>AAM (AF)</td><td>AFSF</td><td>11589/134</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g24">G</label><label><input type="radio" name="g24">B</label></td>
+  <td><label><input type="radio" name="c24">G</label><label><input type="radio" name="c24">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p03-Image83.png" data-full="haskins-extracted/p03-Image83.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Aerial_Achievement_Medal_ribbon.svg" target="_blank">Aerial_Achievement_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="DOD" data-name="Joint Service Commendation Medal" data-num="25">
+  <td class="num">25</td><td>Joint Service Commendation Medal</td><td>JSCM</td><td>DOD</td><td>11589/51</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g25">G</label><label><input type="radio" name="g25">B</label></td>
+  <td><label><input type="radio" name="c25">G</label><label><input type="radio" name="c25">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p03-Image85.png" data-full="haskins-extracted/p03-Image85.png"></td>
+  <td class="wiki">—</td>
+</tr>
+<tr data-branch="AFSF" data-name="Air Force Commendation Medal" data-num="26">
+  <td class="num">26</td><td>Air Force Commendation Medal</td><td>AFCM</td><td>AFSF</td><td>11589/577</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g26">G</label><label><input type="radio" name="g26">B</label></td>
+  <td><label><input type="radio" name="c26">G</label><label><input type="radio" name="c26">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p04-Image101.png" data-full="haskins-extracted/p04-Image101.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Air_Force_Commendation_Medal_ribbon.svg" target="_blank">Air_Force_Commendation_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="ARMY" data-name="Army Commendation Medal" data-num="27">
+  <td class="num">27</td><td>Army Commendation Medal</td><td>ARCOM</td><td>ARMY</td><td>11589/37</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg"><rect x="0.0" y="0" width="23.3" height="280" fill="#FFFFFF"/><rect x="23.3" y="0" width="46.5" height="280" fill="#FFFFFF"/><rect x="69.8" y="0" width="290.9" height="280" fill="#166534"/><rect x="360.7" y="0" width="23.3" height="280" fill="#FFFFFF"/><rect x="384.0" y="0" width="46.5" height="280" fill="#166534"/><rect x="430.5" y="0" width="23.3" height="280" fill="#FFFFFF"/><rect x="453.8" y="0" width="46.5" height="280" fill="#166534"/><rect x="500.4" y="0" width="23.3" height="280" fill="#FFFFFF"/><rect x="523.6" y="0" width="46.5" height="280" fill="#166534"/><rect x="570.2" y="0" width="23.3" height="280" fill="#FFFFFF"/><rect x="593.5" y="0" width="46.5" height="280" fill="#166534"/><rect x="640.0" y="0" width="23.3" height="280" fill="#FFFFFF"/><rect x="663.3" y="0" width="290.9" height="280" fill="#166534"/><rect x="954.2" y="0" width="46.5" height="280" fill="#FFFFFF"/><rect x="1000.7" y="0" width="23.3" height="280" fill="#FFFFFF"/><rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/></svg></td>
+  <td><label><input type="radio" name="g27">G</label><label><input type="radio" name="g27">B</label></td>
+  <td><label><input type="radio" name="c27">G</label><label><input type="radio" name="c27">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p04-Image103.png" data-full="haskins-extracted/p04-Image103.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Army_Commendation_Medal_ribbon.svg" target="_blank">Army_Commendation_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Navy and Marine Corps Commendation Medal" data-num="28">
+  <td class="num">28</td><td>Navy and Marine Corps Commendation Medal</td><td>NCM</td><td>NAVY</td><td>11589/577</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g28">G</label><label><input type="radio" name="g28">B</label></td>
+  <td><label><input type="radio" name="c28">G</label><label><input type="radio" name="c28">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p04-Image105.png" data-full="haskins-extracted/p04-Image105.png"></td>
+  <td class="wiki">—</td>
+</tr>
+<tr data-branch="USCG" data-name="Coast Guard Commendation Medal" data-num="29">
+  <td class="num">29</td><td>Coast Guard Commendation Medal</td><td>CGCM</td><td>USCG</td><td>11589/37</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g29">G</label><label><input type="radio" name="g29">B</label></td>
+  <td><label><input type="radio" name="c29">G</label><label><input type="radio" name="c29">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p04-Image107.png" data-full="haskins-extracted/p04-Image107.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Coast_Guard_Commendation_Medal_ribbon.svg" target="_blank">Coast_Guard_Commendation_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="DOD" data-name="Joint Service Achievement Medal" data-num="30">
+  <td class="num">30</td><td>Joint Service Achievement Medal</td><td>JSAM</td><td>DOD</td><td>11589/134</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g30">G</label><label><input type="radio" name="g30">B</label></td>
+  <td><label><input type="radio" name="c30">G</label><label><input type="radio" name="c30">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p04-Image109.png" data-full="haskins-extracted/p04-Image109.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Joint_Service_Achievement_Medal_ribbon.svg" target="_blank">Joint_Service_Achievement_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="AFSF" data-name="Air Force Achievement Medal" data-num="31">
+  <td class="num">31</td><td>Air Force Achievement Medal</td><td>AFAM</td><td>AFSF</td><td>11589/134</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g31">G</label><label><input type="radio" name="g31">B</label></td>
+  <td><label><input type="radio" name="c31">G</label><label><input type="radio" name="c31">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p04-Image111.png" data-full="haskins-extracted/p04-Image111.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Air_Force_Achievement_Medal_ribbon.svg" target="_blank">Air_Force_Achievement_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="ARMY" data-name="Army Achievement Medal" data-num="32">
+  <td class="num">32</td><td>Army Achievement Medal</td><td>AAM</td><td>ARMY</td><td>11589/134</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g32">G</label><label><input type="radio" name="g32">B</label></td>
+  <td><label><input type="radio" name="c32">G</label><label><input type="radio" name="c32">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p04-Image113.png" data-full="haskins-extracted/p04-Image113.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Army_Achievement_Medal_ribbon.svg" target="_blank">Army_Achievement_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Navy and Marine Corps Achievement Medal" data-num="33">
+  <td class="num">33</td><td>Navy and Marine Corps Achievement Medal</td><td>NAM</td><td>NAVY</td><td>11589/134</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg"><rect x="0.0" y="0" width="23.3" height="280" fill="#888888"/><rect x="23.3" y="0" width="69.8" height="280" fill="#888888"/><rect x="93.1" y="0" width="232.7" height="280" fill="#888888"/><rect x="325.8" y="0" width="46.5" height="280" fill="#DC2626"/><rect x="372.4" y="0" width="116.4" height="280" fill="#888888"/><rect x="488.7" y="0" width="46.5" height="280" fill="#DC2626"/><rect x="535.3" y="0" width="116.4" height="280" fill="#888888"/><rect x="651.6" y="0" width="46.5" height="280" fill="#DC2626"/><rect x="698.2" y="0" width="232.7" height="280" fill="#888888"/><rect x="930.9" y="0" width="69.8" height="280" fill="#888888"/><rect x="1000.7" y="0" width="23.3" height="280" fill="#888888"/><rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/></svg></td>
+  <td><label><input type="radio" name="g33">G</label><label><input type="radio" name="g33">B</label></td>
+  <td><label><input type="radio" name="c33">G</label><label><input type="radio" name="c33">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p04-Image115.png" data-full="haskins-extracted/p04-Image115.png"></td>
+  <td class="wiki">—</td>
+</tr>
+<tr data-branch="USCG" data-name="Coast Guard Achievement Medal" data-num="34">
+  <td class="num">34</td><td>Coast Guard Achievement Medal</td><td>CGAM</td><td>USCG</td><td>11589/134</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g34">G</label><label><input type="radio" name="g34">B</label></td>
+  <td><label><input type="radio" name="c34">G</label><label><input type="radio" name="c34">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p04-Image117.png" data-full="haskins-extracted/p04-Image117.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Coast_Guard_Achievement_Medal_ribbon.svg" target="_blank">Coast_Guard_Achievement_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="AFSF" data-name="Air Force Combat Action Medal" data-num="35">
+  <td class="num">35</td><td>Air Force Combat Action Medal</td><td>AFCA</td><td>AFSF</td><td>11589/577</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g35">G</label><label><input type="radio" name="g35">B</label></td>
+  <td><label><input type="radio" name="c35">G</label><label><input type="radio" name="c35">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p04-Image119.png" data-full="haskins-extracted/p04-Image119.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Air_Force_Combat_Action_Medal_ribbon.svg" target="_blank">Air_Force_Combat_Action_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="USCG" data-name="Coast Guard Combat Action Ribbon" data-num="36">
+  <td class="num">36</td><td>Coast Guard Combat Action Ribbon</td><td>CGCA</td><td>USCG</td><td>11589/617</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g36">G</label><label><input type="radio" name="g36">B</label></td>
+  <td><label><input type="radio" name="c36">G</label><label><input type="radio" name="c36">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p04-Image121.png" data-full="haskins-extracted/p04-Image121.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Coast_Guard_Combat_Action_Ribbon.svg" target="_blank">Coast_Guard_Combat_Action_Ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Navy Combat Action Ribbon" data-num="37">
+  <td class="num">37</td><td>Navy Combat Action Ribbon</td><td>CAR</td><td>NAVY</td><td>11589/617</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g37">G</label><label><input type="radio" name="g37">B</label></td>
+  <td><label><input type="radio" name="c37">G</label><label><input type="radio" name="c37">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p04-Image123.png" data-full="haskins-extracted/p04-Image123.png"></td>
+  <td class="wiki">—</td>
+</tr>
+<tr data-branch="USCG" data-name="Gold Lifesaving Medal" data-num="38">
+  <td class="num">38</td><td>Gold Lifesaving Medal</td><td>GLSM</td><td>USCG</td><td>11589/66</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g38">G</label><label><input type="radio" name="g38">B</label></td>
+  <td><label><input type="radio" name="c38">G</label><label><input type="radio" name="c38">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p04-Image125.png" data-full="haskins-extracted/p04-Image125.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Gold_Lifesaving_Medal_ribbon.svg" target="_blank">Gold_Lifesaving_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="USCG" data-name="Silver Lifesaving Medal" data-num="39">
+  <td class="num">39</td><td>Silver Lifesaving Medal</td><td>SLSM</td><td>USCG</td><td>11589/135</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g39">G</label><label><input type="radio" name="g39">B</label></td>
+  <td><label><input type="radio" name="c39">G</label><label><input type="radio" name="c39">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p04-Image127.png" data-full="haskins-extracted/p04-Image127.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Silver_Lifesaving_Medal_ribbon.svg" target="_blank">Silver_Lifesaving_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="DOD" data-name="Prisoner of War Medal" data-num="40">
+  <td class="num">40</td><td>Prisoner of War Medal</td><td>POWM</td><td>DOD</td><td>11589/112</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g40">G</label><label><input type="radio" name="g40">B</label></td>
+  <td><label><input type="radio" name="c40">G</label><label><input type="radio" name="c40">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p04-Image129.png" data-full="haskins-extracted/p04-Image129.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Prisoner_of_War_Medal_ribbon.svg" target="_blank">Prisoner_of_War_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Presidential Unit Citation (Navy / USMC)" data-num="41">
+  <td class="num">41</td><td>Presidential Unit Citation (Navy / USMC)</td><td>NPUC</td><td>NAVY</td><td>11589/607</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g41">G</label><label><input type="radio" name="g41">B</label></td>
+  <td><label><input type="radio" name="c41">G</label><label><input type="radio" name="c41">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p04-Image131.png" data-full="haskins-extracted/p04-Image131.png"></td>
+  <td class="wiki">—</td>
+</tr>
+<tr data-branch="USCG" data-name="Presidential Unit Citation (Coast Guard)" data-num="42">
+  <td class="num">42</td><td>Presidential Unit Citation (Coast Guard)</td><td>CGPUC</td><td>USCG</td><td>11589/145</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g42">G</label><label><input type="radio" name="g42">B</label></td>
+  <td><label><input type="radio" name="c42">G</label><label><input type="radio" name="c42">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p04-Image133.png" data-full="haskins-extracted/p04-Image133.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Coast_Guard_Presidential_Unit_Citation_ribbon.svg" target="_blank">Coast_Guard_Presidential_Unit_Citation_ribbon.svg</a></td>
+</tr>
+<tr data-branch="DOD" data-name="Joint Meritorious Unit Award" data-num="43">
+  <td class="num">43</td><td>Joint Meritorious Unit Award</td><td>JMUA</td><td>DOD</td><td>11589/582</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g43">G</label><label><input type="radio" name="g43">B</label></td>
+  <td><label><input type="radio" name="c43">G</label><label><input type="radio" name="c43">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p04-Image135.png" data-full="haskins-extracted/p04-Image135.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Joint_Meritorious_Unit_Award_ribbon.svg" target="_blank">Joint_Meritorious_Unit_Award_ribbon.svg</a></td>
+</tr>
+<tr data-branch="ARMY" data-name="Valorous Unit Award" data-num="44">
+  <td class="num">44</td><td>Valorous Unit Award</td><td>VUA</td><td>ARMY</td><td>11589/582</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g44">G</label><label><input type="radio" name="g44">B</label></td>
+  <td><label><input type="radio" name="c44">G</label><label><input type="radio" name="c44">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p04-Image89.png" data-full="haskins-extracted/p04-Image89.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Valorous_Unit_Award_ribbon.svg" target="_blank">Valorous_Unit_Award_ribbon.svg</a></td>
+</tr>
+<tr data-branch="AFSF" data-name="Gallant Unit Citation" data-num="45">
+  <td class="num">45</td><td>Gallant Unit Citation</td><td>GUA</td><td>AFSF</td><td>11589/582</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.00" y="0" width="23.27" height="280" fill="#DC2626"/><rect x="23.27" y="0" width="116.36" height="280" fill="#DC2626"/><rect x="139.64" y="0" width="23.27" height="280" fill="#FFFFFF"/><rect x="162.91" y="0" width="698.18" height="280" fill="#F5C518"/><rect x="861.09" y="0" width="23.27" height="280" fill="#FFFFFF"/><rect x="884.36" y="0" width="116.36" height="280" fill="#DC2626"/><rect x="1000.73" y="0" width="23.27" height="280" fill="#DC2626"/>
+  <rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/>
+</svg></td>
+  <td><label><input type="radio" name="g45">G</label><label><input type="radio" name="g45">B</label></td>
+  <td><label><input type="radio" name="c45">G</label><label><input type="radio" name="c45">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p04-Image91.png" data-full="haskins-extracted/p04-Image91.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Gallant_Unit_Citation_ribbon.svg" target="_blank">Gallant_Unit_Citation_ribbon.svg</a></td>
+</tr>
+<tr data-branch="AFSF" data-name="Meritorious Unit Award (Air Force)" data-num="46">
+  <td class="num">46</td><td>Meritorious Unit Award (Air Force)</td><td>MUA (AF)</td><td>AFSF</td><td>11589/577</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g46">G</label><label><input type="radio" name="g46">B</label></td>
+  <td><label><input type="radio" name="c46">G</label><label><input type="radio" name="c46">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p04-Image93.png" data-full="haskins-extracted/p04-Image93.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Air_Force_Meritorious_Unit_Award_ribbon.svg" target="_blank">Air_Force_Meritorious_Unit_Award_ribbon.svg</a></td>
+</tr>
+<tr data-branch="ARMY" data-name="Meritorious Unit Commendation (Army)" data-num="47">
+  <td class="num">47</td><td>Meritorious Unit Commendation (Army)</td><td>MUC (AR)</td><td>ARMY</td><td>11589/37</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g47">G</label><label><input type="radio" name="g47">B</label></td>
+  <td><label><input type="radio" name="c47">G</label><label><input type="radio" name="c47">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p04-Image95.png" data-full="haskins-extracted/p04-Image95.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Meritorious_Unit_Commendation_ribbon.svg" target="_blank">Meritorious_Unit_Commendation_ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Meritorious Unit Commendation (Navy)" data-num="48">
+  <td class="num">48</td><td>Meritorious Unit Commendation (Navy)</td><td>MUC (N)</td><td>NAVY</td><td>11589/92</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g48">G</label><label><input type="radio" name="g48">B</label></td>
+  <td><label><input type="radio" name="c48">G</label><label><input type="radio" name="c48">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p04-Image97.png" data-full="haskins-extracted/p04-Image97.png"></td>
+  <td class="wiki">—</td>
+</tr>
+<tr data-branch="USCG" data-name="Meritorious Unit Commendation (Coast Guard)" data-num="49">
+  <td class="num">49</td><td>Meritorious Unit Commendation (Coast Guard)</td><td>CGMUC</td><td>USCG</td><td>11589/92</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g49">G</label><label><input type="radio" name="g49">B</label></td>
+  <td><label><input type="radio" name="c49">G</label><label><input type="radio" name="c49">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p04-Image99.png" data-full="haskins-extracted/p04-Image99.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Coast_Guard_Meritorious_Unit_Commendation_ribbon.svg" target="_blank">Coast_Guard_Meritorious_Unit_Commendation_ribbon.svg</a></td>
+</tr>
+<tr data-branch="ARMY" data-name="Army Superior Unit Award" data-num="50">
+  <td class="num">50</td><td>Army Superior Unit Award</td><td>ASUA</td><td>ARMY</td><td>11589/582</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg"><rect x="0.0" y="0" width="23.3" height="280" fill="#B91C1C"/><rect x="23.3" y="0" width="372.4" height="280" fill="#B91C1C"/><rect x="395.6" y="0" width="23.3" height="280" fill="#888888"/><rect x="418.9" y="0" width="186.2" height="280" fill="#888888"/><rect x="605.1" y="0" width="23.3" height="280" fill="#888888"/><rect x="628.4" y="0" width="372.4" height="280" fill="#B91C1C"/><rect x="1000.7" y="0" width="23.3" height="280" fill="#B91C1C"/><rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/></svg></td>
+  <td><label><input type="radio" name="g50">G</label><label><input type="radio" name="g50">B</label></td>
+  <td><label><input type="radio" name="c50">G</label><label><input type="radio" name="c50">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p05-Image139.png" data-full="haskins-extracted/p05-Image139.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Army_Superior_Unit_Award_ribbon.svg" target="_blank">Army_Superior_Unit_Award_ribbon.svg</a></td>
+</tr>
+<tr data-branch="AFSF" data-name="Air Force Outstanding Unit Award" data-num="51">
+  <td class="num">51</td><td>Air Force Outstanding Unit Award</td><td>AFOCA</td><td>AFSF</td><td>11589/577</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg"><rect x="0.0" y="0" width="23.3" height="280" fill="#DC2626"/><rect x="23.3" y="0" width="69.8" height="280" fill="#DC2626"/><rect x="93.1" y="0" width="46.5" height="280" fill="#FFFFFF"/><rect x="139.6" y="0" width="279.3" height="280" fill="#0A2240"/><rect x="418.9" y="0" width="46.5" height="280" fill="#FFFFFF"/><rect x="465.5" y="0" width="93.1" height="280" fill="#DC2626"/><rect x="558.5" y="0" width="46.5" height="280" fill="#FFFFFF"/><rect x="605.1" y="0" width="279.3" height="280" fill="#0A2240"/><rect x="884.4" y="0" width="46.5" height="280" fill="#FFFFFF"/><rect x="930.9" y="0" width="69.8" height="280" fill="#DC2626"/><rect x="1000.7" y="0" width="23.3" height="280" fill="#DC2626"/><rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/></svg></td>
+  <td><label><input type="radio" name="g51">G</label><label><input type="radio" name="g51">B</label></td>
+  <td><label><input type="radio" name="c51">G</label><label><input type="radio" name="c51">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p05-Image141.png" data-full="haskins-extracted/p05-Image141.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Air_Force_Outstanding_Unit_Award_ribbon.svg" target="_blank">Air_Force_Outstanding_Unit_Award_ribbon.svg</a></td>
+</tr>
+<tr data-branch="USCG" data-name="Coast Guard Unit Commendation" data-num="52">
+  <td class="num">52</td><td>Coast Guard Unit Commendation</td><td>CGUC</td><td>USCG</td><td>11589/92</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g52">G</label><label><input type="radio" name="g52">B</label></td>
+  <td><label><input type="radio" name="c52">G</label><label><input type="radio" name="c52">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p05-Image143.png" data-full="haskins-extracted/p05-Image143.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Coast_Guard_Unit_Commendation_ribbon.svg" target="_blank">Coast_Guard_Unit_Commendation_ribbon.svg</a></td>
+</tr>
+<tr data-branch="USCG" data-name="Coast Guard Bicentennial Unit Commendation" data-num="53">
+  <td class="num">53</td><td>Coast Guard Bicentennial Unit Commendation</td><td>CGBUC</td><td>USCG</td><td>11589/92</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g53">G</label><label><input type="radio" name="g53">B</label></td>
+  <td><label><input type="radio" name="c53">G</label><label><input type="radio" name="c53">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p05-Image145.png" data-full="haskins-extracted/p05-Image145.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Coast_Guard_Bicentennial_Unit_Commendation_ribbon.svg" target="_blank">Coast_Guard_Bicentennial_Unit_Commendation_ribbon.svg</a></td>
+</tr>
+<tr data-branch="DOD" data-name="American Campaign Medal" data-num="54">
+  <td class="num">54</td><td>American Campaign Medal</td><td>ACAM</td><td>DOD</td><td>11589/593</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg"><rect x="0.0" y="0" width="25.6" height="280" fill="#888888"/><rect x="25.6" y="0" width="128.0" height="280" fill="#888888"/><rect x="153.6" y="0" width="51.2" height="280" fill="#FFFFFF"/><rect x="204.8" y="0" width="51.2" height="280" fill="#000000"/><rect x="256.0" y="0" width="51.2" height="280" fill="#B91C1C"/><rect x="307.2" y="0" width="51.2" height="280" fill="#FFFFFF"/><rect x="358.4" y="0" width="153.6" height="280" fill="#888888"/><rect x="512.0" y="0" width="153.6" height="280" fill="#888888"/><rect x="665.6" y="0" width="51.2" height="280" fill="#FFFFFF"/><rect x="716.8" y="0" width="51.2" height="280" fill="#B91C1C"/><rect x="768.0" y="0" width="51.2" height="280" fill="#000000"/><rect x="819.2" y="0" width="51.2" height="280" fill="#FFFFFF"/><rect x="870.4" y="0" width="128.0" height="280" fill="#888888"/><rect x="998.4" y="0" width="25.6" height="280" fill="#888888"/><rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/></svg></td>
+  <td><label><input type="radio" name="g54">G</label><label><input type="radio" name="g54">B</label></td>
+  <td><label><input type="radio" name="c54">G</label><label><input type="radio" name="c54">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p05-Image147.png" data-full="haskins-extracted/p05-Image147.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:American_Campaign_Medal_ribbon.svg" target="_blank">American_Campaign_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="DOD" data-name="Asiatic-Pacific Campaign Medal" data-num="55">
+  <td class="num">55</td><td>Asiatic-Pacific Campaign Medal</td><td>APCAM</td><td>DOD</td><td>11589/593</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g55">G</label><label><input type="radio" name="g55">B</label></td>
+  <td><label><input type="radio" name="c55">G</label><label><input type="radio" name="c55">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p05-Image149.png" data-full="haskins-extracted/p05-Image149.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Asiatic-Pacific_Campaign_Medal_ribbon.svg" target="_blank">Asiatic-Pacific_Campaign_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="DOD" data-name="European-African-Middle Eastern Campaign Medal" data-num="56">
+  <td class="num">56</td><td>European-African-Middle Eastern Campaign Medal</td><td>EAMECAM</td><td>DOD</td><td>11589/593</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g56">G</label><label><input type="radio" name="g56">B</label></td>
+  <td><label><input type="radio" name="c56">G</label><label><input type="radio" name="c56">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p05-Image151.png" data-full="haskins-extracted/p05-Image151.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:European-African-Middle_Eastern_Campaign_Medal_ribbon.svg" target="_blank">European-African-Middle_Eastern_Campaign_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="DOD" data-name="World War II Victory Medal" data-num="57">
+  <td class="num">57</td><td>World War II Victory Medal</td><td>WWIIVM</td><td>DOD</td><td>11589/579</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g57">G</label><label><input type="radio" name="g57">B</label></td>
+  <td><label><input type="radio" name="c57">G</label><label><input type="radio" name="c57">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p05-Image153.png" data-full="haskins-extracted/p05-Image153.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:World_War_II_Victory_Medal_ribbon.svg" target="_blank">World_War_II_Victory_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="ARMY" data-name="Army of Occupation Medal" data-num="58">
+  <td class="num">58</td><td>Army of Occupation Medal</td><td>AOM</td><td>ARMY</td><td>11589/37</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg"><rect x="0.0" y="0" width="23.3" height="280" fill="#FFFFFF"/><rect x="23.3" y="0" width="116.4" height="280" fill="#FFFFFF"/><rect x="139.6" y="0" width="372.4" height="280" fill="#000000"/><rect x="512.0" y="0" width="372.4" height="280" fill="#B91C1C"/><rect x="884.4" y="0" width="116.4" height="280" fill="#FFFFFF"/><rect x="1000.7" y="0" width="23.3" height="280" fill="#FFFFFF"/><rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/></svg></td>
+  <td><label><input type="radio" name="g58">G</label><label><input type="radio" name="g58">B</label></td>
+  <td><label><input type="radio" name="c58">G</label><label><input type="radio" name="c58">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p05-Image155.png" data-full="haskins-extracted/p05-Image155.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Army_of_Occupation_ribbon.svg" target="_blank">Army_of_Occupation_ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Navy Occupation Service Medal" data-num="59">
+  <td class="num">59</td><td>Navy Occupation Service Medal</td><td>NOSM</td><td>NAVY</td><td>11589/51</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.00" y="0" width="23.27" height="280" fill="#FFFFFF"/><rect x="23.27" y="0" width="116.36" height="280" fill="#FFFFFF"/><rect x="139.64" y="0" width="372.36" height="280" fill="#000000"/><rect x="512.00" y="0" width="372.36" height="280" fill="#B91C1C"/><rect x="884.36" y="0" width="116.36" height="280" fill="#FFFFFF"/><rect x="1000.73" y="0" width="23.27" height="280" fill="#FFFFFF"/>
+  <rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/>
+</svg></td>
+  <td><label><input type="radio" name="g59">G</label><label><input type="radio" name="g59">B</label></td>
+  <td><label><input type="radio" name="c59">G</label><label><input type="radio" name="c59">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p05-Image157.png" data-full="haskins-extracted/p05-Image157.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Navy_Occupation_ribbon.svg" target="_blank">Navy_Occupation_ribbon.svg</a></td>
+</tr>
+<tr data-branch="DOD" data-name="Medal for Humane Action" data-num="60">
+  <td class="num">60</td><td>Medal for Humane Action</td><td>MHA</td><td>DOD</td><td>11589/85</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.00" y="0" width="23.27" height="280" fill="#000000"/><rect x="23.27" y="0" width="186.18" height="280" fill="#000000"/><rect x="209.45" y="0" width="46.55" height="280" fill="#FFFFFF"/><rect x="256.00" y="0" width="209.45" height="280" fill="#15803D"/><rect x="465.45" y="0" width="34.91" height="280" fill="#FFFFFF"/><rect x="500.36" y="0" width="23.27" height="280" fill="#B91C1C"/><rect x="523.64" y="0" width="34.91" height="280" fill="#FFFFFF"/><rect x="558.55" y="0" width="209.45" height="280" fill="#15803D"/><rect x="768.00" y="0" width="46.55" height="280" fill="#FFFFFF"/><rect x="814.55" y="0" width="186.18" height="280" fill="#000000"/><rect x="1000.73" y="0" width="23.27" height="280" fill="#000000"/>
+  <rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/>
+</svg></td>
+  <td><label><input type="radio" name="g60">G</label><label><input type="radio" name="g60">B</label></td>
+  <td><label><input type="radio" name="c60">G</label><label><input type="radio" name="c60">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p05-Image159.png" data-full="haskins-extracted/p05-Image159.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Medal_for_Humane_Action_ribbon.svg" target="_blank">Medal_for_Humane_Action_ribbon.svg</a></td>
+</tr>
+<tr data-branch="DOD" data-name="National Defense Service Medal" data-num="61">
+  <td class="num">61</td><td>National Defense Service Medal</td><td>NDSM-Def</td><td>DOD</td><td>11589/51</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.00" y="0" width="23.27" height="280" fill="#B91C1C"/><rect x="23.27" y="0" width="302.55" height="280" fill="#B91C1C"/><rect x="325.82" y="0" width="23.27" height="280" fill="#FFFFFF"/><rect x="349.09" y="0" width="23.27" height="280" fill="#0A2240"/><rect x="372.36" y="0" width="23.27" height="280" fill="#FFFFFF"/><rect x="395.64" y="0" width="23.27" height="280" fill="#B91C1C"/><rect x="418.91" y="0" width="186.18" height="280" fill="#EAB308"/><rect x="605.09" y="0" width="23.27" height="280" fill="#B91C1C"/><rect x="628.36" y="0" width="23.27" height="280" fill="#FFFFFF"/><rect x="651.64" y="0" width="23.27" height="280" fill="#0A2240"/><rect x="674.91" y="0" width="23.27" height="280" fill="#FFFFFF"/><rect x="698.18" y="0" width="302.55" height="280" fill="#B91C1C"/><rect x="1000.73" y="0" width="23.27" height="280" fill="#B91C1C"/>
+  <rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/>
+</svg></td>
+  <td><label><input type="radio" name="g61">G</label><label><input type="radio" name="g61">B</label></td>
+  <td><label><input type="radio" name="c61">G</label><label><input type="radio" name="c61">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p05-Image161.png" data-full="haskins-extracted/p05-Image161.png"></td>
+  <td class="wiki">—</td>
+</tr>
+<tr data-branch="DOD" data-name="Korean Service Medal" data-num="62">
+  <td class="num">62</td><td>Korean Service Medal</td><td>KSM</td><td>DOD</td><td>11589/51</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg"><rect x="0.0" y="0" width="23.3" height="280" fill="#888888"/><rect x="23.3" y="0" width="162.9" height="280" fill="#888888"/><rect x="186.2" y="0" width="46.5" height="280" fill="#888888"/><rect x="232.7" y="0" width="558.5" height="280" fill="#888888"/><rect x="791.3" y="0" width="46.5" height="280" fill="#888888"/><rect x="837.8" y="0" width="162.9" height="280" fill="#888888"/><rect x="1000.7" y="0" width="23.3" height="280" fill="#888888"/><rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/></svg></td>
+  <td><label><input type="radio" name="g62">G</label><label><input type="radio" name="g62">B</label></td>
+  <td><label><input type="radio" name="c62">G</label><label><input type="radio" name="c62">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p05-Image163.png" data-full="haskins-extracted/p05-Image163.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Korean_Service_Medal_ribbon.svg" target="_blank">Korean_Service_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="DOD" data-name="Antarctica Service Medal" data-num="63">
+  <td class="num">63</td><td>Antarctica Service Medal</td><td>ASM</td><td>DOD</td><td>11589/51</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g63">G</label><label><input type="radio" name="g63">B</label></td>
+  <td><label><input type="radio" name="c63">G</label><label><input type="radio" name="c63">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p05-Image165.png" data-full="haskins-extracted/p05-Image165.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Antarctica_Service_Medal_ribbon.svg" target="_blank">Antarctica_Service_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="DOD" data-name="Armed Forces Expeditionary Medal" data-num="64">
+  <td class="num">64</td><td>Armed Forces Expeditionary Medal</td><td>AFEM</td><td>DOD</td><td>11589/12</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg"><rect x="0.0" y="0" width="24.4" height="280" fill="#888888"/><rect x="24.4" y="0" width="48.8" height="280" fill="#888888"/><rect x="73.1" y="0" width="73.1" height="280" fill="#EAB308"/><rect x="146.3" y="0" width="73.1" height="280" fill="#888888"/><rect x="219.4" y="0" width="73.1" height="280" fill="#000000"/><rect x="292.6" y="0" width="170.7" height="280" fill="#4F8FC0"/><rect x="463.2" y="0" width="48.8" height="280" fill="#5F9BC4"/><rect x="512.0" y="0" width="48.8" height="280" fill="#B91C1C"/><rect x="560.8" y="0" width="170.7" height="280" fill="#4F8FC0"/><rect x="731.4" y="0" width="73.1" height="280" fill="#000000"/><rect x="804.6" y="0" width="73.1" height="280" fill="#888888"/><rect x="877.7" y="0" width="73.1" height="280" fill="#EAB308"/><rect x="950.9" y="0" width="48.8" height="280" fill="#888888"/><rect x="999.6" y="0" width="24.4" height="280" fill="#888888"/><rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/></svg></td>
+  <td><label><input type="radio" name="g64">G</label><label><input type="radio" name="g64">B</label></td>
+  <td><label><input type="radio" name="c64">G</label><label><input type="radio" name="c64">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p05-Image167.png" data-full="haskins-extracted/p05-Image167.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Armed_Forces_Expeditionary_Medal_ribbon.svg" target="_blank">Armed_Forces_Expeditionary_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Navy Expeditionary Medal" data-num="65">
+  <td class="num">65</td><td>Navy Expeditionary Medal</td><td>NEM</td><td>NAVY</td><td>11589/12</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g65">G</label><label><input type="radio" name="g65">B</label></td>
+  <td><label><input type="radio" name="c65">G</label><label><input type="radio" name="c65">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p05-Image169.png" data-full="haskins-extracted/p05-Image169.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Navy_Expeditionary_Medal_ribbon.svg" target="_blank">Navy_Expeditionary_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Marine Corps Expeditionary Medal" data-num="66">
+  <td class="num">66</td><td>Marine Corps Expeditionary Medal</td><td>MCEM</td><td>NAVY</td><td>11589/12</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g66">G</label><label><input type="radio" name="g66">B</label></td>
+  <td><label><input type="radio" name="c66">G</label><label><input type="radio" name="c66">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p05-Image171.png" data-full="haskins-extracted/p05-Image171.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Marine_Corps_Expeditionary_Medal_ribbon.svg" target="_blank">Marine_Corps_Expeditionary_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="DOD" data-name="Vietnam Service Medal" data-num="67">
+  <td class="num">67</td><td>Vietnam Service Medal</td><td>VSM</td><td>DOD</td><td>11589/51</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg"><rect x="0.0" y="0" width="23.3" height="280" fill="#888888"/><rect x="23.3" y="0" width="69.8" height="280" fill="#888888"/><rect x="93.1" y="0" width="232.7" height="280" fill="#888888"/><rect x="325.8" y="0" width="46.5" height="280" fill="#DC2626"/><rect x="372.4" y="0" width="116.4" height="280" fill="#888888"/><rect x="488.7" y="0" width="46.5" height="280" fill="#DC2626"/><rect x="535.3" y="0" width="116.4" height="280" fill="#888888"/><rect x="651.6" y="0" width="46.5" height="280" fill="#DC2626"/><rect x="698.2" y="0" width="232.7" height="280" fill="#888888"/><rect x="930.9" y="0" width="69.8" height="280" fill="#888888"/><rect x="1000.7" y="0" width="23.3" height="280" fill="#888888"/><rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/></svg></td>
+  <td><label><input type="radio" name="g67">G</label><label><input type="radio" name="g67">B</label></td>
+  <td><label><input type="radio" name="c67">G</label><label><input type="radio" name="c67">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p05-Image173.png" data-full="haskins-extracted/p05-Image173.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Vietnam_Service_Medal_ribbon.svg" target="_blank">Vietnam_Service_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="DOD" data-name="Southwest Asia Service Medal" data-num="68">
+  <td class="num">68</td><td>Southwest Asia Service Medal</td><td>SWASM</td><td>DOD</td><td>11589/51</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g68">G</label><label><input type="radio" name="g68">B</label></td>
+  <td><label><input type="radio" name="c68">G</label><label><input type="radio" name="c68">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p05-Image175.png" data-full="haskins-extracted/p05-Image175.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Southwest_Asia_Service_Medal_ribbon.svg" target="_blank">Southwest_Asia_Service_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="DOD" data-name="Kosovo Campaign Medal" data-num="69">
+  <td class="num">69</td><td>Kosovo Campaign Medal</td><td>KCM</td><td>DOD</td><td>11589/593</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.00" y="0" width="23.27" height="280" fill="#0A2240"/><rect x="23.27" y="0" width="349.09" height="280" fill="#0A2240"/><rect x="372.36" y="0" width="81.45" height="280" fill="#B91C1C"/><rect x="453.82" y="0" width="116.36" height="280" fill="#FFFFFF"/><rect x="570.18" y="0" width="81.45" height="280" fill="#0A2240"/><rect x="651.64" y="0" width="349.09" height="280" fill="#B91C1C"/><rect x="1000.73" y="0" width="23.27" height="280" fill="#B91C1C"/>
+  <rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/>
+</svg></td>
+  <td><label><input type="radio" name="g69">G</label><label><input type="radio" name="g69">B</label></td>
+  <td><label><input type="radio" name="c69">G</label><label><input type="radio" name="c69">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p05-Image177.png" data-full="haskins-extracted/p05-Image177.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Kosovo_Campaign_Medal_ribbon.svg" target="_blank">Kosovo_Campaign_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="DOD" data-name="Afghanistan Campaign Medal" data-num="70">
+  <td class="num">70</td><td>Afghanistan Campaign Medal</td><td>ACM</td><td>DOD</td><td>11589/593</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g70">G</label><label><input type="radio" name="g70">B</label></td>
+  <td><label><input type="radio" name="c70">G</label><label><input type="radio" name="c70">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p05-Image179.png" data-full="haskins-extracted/p05-Image179.png"></td>
+  <td class="wiki">—</td>
+</tr>
+<tr data-branch="DOD" data-name="Iraq Campaign Medal" data-num="71">
+  <td class="num">71</td><td>Iraq Campaign Medal</td><td>ICM</td><td>DOD</td><td>11589/593</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g71">G</label><label><input type="radio" name="g71">B</label></td>
+  <td><label><input type="radio" name="c71">G</label><label><input type="radio" name="c71">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p05-Image181.png" data-full="haskins-extracted/p05-Image181.png"></td>
+  <td class="wiki">—</td>
+</tr>
+<tr data-branch="DOD" data-name="Global War on Terrorism Expeditionary Medal" data-num="72">
+  <td class="num">72</td><td>Global War on Terrorism Expeditionary Medal</td><td>GWOTEM</td><td>DOD</td><td>11589/12</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.00" y="0" width="46.55" height="280" fill="#4F8FC0"/><rect x="46.55" y="0" width="69.82" height="280" fill="#4F8FC0"/><rect x="116.36" y="0" width="69.82" height="280" fill="#0A2240"/><rect x="186.18" y="0" width="46.55" height="280" fill="#FFFFFF"/><rect x="232.73" y="0" width="69.82" height="280" fill="#0A2240"/><rect x="302.55" y="0" width="46.55" height="280" fill="#4F8FC0"/><rect x="349.09" y="0" width="46.55" height="280" fill="#EAB308"/><rect x="395.64" y="0" width="46.55" height="280" fill="#4F8FC0"/><rect x="442.18" y="0" width="139.64" height="280" fill="#B91C1C"/><rect x="581.82" y="0" width="46.55" height="280" fill="#4F8FC0"/><rect x="628.36" y="0" width="46.55" height="280" fill="#EAB308"/><rect x="674.91" y="0" width="46.55" height="280" fill="#4F8FC0"/><rect x="721.45" y="0" width="69.82" height="280" fill="#0A2240"/><rect x="791.27" y="0" width="46.55" height="280" fill="#FFFFFF"/><rect x="837.82" y="0" width="69.82" height="280" fill="#0A2240"/><rect x="907.64" y="0" width="69.82" height="280" fill="#4F8FC0"/><rect x="977.45" y="0" width="46.55" height="280" fill="#4F8FC0"/>
+  <rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/>
+</svg></td>
+  <td><label><input type="radio" name="g72">G</label><label><input type="radio" name="g72">B</label></td>
+  <td><label><input type="radio" name="c72">G</label><label><input type="radio" name="c72">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p05-Image183.png" data-full="haskins-extracted/p05-Image183.png"></td>
+  <td class="wiki">—</td>
+</tr>
+<tr data-branch="DOD" data-name="Global War on Terrorism Service Medal" data-num="73">
+  <td class="num">73</td><td>Global War on Terrorism Service Medal</td><td>GWOTSM</td><td>DOD</td><td>11589/51</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.00" y="0" width="23.27" height="280" fill="#0A2240"/><rect x="23.27" y="0" width="93.09" height="280" fill="#0A2240"/><rect x="116.36" y="0" width="93.09" height="280" fill="#EAB308"/><rect x="209.45" y="0" width="93.09" height="280" fill="#B91C1C"/><rect x="302.55" y="0" width="46.55" height="280" fill="#0A2240"/><rect x="349.09" y="0" width="46.55" height="280" fill="#FFFFFF"/><rect x="395.64" y="0" width="232.73" height="280" fill="#0A2240"/><rect x="628.36" y="0" width="46.55" height="280" fill="#FFFFFF"/><rect x="674.91" y="0" width="46.55" height="280" fill="#0A2240"/><rect x="721.45" y="0" width="93.09" height="280" fill="#B91C1C"/><rect x="814.55" y="0" width="93.09" height="280" fill="#EAB308"/><rect x="907.64" y="0" width="93.09" height="280" fill="#0A2240"/><rect x="1000.73" y="0" width="23.27" height="280" fill="#0A2240"/>
+  <rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/>
+</svg></td>
+  <td><label><input type="radio" name="g73">G</label><label><input type="radio" name="g73">B</label></td>
+  <td><label><input type="radio" name="c73">G</label><label><input type="radio" name="c73">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p06-Image187.png" data-full="haskins-extracted/p06-Image187.png"></td>
+  <td class="wiki">—</td>
+</tr>
+<tr data-branch="DOD" data-name="Korean Defense Service Medal" data-num="74">
+  <td class="num">74</td><td>Korean Defense Service Medal</td><td>KDSM</td><td>DOD</td><td>11589/51</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g74">G</label><label><input type="radio" name="g74">B</label></td>
+  <td><label><input type="radio" name="c74">G</label><label><input type="radio" name="c74">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p06-Image189.png" data-full="haskins-extracted/p06-Image189.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Korea_Defense_Service_Medal_ribbon.svg" target="_blank">Korea_Defense_Service_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="DOD" data-name="Armed Forces Service Medal" data-num="75">
+  <td class="num">75</td><td>Armed Forces Service Medal</td><td>AFSM</td><td>DOD</td><td>11589/51</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg"><rect x="0.0" y="0" width="23.3" height="280" fill="#888888"/><rect x="23.3" y="0" width="23.3" height="280" fill="#888888"/><rect x="46.5" y="0" width="93.1" height="280" fill="#888888"/><rect x="139.6" y="0" width="93.1" height="280" fill="#888888"/><rect x="232.7" y="0" width="93.1" height="280" fill="#888888"/><rect x="325.8" y="0" width="93.1" height="280" fill="#888888"/><rect x="418.9" y="0" width="186.2" height="280" fill="#4F8FC0"/><rect x="605.1" y="0" width="93.1" height="280" fill="#888888"/><rect x="698.2" y="0" width="93.1" height="280" fill="#888888"/><rect x="791.3" y="0" width="93.1" height="280" fill="#888888"/><rect x="884.4" y="0" width="93.1" height="280" fill="#888888"/><rect x="977.5" y="0" width="23.3" height="280" fill="#888888"/><rect x="1000.7" y="0" width="23.3" height="280" fill="#888888"/><rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/></svg></td>
+  <td><label><input type="radio" name="g75">G</label><label><input type="radio" name="g75">B</label></td>
+  <td><label><input type="radio" name="c75">G</label><label><input type="radio" name="c75">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p06-Image191.png" data-full="haskins-extracted/p06-Image191.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Armed_Forces_Service_Medal_ribbon.svg" target="_blank">Armed_Forces_Service_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="DOD" data-name="Humanitarian Service Medal" data-num="76">
+  <td class="num">76</td><td>Humanitarian Service Medal</td><td>HSM</td><td>DOD</td><td>11589/51</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g76">G</label><label><input type="radio" name="g76">B</label></td>
+  <td><label><input type="radio" name="c76">G</label><label><input type="radio" name="c76">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p06-Image193.png" data-full="haskins-extracted/p06-Image193.png"></td>
+  <td class="wiki">—</td>
+</tr>
+<tr data-branch="DOD" data-name="Military Outstanding Volunteer Service Medal" data-num="77">
+  <td class="num">77</td><td>Military Outstanding Volunteer Service Medal</td><td>MOVSM</td><td>DOD</td><td>11589/51</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g77">G</label><label><input type="radio" name="g77">B</label></td>
+  <td><label><input type="radio" name="c77">G</label><label><input type="radio" name="c77">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p06-Image195.png" data-full="haskins-extracted/p06-Image195.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Military_Outstanding_Volunteer_Service_Medal_ribbon.svg" target="_blank">Military_Outstanding_Volunteer_Service_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="AFSF" data-name="Nuclear Deterrence Operations Service Medal" data-num="78">
+  <td class="num">78</td><td>Nuclear Deterrence Operations Service Medal</td><td>NDOSM</td><td>AFSF</td><td>11589/51</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg"><rect x="0.0" y="0" width="23.3" height="280" fill="#5F9BC4"/><rect x="23.3" y="0" width="81.5" height="280" fill="#5F9BC4"/><rect x="104.7" y="0" width="46.5" height="280" fill="#888888"/><rect x="151.3" y="0" width="46.5" height="280" fill="#5F9BC4"/><rect x="197.8" y="0" width="34.9" height="280" fill="#888888"/><rect x="232.7" y="0" width="58.2" height="280" fill="#5F9BC4"/><rect x="290.9" y="0" width="23.3" height="280" fill="#B91C1C"/><rect x="314.2" y="0" width="395.6" height="280" fill="#5F9BC4"/><rect x="709.8" y="0" width="23.3" height="280" fill="#B91C1C"/><rect x="733.1" y="0" width="58.2" height="280" fill="#5F9BC4"/><rect x="791.3" y="0" width="34.9" height="280" fill="#888888"/><rect x="826.2" y="0" width="46.5" height="280" fill="#5F9BC4"/><rect x="872.7" y="0" width="46.5" height="280" fill="#888888"/><rect x="919.3" y="0" width="81.5" height="280" fill="#5F9BC4"/><rect x="1000.7" y="0" width="23.3" height="280" fill="#5F9BC4"/><rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/></svg></td>
+  <td><label><input type="radio" name="g78">G</label><label><input type="radio" name="g78">B</label></td>
+  <td><label><input type="radio" name="c78">G</label><label><input type="radio" name="c78">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p06-Image197.png" data-full="haskins-extracted/p06-Image197.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Nuclear_Deterrence_Operations_Service_Medal_ribbon.svg" target="_blank">Nuclear_Deterrence_Operations_Service_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="AFSF" data-name="Air and Space Campaign Medal" data-num="79">
+  <td class="num">79</td><td>Air and Space Campaign Medal</td><td>ASCM</td><td>AFSF</td><td>11589/593</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg"><rect x="0.0" y="0" width="23.3" height="280" fill="#888888"/><rect x="23.3" y="0" width="46.5" height="280" fill="#888888"/><rect x="69.8" y="0" width="46.5" height="280" fill="#B91C1C"/><rect x="116.4" y="0" width="162.9" height="280" fill="#5F9BC4"/><rect x="279.3" y="0" width="46.5" height="280" fill="#888888"/><rect x="325.8" y="0" width="69.8" height="280" fill="#FFFFFF"/><rect x="395.6" y="0" width="232.7" height="280" fill="#888888"/><rect x="628.4" y="0" width="69.8" height="280" fill="#FFFFFF"/><rect x="698.2" y="0" width="46.5" height="280" fill="#888888"/><rect x="744.7" y="0" width="162.9" height="280" fill="#5F9BC4"/><rect x="907.6" y="0" width="46.5" height="280" fill="#B91C1C"/><rect x="954.2" y="0" width="46.5" height="280" fill="#888888"/><rect x="1000.7" y="0" width="23.3" height="280" fill="#888888"/><rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/></svg></td>
+  <td><label><input type="radio" name="g79">G</label><label><input type="radio" name="g79">B</label></td>
+  <td><label><input type="radio" name="c79">G</label><label><input type="radio" name="c79">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p06-Image199.png" data-full="haskins-extracted/p06-Image199.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Air_and_Space_Campaign_Medal_ribbon.svg" target="_blank">Air_and_Space_Campaign_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="AFSF" data-name="Air Force Good Conduct Medal" data-num="80">
+  <td class="num">80</td><td>Air Force Good Conduct Medal</td><td>AFGCM</td><td>AFSF</td><td>11589/577</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g80">G</label><label><input type="radio" name="g80">B</label></td>
+  <td><label><input type="radio" name="c80">G</label><label><input type="radio" name="c80">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p06-Image201.png" data-full="haskins-extracted/p06-Image201.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Air_Force_Good_Conduct_Medal_ribbon.svg" target="_blank">Air_Force_Good_Conduct_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="ARMY" data-name="Army Good Conduct Medal" data-num="81">
+  <td class="num">81</td><td>Army Good Conduct Medal</td><td>AGCM</td><td>ARMY</td><td>11589/67</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg"><rect x="0.0" y="0" width="46.5" height="280" fill="#888888"/><rect x="46.5" y="0" width="23.3" height="280" fill="#888888"/><rect x="69.8" y="0" width="46.5" height="280" fill="#FFFFFF"/><rect x="116.4" y="0" width="46.5" height="280" fill="#888888"/><rect x="162.9" y="0" width="46.5" height="280" fill="#FFFFFF"/><rect x="209.5" y="0" width="46.5" height="280" fill="#888888"/><rect x="256.0" y="0" width="46.5" height="280" fill="#FFFFFF"/><rect x="302.5" y="0" width="418.9" height="280" fill="#888888"/><rect x="721.5" y="0" width="46.5" height="280" fill="#FFFFFF"/><rect x="768.0" y="0" width="46.5" height="280" fill="#888888"/><rect x="814.5" y="0" width="46.5" height="280" fill="#FFFFFF"/><rect x="861.1" y="0" width="46.5" height="280" fill="#888888"/><rect x="907.6" y="0" width="46.5" height="280" fill="#FFFFFF"/><rect x="954.2" y="0" width="23.3" height="280" fill="#888888"/><rect x="977.5" y="0" width="46.5" height="280" fill="#888888"/><rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/></svg></td>
+  <td><label><input type="radio" name="g81">G</label><label><input type="radio" name="g81">B</label></td>
+  <td><label><input type="radio" name="c81">G</label><label><input type="radio" name="c81">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p06-Image203.png" data-full="haskins-extracted/p06-Image203.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Army_Good_Conduct_Medal_ribbon.svg" target="_blank">Army_Good_Conduct_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Marine Corps Good Conduct Medal" data-num="82">
+  <td class="num">82</td><td>Marine Corps Good Conduct Medal</td><td>MCGCM</td><td>NAVY</td><td>11589/67</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g82">G</label><label><input type="radio" name="g82">B</label></td>
+  <td><label><input type="radio" name="c82">G</label><label><input type="radio" name="c82">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p06-Image205.png" data-full="haskins-extracted/p06-Image205.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:U.S._Marine_Corps_Good_Conduct_Medal_ribbon.svg" target="_blank">U.S._Marine_Corps_Good_Conduct_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Navy Good Conduct Medal" data-num="83">
+  <td class="num">83</td><td>Navy Good Conduct Medal</td><td>NGCM</td><td>NAVY</td><td>11589/67</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g83">G</label><label><input type="radio" name="g83">B</label></td>
+  <td><label><input type="radio" name="c83">G</label><label><input type="radio" name="c83">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p06-Image207.png" data-full="haskins-extracted/p06-Image207.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Navy_Good_Conduct_Medal_ribbon.svg" target="_blank">Navy_Good_Conduct_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="USCG" data-name="Coast Guard Good Conduct Medal" data-num="84">
+  <td class="num">84</td><td>Coast Guard Good Conduct Medal</td><td>CGRGCM</td><td>USCG</td><td>11589/67</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.00" y="0" width="23.27" height="280" fill="#5F9BC4"/><rect x="23.27" y="0" width="23.27" height="280" fill="#5F9BC4"/><rect x="46.55" y="0" width="23.27" height="280" fill="#EAB308"/><rect x="69.82" y="0" width="349.09" height="280" fill="#B91C1C"/><rect x="418.91" y="0" width="58.18" height="280" fill="#5F9BC4"/><rect x="477.09" y="0" width="69.82" height="280" fill="#FFFFFF"/><rect x="546.91" y="0" width="58.18" height="280" fill="#5F9BC4"/><rect x="605.09" y="0" width="349.09" height="280" fill="#B91C1C"/><rect x="954.18" y="0" width="23.27" height="280" fill="#EAB308"/><rect x="977.45" y="0" width="23.27" height="280" fill="#5F9BC4"/><rect x="1000.73" y="0" width="23.27" height="280" fill="#5F9BC4"/>
+  <rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/>
+</svg></td>
+  <td><label><input type="radio" name="g84">G</label><label><input type="radio" name="g84">B</label></td>
+  <td><label><input type="radio" name="c84">G</label><label><input type="radio" name="c84">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p06-Image209.png" data-full="haskins-extracted/p06-Image209.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Coast_Guard_Good_Conduct_Medal_ribbon.svg" target="_blank">Coast_Guard_Good_Conduct_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="DOD" data-name="Armed Forces Reserve Medal" data-num="85">
+  <td class="num">85</td><td>Armed Forces Reserve Medal</td><td>AFRM</td><td>DOD</td><td>11589/12</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g85">G</label><label><input type="radio" name="g85">B</label></td>
+  <td><label><input type="radio" name="c85">G</label><label><input type="radio" name="c85">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p06-Image211.png" data-full="haskins-extracted/p06-Image211.png"></td>
+  <td class="wiki">—</td>
+</tr>
+<tr data-branch="ARMY" data-name="Army Reserve Components Achievement Medal" data-num="86">
+  <td class="num">86</td><td>Army Reserve Components Achievement Medal</td><td>ARCAM</td><td>ARMY</td><td>11589/134</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g86">G</label><label><input type="radio" name="g86">B</label></td>
+  <td><label><input type="radio" name="c86">G</label><label><input type="radio" name="c86">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p06-Image213.png" data-full="haskins-extracted/p06-Image213.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Army_Reserve_Components_Achievement_Medal_ribbon.svg" target="_blank">Army_Reserve_Components_Achievement_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Naval Reserve Medal" data-num="87">
+  <td class="num">87</td><td>Naval Reserve Medal</td><td>NRM</td><td>NAVY</td><td>11589/91</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.00" y="0" width="85.33" height="280" fill="#1E3A8A"/><rect x="85.33" y="0" width="85.33" height="280" fill="#1E3A8A"/><rect x="170.67" y="0" width="170.67" height="280" fill="#F5C518"/><rect x="341.33" y="0" width="341.33" height="280" fill="#DC2626"/><rect x="682.67" y="0" width="170.67" height="280" fill="#F5C518"/><rect x="853.33" y="0" width="85.33" height="280" fill="#1E3A8A"/><rect x="938.67" y="0" width="85.33" height="280" fill="#1E3A8A"/>
+  <rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/>
+</svg></td>
+  <td><label><input type="radio" name="g87">G</label><label><input type="radio" name="g87">B</label></td>
+  <td><label><input type="radio" name="c87">G</label><label><input type="radio" name="c87">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p06-Image215.png" data-full="haskins-extracted/p06-Image215.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Naval_Reserve_Medal_ribbon.svg" target="_blank">Naval_Reserve_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Naval Reserve Meritorious Service Medal" data-num="88">
+  <td class="num">88</td><td>Naval Reserve Meritorious Service Medal</td><td>NRMSM</td><td>NAVY</td><td>11589/51</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g88">G</label><label><input type="radio" name="g88">B</label></td>
+  <td><label><input type="radio" name="c88">G</label><label><input type="radio" name="c88">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p06-Image217.png" data-full="haskins-extracted/p06-Image217.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Naval_Reserve_Meritorious_Service_Medal_ribbon.svg" target="_blank">Naval_Reserve_Meritorious_Service_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Selected Marine Corps Reserve Medal" data-num="89">
+  <td class="num">89</td><td>Selected Marine Corps Reserve Medal</td><td>SMCRM</td><td>NAVY</td><td>11589/91</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.00" y="0" width="85.33" height="280" fill="#B91C1C"/><rect x="85.33" y="0" width="42.67" height="280" fill="#B91C1C"/><rect x="128.00" y="0" width="768.00" height="280" fill="#F5C518"/><rect x="896.00" y="0" width="42.67" height="280" fill="#B91C1C"/><rect x="938.67" y="0" width="85.33" height="280" fill="#B91C1C"/>
+  <rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/>
+</svg></td>
+  <td><label><input type="radio" name="g89">G</label><label><input type="radio" name="g89">B</label></td>
+  <td><label><input type="radio" name="c89">G</label><label><input type="radio" name="c89">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p06-Image219.png" data-full="haskins-extracted/p06-Image219.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Selected_Marine_Corps_Reserve_Medal_ribbon.svg" target="_blank">Selected_Marine_Corps_Reserve_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Marine Corps Reserve Ribbon" data-num="90">
+  <td class="num">90</td><td>Marine Corps Reserve Ribbon</td><td>MCRM</td><td>NAVY</td><td>11589/658</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.00" y="0" width="85.33" height="280" fill="#B91C1C"/><rect x="85.33" y="0" width="42.67" height="280" fill="#B91C1C"/><rect x="128.00" y="0" width="768.00" height="280" fill="#F5C518"/><rect x="896.00" y="0" width="42.67" height="280" fill="#B91C1C"/><rect x="938.67" y="0" width="85.33" height="280" fill="#B91C1C"/>
+  <rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/>
+</svg></td>
+  <td><label><input type="radio" name="g90">G</label><label><input type="radio" name="g90">B</label></td>
+  <td><label><input type="radio" name="c90">G</label><label><input type="radio" name="c90">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p06-Image221.png" data-full="haskins-extracted/p06-Image221.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Marine_Corps_Reserve_Ribbon.svg" target="_blank">Marine_Corps_Reserve_Ribbon.svg</a></td>
+</tr>
+<tr data-branch="AFSF" data-name="Air Reserve Forces Meritorious Service Medal" data-num="91">
+  <td class="num">91</td><td>Air Reserve Forces Meritorious Service Medal</td><td>AFRMSM</td><td>AFSF</td><td>11589/577</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g91">G</label><label><input type="radio" name="g91">B</label></td>
+  <td><label><input type="radio" name="c91">G</label><label><input type="radio" name="c91">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p06-Image223.png" data-full="haskins-extracted/p06-Image223.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Air_Reserve_Forces_Meritorious_Service_Medal_ribbon.svg" target="_blank">Air_Reserve_Forces_Meritorious_Service_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="AFSF" data-name="Air Force Longevity Service Award" data-num="92">
+  <td class="num">92</td><td>Air Force Longevity Service Award</td><td>AFLSA</td><td>AFSF</td><td>11589/577</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg"><rect x="0.0" y="0" width="23.3" height="280" fill="#5F9BC4"/><rect x="23.3" y="0" width="69.8" height="280" fill="#5F9BC4"/><rect x="93.1" y="0" width="93.1" height="280" fill="#888888"/><rect x="186.2" y="0" width="93.1" height="280" fill="#5F9BC4"/><rect x="279.3" y="0" width="93.1" height="280" fill="#888888"/><rect x="372.4" y="0" width="279.3" height="280" fill="#5F9BC4"/><rect x="651.6" y="0" width="93.1" height="280" fill="#888888"/><rect x="744.7" y="0" width="93.1" height="280" fill="#5F9BC4"/><rect x="837.8" y="0" width="93.1" height="280" fill="#888888"/><rect x="930.9" y="0" width="69.8" height="280" fill="#5F9BC4"/><rect x="1000.7" y="0" width="23.3" height="280" fill="#5F9BC4"/><rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/></svg></td>
+  <td><label><input type="radio" name="g92">G</label><label><input type="radio" name="g92">B</label></td>
+  <td><label><input type="radio" name="c92">G</label><label><input type="radio" name="c92">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p06-Image225.png" data-full="haskins-extracted/p06-Image225.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Air_Force_Longevity_Service_Award_ribbon.svg" target="_blank">Air_Force_Longevity_Service_Award_ribbon.svg</a></td>
+</tr>
+<tr data-branch="AFSF" data-name="Air Force Training Ribbon" data-num="93">
+  <td class="num">93</td><td>Air Force Training Ribbon</td><td>AFTR</td><td>AFSF</td><td>11589/577</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g93">G</label><label><input type="radio" name="g93">B</label></td>
+  <td><label><input type="radio" name="c93">G</label><label><input type="radio" name="c93">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p06-Image227.png" data-full="haskins-extracted/p06-Image227.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Air_Force_Training_Ribbon.svg" target="_blank">Air_Force_Training_Ribbon.svg</a></td>
+</tr>
+<tr data-branch="AFSF" data-name="Air Force Overseas Ribbon (Short/Long)" data-num="94">
+  <td class="num">94</td><td>Air Force Overseas Ribbon (Short/Long)</td><td>AFOR</td><td>AFSF</td><td>11589/577</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g94">G</label><label><input type="radio" name="g94">B</label></td>
+  <td><label><input type="radio" name="c94">G</label><label><input type="radio" name="c94">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p06-Image229.png" data-full="haskins-extracted/p06-Image229.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Air_Force_Overseas_Ribbon_Short_Tour.svg" target="_blank">Air_Force_Overseas_Ribbon_Short_Tour.svg</a></td>
+</tr>
+<tr data-branch="AFSF" data-name="Air Force Overseas Ribbon - Long Tour" data-num="95">
+  <td class="num">95</td><td>Air Force Overseas Ribbon - Long Tour</td><td>AFOSR</td><td>AFSF</td><td>11589/577</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g95">G</label><label><input type="radio" name="g95">B</label></td>
+  <td><label><input type="radio" name="c95">G</label><label><input type="radio" name="c95">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p07-Image189.png" data-full="haskins-extracted/p07-Image189.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Air_Force_Overseas_Ribbon_Long_Tour.svg" target="_blank">Air_Force_Overseas_Ribbon_Long_Tour.svg</a></td>
+</tr>
+<tr data-branch="AFSF" data-name="Air Force Overseas Ribbon - Short Tour" data-num="96">
+  <td class="num">96</td><td>Air Force Overseas Ribbon - Short Tour</td><td>AFOSR-ST</td><td>AFSF</td><td>11589/577</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g96">G</label><label><input type="radio" name="g96">B</label></td>
+  <td><label><input type="radio" name="c96">G</label><label><input type="radio" name="c96">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p07-Image233.png" data-full="haskins-extracted/p07-Image233.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Air_Force_Overseas_Ribbon_Short_Tour.svg" target="_blank">Air_Force_Overseas_Ribbon_Short_Tour.svg</a></td>
+</tr>
+<tr data-branch="AFSF" data-name="Air Force Expeditionary Service Ribbon" data-num="97">
+  <td class="num">97</td><td>Air Force Expeditionary Service Ribbon</td><td>AFESR</td><td>AFSF</td><td>11589/577</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g97">G</label><label><input type="radio" name="g97">B</label></td>
+  <td><label><input type="radio" name="c97">G</label><label><input type="radio" name="c97">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p07-Image235.png" data-full="haskins-extracted/p07-Image235.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Air_Force_Expeditionary_Service_Ribbon.svg" target="_blank">Air_Force_Expeditionary_Service_Ribbon.svg</a></td>
+</tr>
+<tr data-branch="AFSF" data-name="Air Force Special Duty Ribbon" data-num="98">
+  <td class="num">98</td><td>Air Force Special Duty Ribbon</td><td>AFSDR</td><td>AFSF</td><td>11589/577</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g98">G</label><label><input type="radio" name="g98">B</label></td>
+  <td><label><input type="radio" name="c98">G</label><label><input type="radio" name="c98">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p07-Image237.png" data-full="haskins-extracted/p07-Image237.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Air_Force_Special_Duty_Ribbon.svg" target="_blank">Air_Force_Special_Duty_Ribbon.svg</a></td>
+</tr>
+<tr data-branch="AFSF" data-name="Air Force NCO PME Graduate Ribbon" data-num="99">
+  <td class="num">99</td><td>Air Force NCO PME Graduate Ribbon</td><td>AFNCOA</td><td>AFSF</td><td>11589/577</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g99">G</label><label><input type="radio" name="g99">B</label></td>
+  <td><label><input type="radio" name="c99">G</label><label><input type="radio" name="c99">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p07-Image239.png" data-full="haskins-extracted/p07-Image239.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Air_Force_NCO_PME_Graduate_Ribbon.svg" target="_blank">Air_Force_NCO_PME_Graduate_Ribbon.svg</a></td>
+</tr>
+<tr data-branch="AFSF" data-name="Air Force Small Arms Expert Marksmanship Ribbon" data-num="100">
+  <td class="num">100</td><td>Air Force Small Arms Expert Marksmanship Ribbon</td><td>AFSAMR</td><td>AFSF</td><td>11589/577</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g100">G</label><label><input type="radio" name="g100">B</label></td>
+  <td><label><input type="radio" name="c100">G</label><label><input type="radio" name="c100">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p07-Image241.png" data-full="haskins-extracted/p07-Image241.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Air_Force_Small_Arms_Expert_Marksmanship_Ribbon.svg" target="_blank">Air_Force_Small_Arms_Expert_Marksmanship_Ribbon.svg</a></td>
+</tr>
+<tr data-branch="ARMY" data-name="Army Service Ribbon" data-num="101">
+  <td class="num">101</td><td>Army Service Ribbon</td><td>ASR</td><td>ARMY</td><td>11589/50</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg"><rect x="0.0" y="0" width="23.3" height="280" fill="#B91C1C"/><rect x="23.3" y="0" width="139.6" height="280" fill="#B91C1C"/><rect x="162.9" y="0" width="116.4" height="280" fill="#EA580C"/><rect x="279.3" y="0" width="69.8" height="280" fill="#EAB308"/><rect x="349.1" y="0" width="93.1" height="280" fill="#888888"/><rect x="442.2" y="0" width="139.6" height="280" fill="#5F9BC4"/><rect x="581.8" y="0" width="93.1" height="280" fill="#888888"/><rect x="674.9" y="0" width="69.8" height="280" fill="#EAB308"/><rect x="744.7" y="0" width="116.4" height="280" fill="#EA580C"/><rect x="861.1" y="0" width="139.6" height="280" fill="#B91C1C"/><rect x="1000.7" y="0" width="23.3" height="280" fill="#B91C1C"/><rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/></svg></td>
+  <td><label><input type="radio" name="g101">G</label><label><input type="radio" name="g101">B</label></td>
+  <td><label><input type="radio" name="c101">G</label><label><input type="radio" name="c101">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p07-Image243.png" data-full="haskins-extracted/p07-Image243.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Army_Service_Ribbon.svg" target="_blank">Army_Service_Ribbon.svg</a></td>
+</tr>
+<tr data-branch="ARMY" data-name="Army Overseas Service Ribbon" data-num="102">
+  <td class="num">102</td><td>Army Overseas Service Ribbon</td><td>AOSR</td><td>ARMY</td><td>11589/50</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg"><rect x="0.0" y="0" width="23.3" height="280" fill="#888888"/><rect x="23.3" y="0" width="116.4" height="280" fill="#888888"/><rect x="139.6" y="0" width="232.7" height="280" fill="#888888"/><rect x="372.4" y="0" width="46.5" height="280" fill="#EAB308"/><rect x="418.9" y="0" width="186.2" height="280" fill="#888888"/><rect x="605.1" y="0" width="46.5" height="280" fill="#EAB308"/><rect x="651.6" y="0" width="232.7" height="280" fill="#888888"/><rect x="884.4" y="0" width="116.4" height="280" fill="#888888"/><rect x="1000.7" y="0" width="23.3" height="280" fill="#888888"/><rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/></svg></td>
+  <td><label><input type="radio" name="g102">G</label><label><input type="radio" name="g102">B</label></td>
+  <td><label><input type="radio" name="c102">G</label><label><input type="radio" name="c102">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p07-Image245.png" data-full="haskins-extracted/p07-Image245.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Army_Overseas_Service_Ribbon.svg" target="_blank">Army_Overseas_Service_Ribbon.svg</a></td>
+</tr>
+<tr data-branch="ARMY" data-name="Army NCO Professional Development Ribbon" data-num="103">
+  <td class="num">103</td><td>Army NCO Professional Development Ribbon</td><td>ANCOPDR</td><td>ARMY</td><td>11589/283</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg"><rect x="0.0" y="0" width="23.3" height="280" fill="#888888"/><rect x="23.3" y="0" width="116.4" height="280" fill="#888888"/><rect x="139.6" y="0" width="93.1" height="280" fill="#EAB308"/><rect x="232.7" y="0" width="139.6" height="280" fill="#888888"/><rect x="372.4" y="0" width="46.5" height="280" fill="#EAB308"/><rect x="418.9" y="0" width="186.2" height="280" fill="#888888"/><rect x="605.1" y="0" width="46.5" height="280" fill="#EAB308"/><rect x="651.6" y="0" width="139.6" height="280" fill="#888888"/><rect x="791.3" y="0" width="93.1" height="280" fill="#EAB308"/><rect x="884.4" y="0" width="116.4" height="280" fill="#888888"/><rect x="1000.7" y="0" width="23.3" height="280" fill="#888888"/><rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/></svg></td>
+  <td><label><input type="radio" name="g103">G</label><label><input type="radio" name="g103">B</label></td>
+  <td><label><input type="radio" name="c103">G</label><label><input type="radio" name="c103">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p07-Image247.png" data-full="haskins-extracted/p07-Image247.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Non-Commissioned_Officer_Professional_Development_Ribbon.svg" target="_blank">Non-Commissioned_Officer_Professional_Development_Ribbon.svg</a></td>
+</tr>
+<tr data-branch="ARMY" data-name="Army Sea Duty Ribbon" data-num="104">
+  <td class="num">104</td><td>Army Sea Duty Ribbon</td><td>ASDR</td><td>ARMY</td><td>11589/603</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg"><rect x="0.0" y="0" width="23.3" height="280" fill="#1E3A8A"/><rect x="23.3" y="0" width="46.5" height="280" fill="#1E3A8A"/><rect x="69.8" y="0" width="116.4" height="280" fill="#B91C1C"/><rect x="186.2" y="0" width="116.4" height="280" fill="#F5C518"/><rect x="302.5" y="0" width="69.8" height="280" fill="#15803D"/><rect x="372.4" y="0" width="93.1" height="280" fill="#888888"/><rect x="465.5" y="0" width="34.9" height="280" fill="#888888"/><rect x="500.4" y="0" width="23.3" height="280" fill="#F5C518"/><rect x="523.6" y="0" width="34.9" height="280" fill="#888888"/><rect x="558.5" y="0" width="93.1" height="280" fill="#888888"/><rect x="651.6" y="0" width="69.8" height="280" fill="#15803D"/><rect x="721.5" y="0" width="116.4" height="280" fill="#F5C518"/><rect x="837.8" y="0" width="116.4" height="280" fill="#B91C1C"/><rect x="954.2" y="0" width="46.5" height="280" fill="#1E3A8A"/><rect x="1000.7" y="0" width="23.3" height="280" fill="#1E3A8A"/><rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/></svg></td>
+  <td><label><input type="radio" name="g104">G</label><label><input type="radio" name="g104">B</label></td>
+  <td><label><input type="radio" name="c104">G</label><label><input type="radio" name="c104">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p07-Image249.png" data-full="haskins-extracted/p07-Image249.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:U.S._Army_Sea_Duty_Ribbon.svg" target="_blank">U.S._Army_Sea_Duty_Ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Fleet Marine Force Ribbon" data-num="105">
+  <td class="num">105</td><td>Fleet Marine Force Ribbon</td><td>FMFR</td><td>NAVY</td><td>11589/294</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g105">G</label><label><input type="radio" name="g105">B</label></td>
+  <td><label><input type="radio" name="c105">G</label><label><input type="radio" name="c105">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p07-Image251.png" data-full="haskins-extracted/p07-Image251.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Fleet_Marine_Force_Ribbon.svg" target="_blank">Fleet_Marine_Force_Ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Navy & Marine Corps Overseas Service Ribbon" data-num="106">
+  <td class="num">106</td><td>Navy & Marine Corps Overseas Service Ribbon</td><td>NMOSR</td><td>NAVY</td><td>11589/282</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g106">G</label><label><input type="radio" name="g106">B</label></td>
+  <td><label><input type="radio" name="c106">G</label><label><input type="radio" name="c106">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p07-Image253.png" data-full="haskins-extracted/p07-Image253.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Navy_and_Marine_Corps_Overseas_Service_Ribbon.svg" target="_blank">Navy_and_Marine_Corps_Overseas_Service_Ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Navy Arctic Service Ribbon" data-num="107">
+  <td class="num">107</td><td>Navy Arctic Service Ribbon</td><td>NASR</td><td>NAVY</td><td>11589/232</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g107">G</label><label><input type="radio" name="g107">B</label></td>
+  <td><label><input type="radio" name="c107">G</label><label><input type="radio" name="c107">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p07-Image255.png" data-full="haskins-extracted/p07-Image255.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Navy_Arctic_Service_Ribbon.svg" target="_blank">Navy_Arctic_Service_Ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Navy Reserve Sea Service Ribbon" data-num="108">
+  <td class="num">108</td><td>Navy Reserve Sea Service Ribbon</td><td>NRSSR</td><td>NAVY</td><td>11589/299</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g108">G</label><label><input type="radio" name="g108">B</label></td>
+  <td><label><input type="radio" name="c108">G</label><label><input type="radio" name="c108">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p07-Image257.png" data-full="haskins-extracted/p07-Image257.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Navy_Reserve_Sea_Service_Ribbon.svg" target="_blank">Navy_Reserve_Sea_Service_Ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Navy Recruiting Service Ribbon" data-num="109">
+  <td class="num">109</td><td>Navy Recruiting Service Ribbon</td><td>NRSR</td><td>NAVY</td><td>11589/474</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g109">G</label><label><input type="radio" name="g109">B</label></td>
+  <td><label><input type="radio" name="c109">G</label><label><input type="radio" name="c109">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p07-Image259.png" data-full="haskins-extracted/p07-Image259.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Navy_Recruiting_Service_Ribbon.svg" target="_blank">Navy_Recruiting_Service_Ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Navy Recruit Training Service Ribbon" data-num="110">
+  <td class="num">110</td><td>Navy Recruit Training Service Ribbon</td><td>NRTR</td><td>NAVY</td><td>11589/102</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g110">G</label><label><input type="radio" name="g110">B</label></td>
+  <td><label><input type="radio" name="c110">G</label><label><input type="radio" name="c110">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p07-Image261.png" data-full="haskins-extracted/p07-Image261.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Navy_Recruit_Training_Service_Ribbon.svg" target="_blank">Navy_Recruit_Training_Service_Ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Navy Ceremonial Guard Ribbon" data-num="111">
+  <td class="num">111</td><td>Navy Ceremonial Guard Ribbon</td><td>NCGR</td><td>NAVY</td><td>11589/589</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g111">G</label><label><input type="radio" name="g111">B</label></td>
+  <td><label><input type="radio" name="c111">G</label><label><input type="radio" name="c111">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p07-Image263.png" data-full="haskins-extracted/p07-Image263.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Navy_Ceremonial_Guard_Ribbon.svg" target="_blank">Navy_Ceremonial_Guard_Ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Navy Pistol Marksmanship Ribbon" data-num="112">
+  <td class="num">112</td><td>Navy Pistol Marksmanship Ribbon</td><td>NPMR</td><td>NAVY</td><td>11589/104</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g112">G</label><label><input type="radio" name="g112">B</label></td>
+  <td><label><input type="radio" name="c112">G</label><label><input type="radio" name="c112">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p07-Image265.png" data-full="haskins-extracted/p07-Image265.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:U.S._Navy_Pistol_Marksmanship_Ribbon.svg" target="_blank">U.S._Navy_Pistol_Marksmanship_Ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Navy Rifle Marksmanship Ribbon" data-num="113">
+  <td class="num">113</td><td>Navy Rifle Marksmanship Ribbon</td><td>NRMR</td><td>NAVY</td><td>—</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g113">G</label><label><input type="radio" name="g113">B</label></td>
+  <td><label><input type="radio" name="c113">G</label><label><input type="radio" name="c113">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p07-Image267.png" data-full="haskins-extracted/p07-Image267.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:U.S._Navy_Rifle_Marksmanship_Ribbon.svg" target="_blank">U.S._Navy_Rifle_Marksmanship_Ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Marine Corps Recruiting Ribbon" data-num="114">
+  <td class="num">114</td><td>Marine Corps Recruiting Ribbon</td><td>MCRCR</td><td>NAVY</td><td>11589/658</td>
+  <td class="ribbon"><svg viewBox="0 0 1024 280" width="1024" height="280" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.00" y="0" width="23.27" height="280" fill="#5F9BC4"/><rect x="23.27" y="0" width="395.64" height="280" fill="#5F9BC4"/><rect x="418.91" y="0" width="186.18" height="280" fill="#B91C1C"/><rect x="605.09" y="0" width="395.64" height="280" fill="#5F9BC4"/><rect x="1000.73" y="0" width="23.27" height="280" fill="#5F9BC4"/>
+  <rect x="1" y="1" width="1022" height="278" fill="none" stroke="#000" stroke-width="1.5"/>
+</svg></td>
+  <td><label><input type="radio" name="g114">G</label><label><input type="radio" name="g114">B</label></td>
+  <td><label><input type="radio" name="c114">G</label><label><input type="radio" name="c114">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p07-Image269.png" data-full="haskins-extracted/p07-Image269.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Marine_Corps_Recruiting_Ribbon.svg" target="_blank">Marine_Corps_Recruiting_Ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Marine Corps Drill Instructor Ribbon" data-num="115">
+  <td class="num">115</td><td>Marine Corps Drill Instructor Ribbon</td><td>MCDISR</td><td>NAVY</td><td>11589/658</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g115">G</label><label><input type="radio" name="g115">B</label></td>
+  <td><label><input type="radio" name="c115">G</label><label><input type="radio" name="c115">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p07-Image271.png" data-full="haskins-extracted/p07-Image271.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Marine_Corps_Drill_Instructor_Ribbon.svg" target="_blank">Marine_Corps_Drill_Instructor_Ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Marine Corps Security Guard Ribbon" data-num="116">
+  <td class="num">116</td><td>Marine Corps Security Guard Ribbon</td><td>MCSGR</td><td>NAVY</td><td>11589/658</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g116">G</label><label><input type="radio" name="g116">B</label></td>
+  <td><label><input type="radio" name="c116">G</label><label><input type="radio" name="c116">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p07-Image277.png" data-full="haskins-extracted/p07-Image277.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Marine_Corps_Security_Guard_Ribbon.svg" target="_blank">Marine_Corps_Security_Guard_Ribbon.svg</a></td>
+</tr>
+<tr data-branch="NAVY" data-name="Marine Corps Combat Instructor Ribbon" data-num="117">
+  <td class="num">117</td><td>Marine Corps Combat Instructor Ribbon</td><td>MCCIR</td><td>NAVY</td><td>11589/658</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g117">G</label><label><input type="radio" name="g117">B</label></td>
+  <td><label><input type="radio" name="c117">G</label><label><input type="radio" name="c117">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p07-Image279.png" data-full="haskins-extracted/p07-Image279.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:USMC_Combat_Instructor_Ribbon.svg" target="_blank">USMC_Combat_Instructor_Ribbon.svg</a></td>
+</tr>
+<tr data-branch="USCG" data-name="Coast Guard Sea Service Ribbon" data-num="118">
+  <td class="num">118</td><td>Coast Guard Sea Service Ribbon</td><td>CGSSR</td><td>USCG</td><td>11589/145</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g118">G</label><label><input type="radio" name="g118">B</label></td>
+  <td><label><input type="radio" name="c118">G</label><label><input type="radio" name="c118">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p07-Image281.png" data-full="haskins-extracted/p07-Image281.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Coast_Guard_Sea_Service_Ribbon.svg" target="_blank">Coast_Guard_Sea_Service_Ribbon.svg</a></td>
+</tr>
+<tr data-branch="USCG" data-name="Coast Guard Arctic Service Medal" data-num="119">
+  <td class="num">119</td><td>Coast Guard Arctic Service Medal</td><td>CGASM</td><td>USCG</td><td>11589/51</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g119">G</label><label><input type="radio" name="g119">B</label></td>
+  <td><label><input type="radio" name="c119">G</label><label><input type="radio" name="c119">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p08-Image285.png" data-full="haskins-extracted/p08-Image285.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Coast_Guard_Arctic_Service_Medal_ribbon.svg" target="_blank">Coast_Guard_Arctic_Service_Medal_ribbon.svg</a></td>
+</tr>
+<tr data-branch="USCG" data-name="Coast Guard Special Operations Service Ribbon" data-num="120">
+  <td class="num">120</td><td>Coast Guard Special Operations Service Ribbon</td><td>CGSOSR</td><td>USCG</td><td>11589/660</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g120">G</label><label><input type="radio" name="g120">B</label></td>
+  <td><label><input type="radio" name="c120">G</label><label><input type="radio" name="c120">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p08-Image287.png" data-full="haskins-extracted/p08-Image287.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:U.S._Coast_Guard_Special_Operations_Service_Ribbon.svg" target="_blank">U.S._Coast_Guard_Special_Operations_Service_Ribbon.svg</a></td>
+</tr>
+<tr data-branch="USCG" data-name="Coast Guard Restricted Duty Ribbon" data-num="121">
+  <td class="num">121</td><td>Coast Guard Restricted Duty Ribbon</td><td>CGRDR</td><td>USCG</td><td>11589/145</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g121">G</label><label><input type="radio" name="g121">B</label></td>
+  <td><label><input type="radio" name="c121">G</label><label><input type="radio" name="c121">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p08-Image289.png" data-full="haskins-extracted/p08-Image289.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Restricted_Duty_Ribbon.svg" target="_blank">Restricted_Duty_Ribbon.svg</a></td>
+</tr>
+<tr data-branch="USCG" data-name="Coast Guard Recruiting Service Ribbon" data-num="122">
+  <td class="num">122</td><td>Coast Guard Recruiting Service Ribbon</td><td>CGRSR</td><td>USCG</td><td>11589/145</td>
+  <td class="ribbon">—</td>
+  <td><label><input type="radio" name="g122">G</label><label><input type="radio" name="g122">B</label></td>
+  <td><label><input type="radio" name="c122">G</label><label><input type="radio" name="c122">B</label></td>
+  <td class="ref"><img src="haskins-extracted/p08-Image291.png" data-full="haskins-extracted/p08-Image291.png"></td>
+  <td class="wiki"><a href="https://commons.wikimedia.org/wiki/File:Coast_Guard_Recruiting_Service_Ribbon.svg" target="_blank">Coast_Guard_Recruiting_Service_Ribbon.svg</a></td>
+</tr>
+</tbody></table>
+<div id="modal" class="modal"><div class="modal-content"><span class="modal-close" onclick="document.getElementById('modal').style.display='none'">&times;</span><img id="modal-img" style="max-width:100%;"></div></div>
+<script>
+const sel = document.getElementById("branch");
+[...new Set([...document.querySelectorAll("tr[data-branch]")].map(r => r.dataset.branch))].sort().forEach(b => {
+  const o = document.createElement("option"); o.value = b; o.textContent = b; sel.appendChild(o);
+});
+sel.onchange = () => {
+  const v = sel.value;
+  document.querySelectorAll("tbody tr").forEach(tr => tr.style.display = (v === "all" || tr.dataset.branch === v) ? "" : "none");
+};
+function sortBy(key) {
+  const tbody = document.querySelector("tbody");
+  [...tbody.querySelectorAll("tr")].sort((a,b) => key === "num" ? Number(a.dataset.num) - Number(b.dataset.num) : a.dataset.name.localeCompare(b.dataset.name)).forEach(r => tbody.appendChild(r));
+}
+document.getElementById("sortPrec").onclick = () => sortBy("num");
+document.getElementById("sortName").onclick = () => sortBy("name");
+document.querySelectorAll(".ref img").forEach(img => img.onclick = () => {
+  document.getElementById("modal-img").src = img.dataset.full;
+  document.getElementById("modal").style.display = "block";
+});
+document.getElementById("modal").onclick = e => { if (e.target.id === "modal") e.target.style.display = "none"; };
+</script>
+</body></html>
