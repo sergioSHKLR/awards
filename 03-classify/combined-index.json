@@ -1,0 +1,963 @@
+{
+  "source": "latest.html + classification.json",
+  "awards": [
+    {
+      "abbr": "MOH",
+      "name": "Medal of Honor",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "dod"
+    },
+    {
+      "abbr": "AFC",
+      "name": "Air Force Cross",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "afsf"
+    },
+    {
+      "abbr": "NC",
+      "name": "Navy Cross",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "navy"
+    },
+    {
+      "abbr": "DSC",
+      "name": "Distinguished Service Cross",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "army"
+    },
+    {
+      "abbr": "DDSM",
+      "name": "Defense Distinguished Service Medal",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "dod"
+    },
+    {
+      "abbr": "AFDSM",
+      "name": "Air Force Distinguished Service Medal",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "afsf"
+    },
+    {
+      "abbr": "DSM",
+      "name": "Distinguished Service Medal (Army)",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "army"
+    },
+    {
+      "abbr": "NDSM",
+      "name": "Navy Distinguished Service Medal",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "navy"
+    },
+    {
+      "abbr": "CGDSM",
+      "name": "Coast Guard Distinguished Service Medal",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "uscg"
+    },
+    {
+      "abbr": "SS",
+      "name": "Silver Star Medal",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "dod"
+    },
+    {
+      "abbr": "DSSM",
+      "name": "Defense Superior Service Medal",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "dod"
+    },
+    {
+      "abbr": "LOM",
+      "name": "Legion of Merit",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "dod"
+    },
+    {
+      "abbr": "DFC",
+      "name": "Distinguished Flying Cross",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "dod"
+    },
+    {
+      "abbr": "AmnM",
+      "name": "Airman's Medal",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "afsf"
+    },
+    {
+      "abbr": "SM",
+      "name": "Soldier's Medal",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "army"
+    },
+    {
+      "abbr": "NMCM",
+      "name": "Navy and Marine Corps Medal",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "navy"
+    },
+    {
+      "abbr": "CGM",
+      "name": "Coast Guard Medal",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "uscg"
+    },
+    {
+      "abbr": "CGM (98-01)",
+      "name": "Coast Guard Medal (1998\u20132001)",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "uscg"
+    },
+    {
+      "abbr": "BSM",
+      "name": "Bronze Star Medal",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "dod"
+    },
+    {
+      "abbr": "PH",
+      "name": "Purple Heart",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "dod"
+    },
+    {
+      "abbr": "DMSM",
+      "name": "Defense Meritorious Service Medal",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "dod"
+    },
+    {
+      "abbr": "MSM",
+      "name": "Meritorious Service Medal",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "dod"
+    },
+    {
+      "abbr": "AM",
+      "name": "Air Medal",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "dod"
+    },
+    {
+      "abbr": "AAM (AF)",
+      "name": "Aerial Achievement Medal (Air Force)",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "afsf"
+    },
+    {
+      "abbr": "JSCM",
+      "name": "Joint Service Commendation Medal",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "dod"
+    },
+    {
+      "abbr": "AFCM",
+      "name": "Air Force Commendation Medal",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "afsf"
+    },
+    {
+      "abbr": "ARCOM",
+      "name": "Army Commendation Medal",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "army"
+    },
+    {
+      "abbr": "NCM",
+      "name": "Navy and Marine Corps Commendation Medal",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "navy"
+    },
+    {
+      "abbr": "CGCM",
+      "name": "Coast Guard Commendation Medal",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "uscg"
+    },
+    {
+      "abbr": "JSAM",
+      "name": "Joint Service Achievement Medal",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "dod"
+    },
+    {
+      "abbr": "AFAM",
+      "name": "Air Force Achievement Medal",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "afsf"
+    },
+    {
+      "abbr": "AAM",
+      "name": "Army Achievement Medal",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "army"
+    },
+    {
+      "abbr": "NAM",
+      "name": "Navy and Marine Corps Achievement Medal",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "navy"
+    },
+    {
+      "abbr": "CGAM",
+      "name": "Coast Guard Achievement Medal",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "uscg"
+    },
+    {
+      "abbr": "AFCA",
+      "name": "Air Force Combat Action Medal",
+      "type": "M",
+      "category": "Combat Action",
+      "branch": "afsf"
+    },
+    {
+      "abbr": "CGCA",
+      "name": "Coast Guard Combat Action Ribbon",
+      "type": "R",
+      "category": "Combat Action",
+      "branch": "uscg"
+    },
+    {
+      "abbr": "CAR",
+      "name": "Navy Combat Action Ribbon",
+      "type": "R",
+      "category": "Combat Action",
+      "branch": "navy"
+    },
+    {
+      "abbr": "GLSM",
+      "name": "Gold Lifesaving Medal",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "uscg"
+    },
+    {
+      "abbr": "SLSM",
+      "name": "Silver Lifesaving Medal",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "uscg"
+    },
+    {
+      "abbr": "POWM",
+      "name": "Prisoner of War Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "dod"
+    },
+    {
+      "abbr": "NPUC",
+      "name": "Presidential Unit Citation (Navy / USMC)",
+      "type": "R",
+      "category": "Unit Awards",
+      "branch": "navy"
+    },
+    {
+      "abbr": "CGPUC",
+      "name": "Presidential Unit Citation (Coast Guard)",
+      "type": "R",
+      "category": "Unit Awards",
+      "branch": "uscg"
+    },
+    {
+      "abbr": "JMUA",
+      "name": "Joint Meritorious Unit Award",
+      "type": "R",
+      "category": "Unit Awards",
+      "branch": "dod"
+    },
+    {
+      "abbr": "VUA",
+      "name": "Valorous Unit Award",
+      "type": "R",
+      "category": "Unit Awards",
+      "branch": "army"
+    },
+    {
+      "abbr": "GUA",
+      "name": "Gallant Unit Citation",
+      "type": "R",
+      "category": "Unit Awards",
+      "branch": "afsf"
+    },
+    {
+      "abbr": "MUA (AF)",
+      "name": "Meritorious Unit Award (Air Force)",
+      "type": "R",
+      "category": "Unit Awards",
+      "branch": "afsf"
+    },
+    {
+      "abbr": "MUC (AR)",
+      "name": "Meritorious Unit Commendation (Army)",
+      "type": "R",
+      "category": "Unit Awards",
+      "branch": "army"
+    },
+    {
+      "abbr": "MUC (N)",
+      "name": "Meritorious Unit Commendation (Navy)",
+      "type": "R",
+      "category": "Unit Awards",
+      "branch": "navy"
+    },
+    {
+      "abbr": "CGMUC",
+      "name": "Meritorious Unit Commendation (Coast Guard)",
+      "type": "R",
+      "category": "Unit Awards",
+      "branch": "uscg"
+    },
+    {
+      "abbr": "ASUA",
+      "name": "Army Superior Unit Award",
+      "type": "R",
+      "category": "Unit Awards",
+      "branch": "army"
+    },
+    {
+      "abbr": "AFOCA",
+      "name": "Air Force Outstanding Unit Award",
+      "type": "R",
+      "category": "Unit Awards",
+      "branch": "afsf"
+    },
+    {
+      "abbr": "CGUC",
+      "name": "Coast Guard Unit Commendation",
+      "type": "R",
+      "category": "Unit Awards",
+      "branch": "uscg"
+    },
+    {
+      "abbr": "CGBUC",
+      "name": "Coast Guard Bicentennial Unit Commendation",
+      "type": "R",
+      "category": "Unit Awards",
+      "branch": "uscg"
+    },
+    {
+      "abbr": "ACAM",
+      "name": "American Campaign Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "dod"
+    },
+    {
+      "abbr": "APCAM",
+      "name": "Asiatic-Pacific Campaign Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "dod"
+    },
+    {
+      "abbr": "EAMECAM",
+      "name": "European-African-Middle Eastern Campaign Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "dod"
+    },
+    {
+      "abbr": "WWIIVM",
+      "name": "World War II Victory Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "dod"
+    },
+    {
+      "abbr": "AOM",
+      "name": "Army of Occupation Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "army"
+    },
+    {
+      "abbr": "NOSM",
+      "name": "Navy Occupation Service Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "navy"
+    },
+    {
+      "abbr": "MHA",
+      "name": "Medal for Humane Action",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "dod"
+    },
+    {
+      "abbr": "NDSM-Def",
+      "name": "National Defense Service Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "dod"
+    },
+    {
+      "abbr": "KSM",
+      "name": "Korean Service Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "dod"
+    },
+    {
+      "abbr": "ASM",
+      "name": "Antarctica Service Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "dod"
+    },
+    {
+      "abbr": "AFEM",
+      "name": "Armed Forces Expeditionary Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "dod"
+    },
+    {
+      "abbr": "NEM",
+      "name": "Navy Expeditionary Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "navy"
+    },
+    {
+      "abbr": "MCEM",
+      "name": "Marine Corps Expeditionary Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "navy"
+    },
+    {
+      "abbr": "VSM",
+      "name": "Vietnam Service Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "dod"
+    },
+    {
+      "abbr": "SWASM",
+      "name": "Southwest Asia Service Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "dod"
+    },
+    {
+      "abbr": "KCM",
+      "name": "Kosovo Campaign Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "dod"
+    },
+    {
+      "abbr": "ACM",
+      "name": "Afghanistan Campaign Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "dod"
+    },
+    {
+      "abbr": "ICM",
+      "name": "Iraq Campaign Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "dod"
+    },
+    {
+      "abbr": "GWOTEM",
+      "name": "Global War on Terrorism Expeditionary Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "dod"
+    },
+    {
+      "abbr": "GWOTSM",
+      "name": "Global War on Terrorism Service Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "dod"
+    },
+    {
+      "abbr": "KDSM",
+      "name": "Korean Defense Service Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "dod"
+    },
+    {
+      "abbr": "AFSM",
+      "name": "Armed Forces Service Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "dod"
+    },
+    {
+      "abbr": "HSM",
+      "name": "Humanitarian Service Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "dod"
+    },
+    {
+      "abbr": "MOVSM",
+      "name": "Military Outstanding Volunteer Service Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "dod"
+    },
+    {
+      "abbr": "NDOSM",
+      "name": "Nuclear Deterrence Operations Service Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "afsf"
+    },
+    {
+      "abbr": "ASCM",
+      "name": "Air and Space Campaign Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "afsf"
+    },
+    {
+      "abbr": "AFGCM",
+      "name": "Air Force Good Conduct Medal",
+      "type": "M",
+      "category": "Good Conduct & Reserve",
+      "branch": "afsf"
+    },
+    {
+      "abbr": "AGCM",
+      "name": "Army Good Conduct Medal",
+      "type": "M",
+      "category": "Good Conduct & Reserve",
+      "branch": "army"
+    },
+    {
+      "abbr": "MCGCM",
+      "name": "Marine Corps Good Conduct Medal",
+      "type": "M",
+      "category": "Good Conduct & Reserve",
+      "branch": "navy"
+    },
+    {
+      "abbr": "NGCM",
+      "name": "Navy Good Conduct Medal",
+      "type": "M",
+      "category": "Good Conduct & Reserve",
+      "branch": "navy"
+    },
+    {
+      "abbr": "CGRGCM",
+      "name": "Coast Guard Good Conduct Medal",
+      "type": "M",
+      "category": "Good Conduct & Reserve",
+      "branch": "uscg"
+    },
+    {
+      "abbr": "AFRM",
+      "name": "Armed Forces Reserve Medal",
+      "type": "M",
+      "category": "Good Conduct & Reserve",
+      "branch": "dod"
+    },
+    {
+      "abbr": "ARCAM",
+      "name": "Army Reserve Components Achievement Medal",
+      "type": "M",
+      "category": "Good Conduct & Reserve",
+      "branch": "army"
+    },
+    {
+      "abbr": "NRM",
+      "name": "Naval Reserve Medal",
+      "type": "M",
+      "category": "Good Conduct & Reserve",
+      "branch": "navy"
+    },
+    {
+      "abbr": "NRMSM",
+      "name": "Naval Reserve Meritorious Service Medal",
+      "type": "M",
+      "category": "Good Conduct & Reserve",
+      "branch": "navy"
+    },
+    {
+      "abbr": "SMCRM",
+      "name": "Selected Marine Corps Reserve Medal",
+      "type": "M",
+      "category": "Good Conduct & Reserve",
+      "branch": "navy"
+    },
+    {
+      "abbr": "MCRM",
+      "name": "Marine Corps Reserve Ribbon",
+      "type": "R",
+      "category": "Good Conduct & Reserve",
+      "branch": "navy"
+    },
+    {
+      "abbr": "AFRMSM",
+      "name": "Air Reserve Forces Meritorious Service Medal",
+      "type": "M",
+      "category": "Good Conduct & Reserve",
+      "branch": "afsf"
+    },
+    {
+      "abbr": "AFLSA",
+      "name": "Air Force Longevity Service Award",
+      "type": "R",
+      "category": "Good Conduct & Reserve",
+      "branch": "afsf"
+    },
+    {
+      "abbr": "AFTR",
+      "name": "Air Force Training Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "afsf"
+    },
+    {
+      "abbr": "AFOR",
+      "name": "Air Force Overseas Ribbon (Short/Long)",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "afsf"
+    },
+    {
+      "abbr": "AFOSR",
+      "name": "Air Force Overseas Ribbon - Long Tour",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "afsf"
+    },
+    {
+      "abbr": "AFOSR-ST",
+      "name": "Air Force Overseas Ribbon - Short Tour",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "afsf"
+    },
+    {
+      "abbr": "AFESR",
+      "name": "Air Force Expeditionary Service Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "afsf"
+    },
+    {
+      "abbr": "AFSDR",
+      "name": "Air Force Special Duty Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "afsf"
+    },
+    {
+      "abbr": "AFNCOA",
+      "name": "Air Force NCO PME Graduate Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "afsf"
+    },
+    {
+      "abbr": "AFSAMR",
+      "name": "Air Force Small Arms Expert Marksmanship Ribbon",
+      "type": "R",
+      "category": "Marksmanship",
+      "branch": "afsf"
+    },
+    {
+      "abbr": "ASR",
+      "name": "Army Service Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "army"
+    },
+    {
+      "abbr": "AOSR",
+      "name": "Army Overseas Service Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "army"
+    },
+    {
+      "abbr": "ANCOPDR",
+      "name": "Army NCO Professional Development Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "army"
+    },
+    {
+      "abbr": "ASDR",
+      "name": "Army Sea Duty Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "army"
+    },
+    {
+      "abbr": "FMFR",
+      "name": "Fleet Marine Force Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "navy"
+    },
+    {
+      "abbr": "NMOSR",
+      "name": "Navy & Marine Corps Overseas Service Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "navy"
+    },
+    {
+      "abbr": "NASR",
+      "name": "Navy Arctic Service Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "navy"
+    },
+    {
+      "abbr": "NRSSR",
+      "name": "Navy Reserve Sea Service Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "navy"
+    },
+    {
+      "abbr": "NRSR",
+      "name": "Navy Recruiting Service Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "navy"
+    },
+    {
+      "abbr": "NRTR",
+      "name": "Navy Recruit Training Service Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "navy"
+    },
+    {
+      "abbr": "NCGR",
+      "name": "Navy Ceremonial Guard Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "navy"
+    },
+    {
+      "abbr": "NPMR",
+      "name": "Navy Pistol Marksmanship Ribbon",
+      "type": "RM",
+      "category": "Marksmanship",
+      "branch": "navy"
+    },
+    {
+      "abbr": "NRMR",
+      "name": "Navy Rifle Marksmanship Ribbon",
+      "type": "RM",
+      "category": "Marksmanship",
+      "branch": "navy"
+    },
+    {
+      "abbr": "MCRCR",
+      "name": "Marine Corps Recruiting Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "navy"
+    },
+    {
+      "abbr": "MCDISR",
+      "name": "Marine Corps Drill Instructor Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "navy"
+    },
+    {
+      "abbr": "MCSGR",
+      "name": "Marine Corps Security Guard Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "navy"
+    },
+    {
+      "abbr": "MCCIR",
+      "name": "Marine Corps Combat Instructor Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "navy"
+    },
+    {
+      "abbr": "CGSSR",
+      "name": "Coast Guard Sea Service Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "uscg"
+    },
+    {
+      "abbr": "CGASM",
+      "name": "Coast Guard Arctic Service Medal",
+      "type": "M",
+      "category": "Sea / Overseas / Training",
+      "branch": "uscg"
+    },
+    {
+      "abbr": "CGSOSR",
+      "name": "Coast Guard Special Operations Service Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "uscg"
+    },
+    {
+      "abbr": "CGRDR",
+      "name": "Coast Guard Restricted Duty Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "uscg"
+    },
+    {
+      "abbr": "CGRSR",
+      "name": "Coast Guard Recruiting Service Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "uscg"
+    }
+  ],
+  "wikimedia": {
+    "AFDSM": "Air_Force_Distinguished_Service_Medal_ribbon.svg",
+    "DSM": "U.S._Army_Distinguished_Service_Medal_ribbon.svg",
+    "NDSM": "Navy_Distinguished_Service_Medal_ribbon.svg",
+    "CGDSM": "Coast_Guard_Distinguished_Service_Medal_ribbon.svg",
+    "DSSM": "Defense_Distinguished_Service_Medal_ribbon.svg",
+    "DFC": "Distinguished_Flying_Cross_ribbon.svg",
+    "AmnM": "Airman%27s_Medal_ribbon.svg",
+    "SM": "Soldier%27s_Medal_ribbon.svg",
+    "NMCM": "Navy_and_Marine_Corps_Medal_ribbon.svg",
+    "CGM": "Coast_Guard_Medal_ribbon.svg",
+    "CGM (98-01)": "Coast_Guard_Medal_ribbon.svg",
+    "DMSM": "Defense_Meritorious_Service_Medal_ribbon.svg",
+    "AM": "Air_Medal_ribbon.svg",
+    "AAM (AF)": "Aerial_Achievement_Medal_ribbon.svg",
+    "AFCM": "Air_Force_Commendation_Medal_ribbon.svg",
+    "ARCOM": "Army_Commendation_Medal_ribbon.svg",
+    "CGCM": "Coast_Guard_Commendation_Medal_ribbon.svg",
+    "JSAM": "Joint_Service_Achievement_Medal_ribbon.svg",
+    "AFAM": "Air_Force_Achievement_Medal_ribbon.svg",
+    "AAM": "Army_Achievement_Medal_ribbon.svg",
+    "CGAM": "Coast_Guard_Achievement_Medal_ribbon.svg",
+    "AFCA": "Air_Force_Combat_Action_Medal_ribbon.svg",
+    "CAB": "Combat_Action_Badge_ribbon.svg",
+    "CGCA": "Coast_Guard_Combat_Action_Ribbon.svg",
+    "GLSM": "Gold_Lifesaving_Medal_ribbon.svg",
+    "SLSM": "Silver_Lifesaving_Medal_ribbon.svg",
+    "POWM": "Prisoner_of_War_Medal_ribbon.svg",
+    "CGPUC": "Coast_Guard_Presidential_Unit_Citation_ribbon.svg",
+    "JMUA": "Joint_Meritorious_Unit_Award_ribbon.svg",
+    "VUA": "Valorous_Unit_Award_ribbon.svg",
+    "GUA": "Gallant_Unit_Citation_ribbon.svg",
+    "MUA (AF)": "Air_Force_Meritorious_Unit_Award_ribbon.svg",
+    "MUC (AR)": "Meritorious_Unit_Commendation_ribbon.svg",
+    "CGMUC": "Coast_Guard_Meritorious_Unit_Commendation_ribbon.svg",
+    "ASUA": "Army_Superior_Unit_Award_ribbon.svg",
+    "AFOCA": "Air_Force_Outstanding_Unit_Award_ribbon.svg",
+    "CGUC": "Coast_Guard_Unit_Commendation_ribbon.svg",
+    "CGBUC": "Coast_Guard_Bicentennial_Unit_Commendation_ribbon.svg",
+    "CGE": "Coast_Guard_E_Ribbon.svg",
+    "ACAM": "American_Campaign_Medal_ribbon.svg",
+    "APCAM": "Asiatic-Pacific_Campaign_Medal_ribbon.svg",
+    "EAMECAM": "European-African-Middle_Eastern_Campaign_Medal_ribbon.svg",
+    "WWIIVM": "World_War_II_Victory_Medal_ribbon.svg",
+    "AOM": "Army_of_Occupation_ribbon.svg",
+    "NOSM": "Navy_Occupation_ribbon.svg",
+    "MHA": "Medal_for_Humane_Action_ribbon.svg",
+    "KSM": "Korean_Service_Medal_ribbon.svg",
+    "ASM": "Antarctica_Service_Medal_ribbon.svg",
+    "AFEM": "Armed_Forces_Expeditionary_Medal_ribbon.svg",
+    "NEM": "Navy_Expeditionary_Medal_ribbon.svg",
+    "MCEM": "Marine_Corps_Expeditionary_Medal_ribbon.svg",
+    "VSM": "Vietnam_Service_Medal_ribbon.svg",
+    "SWASM": "Southwest_Asia_Service_Medal_ribbon.svg",
+    "KCM": "Kosovo_Campaign_Medal_ribbon.svg",
+    "KDSM": "Korea_Defense_Service_Medal_ribbon.svg",
+    "AFSM": "Armed_Forces_Service_Medal_ribbon.svg",
+    "MOVSM": "Military_Outstanding_Volunteer_Service_Medal_ribbon.svg",
+    "NDOSM": "Nuclear_Deterrence_Operations_Service_Medal_ribbon.svg",
+    "ASCM": "Air_and_Space_Campaign_Medal_ribbon.svg",
+    "AFGCM": "Air_Force_Good_Conduct_Medal_ribbon.svg",
+    "AGCM": "Army_Good_Conduct_Medal_ribbon.svg",
+    "MCGCM": "U.S._Marine_Corps_Good_Conduct_Medal_ribbon.svg",
+    "NGCM": "Navy_Good_Conduct_Medal_ribbon.svg",
+    "CGRGCM": "Coast_Guard_Good_Conduct_Medal_ribbon.svg",
+    "ARCAM": "Army_Reserve_Components_Achievement_Medal_ribbon.svg",
+    "NRM": "Naval_Reserve_Medal_ribbon.svg",
+    "NRMSM": "Naval_Reserve_Meritorious_Service_Medal_ribbon.svg",
+    "SMCRM": "Selected_Marine_Corps_Reserve_Medal_ribbon.svg",
+    "MCRM": "Marine_Corps_Reserve_Ribbon.svg",
+    "AFRMSM": "Air_Reserve_Forces_Meritorious_Service_Medal_ribbon.svg",
+    "AFLSA": "Air_Force_Longevity_Service_Award_ribbon.svg",
+    "AFTR": "Air_Force_Training_Ribbon.svg",
+    "AFOR": "Air_Force_Overseas_Ribbon_Short_Tour.svg",
+    "AFOSR": "Air_Force_Overseas_Ribbon_Long_Tour.svg",
+    "AFOSR-ST": "Air_Force_Overseas_Ribbon_Short_Tour.svg",
+    "AFESR": "Air_Force_Expeditionary_Service_Ribbon.svg",
+    "AFSDR": "Air_Force_Special_Duty_Ribbon.svg",
+    "AFNCOA": "Air_Force_NCO_PME_Graduate_Ribbon.svg",
+    "AFSAMR": "Air_Force_Small_Arms_Expert_Marksmanship_Ribbon.svg",
+    "ASR": "Army_Service_Ribbon.svg",
+    "AOSR": "Army_Overseas_Service_Ribbon.svg",
+    "ANCOPDR": "Non-Commissioned_Officer_Professional_Development_Ribbon.svg",
+    "ASDR": "U.S._Army_Sea_Duty_Ribbon.svg",
+    "FMFR": "Fleet_Marine_Force_Ribbon.svg",
+    "NMOSR": "Navy_and_Marine_Corps_Overseas_Service_Ribbon.svg",
+    "NASR": "Navy_Arctic_Service_Ribbon.svg",
+    "NRSSR": "Navy_Reserve_Sea_Service_Ribbon.svg",
+    "NRSR": "Navy_Recruiting_Service_Ribbon.svg",
+    "NRTR": "Navy_Recruit_Training_Service_Ribbon.svg",
+    "NCGR": "Navy_Ceremonial_Guard_Ribbon.svg",
+    "NPMR": "U.S._Navy_Pistol_Marksmanship_Ribbon.svg",
+    "NRMR": "U.S._Navy_Rifle_Marksmanship_Ribbon.svg",
+    "MCRCR": "Marine_Corps_Recruiting_Ribbon.svg",
+    "MCDISR": "Marine_Corps_Drill_Instructor_Ribbon.svg",
+    "MCSGR": "Marine_Corps_Security_Guard_Ribbon.svg",
+    "MCCIR": "USMC_Combat_Instructor_Ribbon.svg",
+    "CGSSR": "Coast_Guard_Sea_Service_Ribbon.svg",
+    "CGASM": "Coast_Guard_Arctic_Service_Medal_ribbon.svg",
+    "CGSOSR": "U.S._Coast_Guard_Special_Operations_Service_Ribbon.svg",
+    "CGRDR": "Restricted_Duty_Ribbon.svg",
+    "CGRSR": "Coast_Guard_Recruiting_Service_Ribbon.svg"
+  },
+  "classification_count": 125
+}

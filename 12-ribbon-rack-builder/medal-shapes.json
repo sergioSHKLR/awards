@@ -1,0 +1,10 @@
+{
+  "schema": "1.0",
+  "notes": "Medal shapes are outer silhouettes only. Inner design deferred.",
+  "shapes": {
+    "circle": { "viewBox": "0 0 100 100", "path": "M50,5 A45,45 0 1,1 50,95 A45,45 0 1,1 50,5 Z" },
+    "star": { "viewBox": "0 0 100 100", "path": "M50,8 L61,38 L93,38 L68,58 L78,90 L50,70 L22,90 L32,58 L7,38 L39,38 Z" },
+    "cross": { "viewBox": "0 0 100 100", "path": "M35,10 H65 V35 H90 V65 H65 V90 H35 V65 H10 V35 H35 Z" },
+    "shield": { "viewBox": "0 0 100 100", "path": "M50,8 L85,28 V58 C85,78 50,92 50,92 C50,92 15,78 15,58 V28 Z" }
+  }
+}

@@ -1,0 +1,363 @@
+{
+  "note": "Draft cable\u2192hex. Locked from name + existing recipe SVGs. Flagged need review.",
+  "locked": 15,
+  "flagged": 26,
+  "colors": {
+    "67101": {
+      "name": "Ground             White",
+      "hex": "#FFFFFF",
+      "votes": {
+        "Ground             White": 51,
+        "Ground                          White": 16
+      },
+      "flagged": false
+    },
+    "67103": {
+      "name": "Ground             Air Force Yellow",
+      "hex": "#888888",
+      "votes": {
+        "Ground             Air Force Yellow": 12,
+        "Ground                          Air Force Yellow": 3
+      },
+      "flagged": true
+    },
+    "67104": {
+      "name": "Ground             Golden Yellow",
+      "hex": "#EAB308",
+      "votes": {
+        "Ground             Golden Yellow": 13,
+        "Ground                          Golden Yellow": 4
+      },
+      "flagged": false
+    },
+    "67105": {
+      "name": "Ground             Old Gold",
+      "hex": "#F5C518",
+      "votes": {
+        "Ground             Old Gold": 7,
+        "Binder         Old Gold": 2
+      },
+      "flagged": false
+    },
+    "67106": {
+      "name": "Ground             Gold",
+      "hex": "#888888",
+      "votes": {
+        "Ground             Gold": 3,
+        "Binder         Gold": 2
+      },
+      "flagged": true
+    },
+    "67108": {
+      "name": "Ground             Yellow",
+      "hex": "#EAB308",
+      "votes": {
+        "Ground             Yellow": 3
+      },
+      "flagged": false
+    },
+    "67110": {
+      "name": "Ground                         Orange",
+      "hex": "#EA580C",
+      "votes": {
+        "Ground                         Orange": 2,
+        "Ground             Orange": 2
+      },
+      "flagged": false
+    },
+    "67111": {
+      "name": "Ground             Scarlet",
+      "hex": "#B91C1C",
+      "votes": {
+        "Ground             Scarlet": 19,
+        "Binder         Scarlet": 13
+      },
+      "flagged": false
+    },
+    "67112": {
+      "name": "Ground                          Crimson",
+      "hex": "#888888",
+      "votes": {
+        "Ground                          Crimson": 4,
+        "Binder                      Crimson": 2
+      },
+      "flagged": true
+    },
+    "67117": {
+      "name": "Ground             Bluebird",
+      "hex": "#4F8FC0",
+      "votes": {
+        "Ground             Bluebird": 13,
+        "Ground                       Bluebird": 6
+      },
+      "flagged": false
+    },
+    "67118": {
+      "name": "Ground             Ultramarine Blue",
+      "hex": "#5F9BC4",
+      "votes": {
+        "Ground             Ultramarine Blue": 33,
+        "Ground                         Ultramarine Blue": 14
+      },
+      "flagged": false
+    },
+    "67119": {
+      "name": "Ground             Brittany Blue",
+      "hex": "#888888",
+      "votes": {
+        "Ground             Brittany Blue": 11,
+        "Binder         Brittany Blue": 6
+      },
+      "flagged": true
+    },
+    "67121": {
+      "name": "Ground             Teal Blue",
+      "hex": "#15803D",
+      "votes": {
+        "Ground             Teal Blue": 4
+      },
+      "flagged": false
+    },
+    "67124": {
+      "name": "Binder         Flag Blue",
+      "hex": "#888888",
+      "votes": {
+        "Binder         Flag Blue": 2,
+        "Ground             Flag Blue": 2
+      },
+      "flagged": true
+    },
+    "67128": {
+      "name": "Ground             Emerald",
+      "hex": "#888888",
+      "votes": {
+        "Ground             Emerald": 4
+      },
+      "flagged": true
+    },
+    "67129": {
+      "name": "Ground             Green",
+      "hex": "#888888",
+      "votes": {
+        "Ground             Green": 8,
+        "Ground                          Green": 7
+      },
+      "flagged": true
+    },
+    "67133": {
+      "name": "Binder                        Olive Drab",
+      "hex": "#888888",
+      "votes": {
+        "Binder                        Olive Drab": 2,
+        "Ground                            Olive Drab": 2
+      },
+      "flagged": true
+    },
+    "67137": {
+      "name": "Ground             Silver Gray",
+      "hex": "#888888",
+      "votes": {
+        "Ground             Silver Gray": 9
+      },
+      "flagged": true
+    },
+    "67138": {
+      "name": "Ground             Black",
+      "hex": "#000000",
+      "votes": {
+        "Ground             Black": 3,
+        "Ground                         Black": 2
+      },
+      "flagged": false
+    },
+    "67142": {
+      "name": "Ground                            Chamois",
+      "hex": "#888888",
+      "votes": {
+        "Ground                            Chamois": 1
+      },
+      "flagged": true
+    },
+    "67144": {
+      "name": "Ground             Lemon Yellow",
+      "hex": "#888888",
+      "votes": {
+        "Ground             Lemon Yellow": 1
+      },
+      "flagged": true
+    },
+    "67145": {
+      "name": "Ground             Star Yellow",
+      "hex": "#888888",
+      "votes": {
+        "Ground             Star Yellow": 1
+      },
+      "flagged": true
+    },
+    "67153": {
+      "name": "Binder         Apple Red",
+      "hex": "#888888",
+      "votes": {
+        "Binder         Apple Red": 1
+      },
+      "flagged": true
+    },
+    "67155": {
+      "name": "Ground             Cardinal Red",
+      "hex": "#888888",
+      "votes": {
+        "Ground             Cardinal Red": 4,
+        "Binder         Cardinal Red": 2
+      },
+      "flagged": true
+    },
+    "67156": {
+      "name": "Ground             Old Glory Red",
+      "hex": "#DC2626",
+      "votes": {
+        "Ground             Old Glory Red": 8,
+        "Binder         Old Glory Red": 6
+      },
+      "flagged": false
+    },
+    "67157": {
+      "name": "Ground             Soldier Red",
+      "hex": "#888888",
+      "votes": {
+        "Ground             Soldier Red": 9,
+        "Binder         Soldier Red": 4
+      },
+      "flagged": true
+    },
+    "67159": {
+      "name": "Binder                Rally Red",
+      "hex": "#888888",
+      "votes": {
+        "Binder                Rally Red": 1
+      },
+      "flagged": true
+    },
+    "67161": {
+      "name": "Binder                      Imperial Purple",
+      "hex": "#888888",
+      "votes": {
+        "Binder                      Imperial Purple": 2,
+        "Ground                          Imperial Purple": 2
+      },
+      "flagged": true
+    },
+    "67162": {
+      "name": "Ground             Blue Turquoise",
+      "hex": "#888888",
+      "votes": {
+        "Ground             Blue Turquoise": 2
+      },
+      "flagged": true
+    },
+    "67165": {
+      "name": "Ground             Grotto Blue",
+      "hex": "#888888",
+      "votes": {
+        "Ground             Grotto Blue": 6,
+        "Ground               Grotto Blue": 3
+      },
+      "flagged": true
+    },
+    "67168": {
+      "name": "Mot",
+      "hex": "#888888",
+      "votes": {
+        "Mot": 2
+      },
+      "flagged": true
+    },
+    "67172": {
+      "name": "Ground             Oriental Blue",
+      "hex": "#888888",
+      "votes": {
+        "Ground             Oriental Blue": 2,
+        "Binder         Oriental Blue": 1
+      },
+      "flagged": true
+    },
+    "67176": {
+      "name": "Binder                      Yale Blue",
+      "hex": "#888888",
+      "votes": {
+        "Binder                      Yale Blue": 2,
+        "Ground                          Yale Blue": 2
+      },
+      "flagged": true
+    },
+    "67178": {
+      "name": "Ground                       Old Glory Blue",
+      "hex": "#0A2240",
+      "votes": {
+        "Ground                       Old Glory Blue": 6,
+        "Ground                          Old Glory Blue": 6
+      },
+      "flagged": false
+    },
+    "67179": {
+      "name": "Ground                 Navy Blue",
+      "hex": "#1E3A8A",
+      "votes": {
+        "Ground                 Navy Blue": 2,
+        "Binder             Navy Blue": 1
+      },
+      "flagged": false
+    },
+    "67181": {
+      "name": "Ground             Graphite Blue",
+      "hex": "#888888",
+      "votes": {
+        "Ground             Graphite Blue": 5,
+        "Binder         Graphite Blue": 4
+      },
+      "flagged": true
+    },
+    "67183": {
+      "name": "Ground                         Gherkin Green",
+      "hex": "#888888",
+      "votes": {
+        "Ground                         Gherkin Green": 2
+      },
+      "flagged": true
+    },
+    "67188": {
+      "name": "Binder         Primitive Green",
+      "hex": "#888888",
+      "votes": {
+        "Binder         Primitive Green": 2,
+        "Ground             Primitive Green": 2
+      },
+      "flagged": true
+    },
+    "67189": {
+      "name": "Ground                         Irish Green",
+      "hex": "#15803D",
+      "votes": {
+        "Ground                         Irish Green": 3,
+        "Binder                     Irish Green": 2
+      },
+      "flagged": false
+    },
+    "67190": {
+      "name": "Ground                         Myrtle Green",
+      "hex": "#166534",
+      "votes": {
+        "Ground                         Myrtle Green": 7,
+        "Ground             Myrtle Green": 5
+      },
+      "flagged": false
+    },
+    "67196": {
+      "name": "Ground                         Spicebrown",
+      "hex": "#888888",
+      "votes": {
+        "Ground                         Spicebrown": 2
+      },
+      "flagged": true
+    }
+  }
+}
