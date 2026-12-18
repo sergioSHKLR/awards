@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>U.S. Awards QC — Ribbon Rack Pipeline</title>
+<style>
+:root {
+  --bg-base: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f8fafc;
+  --bg-hover: #f1f5f9;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent-gold: #b45309;
+  --accent-gold-dim: rgba(180, 83, 9, 0.1);
+  --accent-good: #15803d;
+  --accent-good-bg: rgba(34, 197, 94, 0.12);
+  --accent-bad: #b91c1c;
+  --accent-bad-bg: rgba(239, 68, 68, 0.12);
+  --badge-m-bg: rgba(180, 83, 9, 0.12);
+  --badge-m-text: #92400e;
+  --badge-m-border: rgba(180, 83, 9, 0.35);
+  --badge-r-bg: rgba(37, 99, 235, 0.12);
+  --badge-r-text: #1d4ed8;
+  --badge-r-border: rgba(37, 99, 235, 0.35);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg-base); color: var(--text-primary); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13.5px; line-height: 1.4; }
+.app-header { border-bottom: 1px solid var(--border-subtle); background: #fff; padding: 18px 20px 14px; position: sticky; top: 0; z-index: 20; }
+.container { max-width: 1400px; margin: 0 auto; }
+.header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 12px; }
+.brand-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-gold); margin-bottom: 3px; }
+h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
+.count-label { font-size: 12.5px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.branch-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.branch-tab { background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: var(--radius-sm); padding: 8px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.branch-tab:hover { background: var(--bg-elevated); color: var(--text-primary); border-color: var(--border-strong); }
+.branch-tab.active { background: var(--accent-gold-dim); border-color: var(--accent-gold); color: var(--accent-gold); }
+main { padding: 16px 20px 48px; }
+.table-wrap { width: 100%; overflow-x: auto; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
+table.awards-table { width: 100%; border-collapse: collapse; min-width: 1060px; }
+table.awards-table thead th { background: var(--bg-elevated); color: var(--text-secondary); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 10px 12px; border-bottom: 1px solid var(--border-strong); text-align: left; white-space: nowrap; }
+table.awards-table thead th.audit-col { text-align: center; width: 148px; }
+table.awards-table tbody tr { border-bottom: 1px solid var(--border-subtle); }
+table.awards-table tbody tr:hover { background: var(--bg-hover); }
+table.awards-table tbody td { padding: 10px 12px; vertical-align: middle; }
+.rank-cell { width: 64px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--accent-gold); white-space: nowrap; }
+.ribbon-cell { width: 160px; }
+.ribbon-frame { width: 128px; height: 36px; overflow: hidden; background: var(--bg-base); position: relative; border: 1px solid var(--border-subtle); border-radius: 2px; }
+.ribbon-frame img, .ribbon-frame svg { display: block; width: 100%; height: 100%; object-fit: fill; }
+.award-title { font-weight: 600; color: var(--text-primary); line-height: 1.3; }
+.award-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.abbr-code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 700; color: var(--text-secondary); background: var(--bg-base); border: 1px solid var(--border-subtle); padding: 1px 6px; border-radius: 4px; }
+.type-badge { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; border: 1px solid transparent; }
+.type-M { background: var(--badge-m-bg); color: var(--badge-m-text); border-color: var(--badge-m-border); }
+.type-R { background: var(--badge-r-bg); color: var(--badge-r-text); border-color: var(--badge-r-border); }
+.cat-tag { font-size: 11.5px; color: var(--text-muted); }
+.doc-link, .wiki-link { font-size: 11px; color: var(--accent-gold); text-decoration: none; }
+.doc-link:hover, .wiki-link:hover { text-decoration: underline; }
+.audit-cell { width: 148px; text-align: center; }
+.audit-group { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 5px 7px; border-radius: var(--radius-sm); background: var(--bg-base); border: 1px solid var(--border-subtle); }
+.audit-check { width: 15px; height: 15px; margin: 0; cursor: pointer; accent-color: var(--accent-gold); }
+.radio-pill { display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 700; padding: 2px 5px; border-radius: 4px; cursor: pointer; user-select: none; border: 1px solid transparent; color: var(--text-muted); }
+.radio-pill input[type="radio"] { margin: 0; cursor: pointer; width: 12px; height: 12px; }
+.radio-pill.good.selected { background: var(--accent-good-bg); color: var(--accent-good); border-color: rgba(74, 222, 128, 0.45); }
+.radio-pill.bad.selected { background: var(--accent-bad-bg); color: var(--accent-bad); border-color: rgba(248, 113, 113, 0.45); }
+.modal-backdrop { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(2px); align-items: center; justify-content: center; padding: 20px; }
+.modal-backdrop.open { display: flex; }
+.modal-panel { background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-md); padding: 20px; max-width: 520px; width: 100%; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25); }
+.modal-panel h3 { margin: 0 0 12px; font-size: 16px; }
+.modal-panel img { max-width: 100%; height: auto; border: 1px solid var(--border-subtle); }
+.modal-close { float: right; background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div class="container">
+    <div class="header-top">
+      <div>
+        <div class="brand-eyebrow">Ribbon Rack Pipeline</div>
+        <h1>U.S. Awards QC</h1>
+      </div>
+      <div class="count-label" id="count-label">— awards</div>
+    </div>
+    <div class="branch-tabs" id="branch-tabs">
+      <button class="branch-tab active" data-branch="dod">DoD</button>
+      <button class="branch-tab" data-branch="army">Army</button>
+      <button class="branch-tab" data-branch="navy">Navy</button>
+      <button class="branch-tab" data-branch="usmc">USMC</button>
+      <button class="branch-tab" data-branch="usaf">Air Force</button>
+      <button class="branch-tab" data-branch="uscg">Coast Guard</button>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="container">
+    <div class="table-wrap">
+      <table class="awards-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Ribbon</th>
+            <th>Award</th>
+            <th class="audit-col">Geometry</th>
+            <th class="audit-col">Color</th>
+            <th>Refs</th>
+          </tr>
+        </thead>
+        <tbody id="awards-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<div class="modal-backdrop" id="ref-modal">
+  <div class="modal-panel">
+    <button class="modal-close" id="modal-close">&times;</button>
+    <h3 id="modal-title">Reference</h3>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<script>
+const AWARDS = [{"id": "MOH", "index": 1, "name": "Medal of Honor", "abbr": "MOH", "type": "M", "category": "Personal Decorations", "branch": "dod", "doc": "", "wiki": "", "stripes": [], "svg": "Medal-of-Honor"}, {"id": "AFC", "index": 2, "name": "Air Force Cross", "abbr": "AFC", "type": "M", "category": "Personal Decorations", "branch": "afsf", "doc": "", "wiki": "", "stripes": [], "svg": "Air-Force-Cross"}, {"id": "NC", "index": 3, "name": "Navy Cross", "abbr": "NC", "type": "M", "category": "Personal Decorations", "branch": "navy", "doc": "", "wiki": "", "stripes": [], "svg": "Navy-Cross"}, {"id": "DSC", "index": 4, "name": "Distinguished Service Cross", "abbr": "DSC", "type": "M", "category": "Personal Decorations", "branch": "army", "doc": "", "wiki": "", "stripes": [], "svg": "Distinguished-Service-Cross"}, {"id": "DDSM", "index": 5, "name": "Defense Distinguished Service Medal", "abbr": "DDSM", "type": "M", "category": "Personal Decorations", "branch": "dod", "doc": "", "wiki": "", "stripes": [], "svg": "Defense-Distinguished-Service-Medal"}, {"id": "AFDSM", "index": 6, "name": "Air Force Distinguished Service Medal", "abbr": "AFDSM", "type": "M", "category": "Personal Decorations", "branch": "afsf", "doc": "", "wiki": "Air_Force_Distinguished_Service_Medal_ribbon.svg", "stripes": [], "svg": "Air-Force-Distinguished-Service-Medal"}, {"id": "DSM", "index": 7, "name": "Distinguished Service Medal (Army)", "abbr": "DSM", "type": "M", "category": "Personal Decorations", "branch": "army", "doc": "", "wiki": "U.S._Army_Distinguished_Service_Medal_ribbon.svg", "stripes": [], "svg": "Distinguished-Service-Medal-Army"}, {"id": "NDSM", "index": 8, "name": "Navy Distinguished Service Medal", "abbr": "NDSM", "type": "M", "category": "Personal Decorations", "branch": "navy", "doc": "", "wiki": "Navy_Distinguished_Service_Medal_ribbon.svg", "stripes": [], "svg": "Navy-Distinguished-Service-Medal"}, {"id": "CGDSM", "index": 9, "name": "Coast Guard Distinguished Service Medal", "abbr": "CGDSM", "type": "M", "category": "Personal Decorations", "branch": "uscg", "doc": "", "wiki": "Coast_Guard_Distinguished_Service_Medal_ribbon.svg", "stripes": [], "svg": "Coast-Guard-Distinguished-Service-Medal"}, {"id": "SS", "index": 10, "name": "Silver Star Medal", "abbr": "SS", "type": "M", "category": "Personal Decorations", "branch": "dod", "doc": "", "wiki": "", "stripes": [], "svg": "Silver-Star-Medal"}, {"id": "DSSM", "index": 11, "name": "Defense Superior Service Medal", "abbr": "DSSM", "type": "M", "category": "Personal Decorations", "branch": "dod", "doc": "", "wiki": "Defense_Distinguished_Service_Medal_ribbon.svg", "stripes": [], "svg": "Defense-Superior-Service-Medal"}, {"id": "LOM", "index": 12, "name": "Legion of Merit", "abbr": "LOM", "type": "M", "category": "Personal Decorations", "branch": "dod", "doc": "", "wiki": "", "stripes": [], "svg": "Legion-of-Merit"}, {"id": "DFC", "index": 13, "name": "Distinguished Flying Cross", "abbr": "DFC", "type": "M", "category": "Personal Decorations", "branch": "dod", "doc": "", "wiki": "Distinguished_Flying_Cross_ribbon.svg", "stripes": [], "svg": "Distinguished-Flying-Cross"}, {"id": "AmnM", "index": 14, "name": "Airman's Medal", "abbr": "AmnM", "type": "M", "category": "Personal Decorations", "branch": "afsf", "doc": "", "wiki": "Airman%27s_Medal_ribbon.svg", "stripes": [], "svg": "Airman-s-Medal"}, {"id": "SM", "index": 15, "name": "Soldier's Medal", "abbr": "SM", "type": "M", "category": "Personal Decorations", "branch": "army", "doc": "", "wiki": "Soldier%27s_Medal_ribbon.svg", "stripes": [], "svg": "Soldier-s-Medal"}, {"id": "NMCM", "index": 16, "name": "Navy and Marine Corps Medal", "abbr": "NMCM", "type": "M", "category": "Personal Decorations", "branch": "navy", "doc": "", "wiki": "Navy_and_Marine_Corps_Medal_ribbon.svg", "stripes": [], "svg": "Navy-and-Marine-Corps-Medal"}, {"id": "CGM", "index": 17, "name": "Coast Guard Medal", "abbr": "CGM", "type": "M", "category": "Personal Decorations", "branch": "uscg", "doc": "", "wiki": "Coast_Guard_Medal_ribbon.svg", "stripes": [], "svg": "Coast-Guard-Medal"}, {"id": "CGM (98-01)", "index": 18, "name": "Coast Guard Medal (1998\u20132001)", "abbr": "CGM (98-01)", "type": "M", "category": "Personal Decorations", "branch": "uscg", "doc": "", "wiki": "Coast_Guard_Medal_ribbon.svg", "stripes": [], "svg": "Coast-Guard-Medal-1998-2001"}, {"id": "BSM", "index": 19, "name": "Bronze Star Medal", "abbr": "BSM", "type": "M", "category": "Personal Decorations", "branch": "dod", "doc": "", "wiki": "", "stripes": [], "svg": "Bronze-Star-Medal"}, {"id": "PH", "index": 20, "name": "Purple Heart", "abbr": "PH", "type": "M", "category": "Personal Decorations", "branch": "dod", "doc": "", "wiki": "", "stripes": [], "svg": "Purple-Heart"}, {"id": "DMSM", "index": 21, "name": "Defense Meritorious Service Medal", "abbr": "DMSM", "type": "M", "category": "Personal Decorations", "branch": "dod", "doc": "", "wiki": "Defense_Meritorious_Service_Medal_ribbon.svg", "stripes": [], "svg": "Defense-Meritorious-Service-Medal"}, {"id": "MSM", "index": 22, "name": "Meritorious Service Medal", "abbr": "MSM", "type": "M", "category": "Personal Decorations", "branch": "dod", "doc": "", "wiki": "", "stripes": [], "svg": "Meritorious-Service-Medal"}, {"id": "AM", "index": 23, "name": "Air Medal", "abbr": "AM", "type": "M", "category": "Personal Decorations", "branch": "dod", "doc": "", "wiki": "Air_Medal_ribbon.svg", "stripes": [], "svg": "Air-Medal"}, {"id": "AAM (AF)", "index": 24, "name": "Aerial Achievement Medal (Air Force)", "abbr": "AAM (AF)", "type": "M", "category": "Personal Decorations", "branch": "afsf", "doc": "", "wiki": "Aerial_Achievement_Medal_ribbon.svg", "stripes": [], "svg": "Aerial-Achievement-Medal-Air-Force"}, {"id": "JSCM", "index": 25, "name": "Joint Service Commendation Medal", "abbr": "JSCM", "type": "M", "category": "Personal Decorations", "branch": "dod", "doc": "", "wiki": "", "stripes": [], "svg": "Joint-Service-Commendation-Medal"}, {"id": "AFCM", "index": 26, "name": "Air Force Commendation Medal", "abbr": "AFCM", "type": "M", "category": "Personal Decorations", "branch": "afsf", "doc": "", "wiki": "Air_Force_Commendation_Medal_ribbon.svg", "stripes": [], "svg": "Air-Force-Commendation-Medal"}, {"id": "ARCOM", "index": 27, "name": "Army Commendation Medal", "abbr": "ARCOM", "type": "M", "category": "Personal Decorations", "branch": "army", "doc": "", "wiki": "Army_Commendation_Medal_ribbon.svg", "stripes": [], "svg": "Army-Commendation-Medal"}, {"id": "NCM", "index": 28, "name": "Navy and Marine Corps Commendation Medal", "abbr": "NCM", "type": "M", "category": "Personal Decorations", "branch": "navy", "doc": "", "wiki": "", "stripes": [], "svg": "Navy-and-Marine-Corps-Commendation-Medal"}, {"id": "CGCM", "index": 29, "name": "Coast Guard Commendation Medal", "abbr": "CGCM", "type": "M", "category": "Personal Decorations", "branch": "uscg", "doc": "", "wiki": "Coast_Guard_Commendation_Medal_ribbon.svg", "stripes": [], "svg": "Coast-Guard-Commendation-Medal"}, {"id": "JSAM", "index": 30, "name": "Joint Service Achievement Medal", "abbr": "JSAM", "type": "M", "category": "Personal Decorations", "branch": "dod", "doc": "", "wiki": "Joint_Service_Achievement_Medal_ribbon.svg", "stripes": [], "svg": "Joint-Service-Achievement-Medal"}, {"id": "AFAM", "index": 31, "name": "Air Force Achievement Medal", "abbr": "AFAM", "type": "M", "category": "Personal Decorations", "branch": "afsf", "doc": "", "wiki": "Air_Force_Achievement_Medal_ribbon.svg", "stripes": [], "svg": "Air-Force-Achievement-Medal"}, {"id": "AAM", "index": 32, "name": "Army Achievement Medal", "abbr": "AAM", "type": "M", "category": "Personal Decorations", "branch": "army", "doc": "", "wiki": "Army_Achievement_Medal_ribbon.svg", "stripes": [], "svg": "Army-Achievement-Medal"}, {"id": "NAM", "index": 33, "name": "Navy and Marine Corps Achievement Medal", "abbr": "NAM", "type": "M", "category": "Personal Decorations", "branch": "navy", "doc": "", "wiki": "", "stripes": [], "svg": "Navy-and-Marine-Corps-Achievement-Medal"}, {"id": "CGAM", "index": 34, "name": "Coast Guard Achievement Medal", "abbr": "CGAM", "type": "M", "category": "Personal Decorations", "branch": "uscg", "doc": "", "wiki": "Coast_Guard_Achievement_Medal_ribbon.svg", "stripes": [], "svg": "Coast-Guard-Achievement-Medal"}, {"id": "AFCA", "index": 35, "name": "Air Force Combat Action Medal", "abbr": "AFCA", "type": "M", "category": "Combat Action", "branch": "afsf", "doc": "", "wiki": "Air_Force_Combat_Action_Medal_ribbon.svg", "stripes": [], "svg": "Air-Force-Combat-Action-Medal"}, {"id": "CGCA", "index": 36, "name": "Coast Guard Combat Action Ribbon", "abbr": "CGCA", "type": "R", "category": "Combat Action", "branch": "uscg", "doc": "", "wiki": "Coast_Guard_Combat_Action_Ribbon.svg", "stripes": [], "svg": "Coast-Guard-Combat-Action-Ribbon"}, {"id": "CAR", "index": 37, "name": "Navy Combat Action Ribbon", "abbr": "CAR", "type": "R", "category": "Combat Action", "branch": "navy", "doc": "", "wiki": "", "stripes": [], "svg": "Navy-Combat-Action-Ribbon"}, {"id": "GLSM", "index": 38, "name": "Gold Lifesaving Medal", "abbr": "GLSM", "type": "M", "category": "Personal Decorations", "branch": "uscg", "doc": "", "wiki": "Gold_Lifesaving_Medal_ribbon.svg", "stripes": [], "svg": "Gold-Lifesaving-Medal"}, {"id": "SLSM", "index": 39, "name": "Silver Lifesaving Medal", "abbr": "SLSM", "type": "M", "category": "Personal Decorations", "branch": "uscg", "doc": "", "wiki": "Silver_Lifesaving_Medal_ribbon.svg", "stripes": [], "svg": "Silver-Lifesaving-Medal"}, {"id": "POWM", "index": 40, "name": "Prisoner of War Medal", "abbr": "POWM", "type": "M", "category": "Service / Campaign", "branch": "dod", "doc": "", "wiki": "Prisoner_of_War_Medal_ribbon.svg", "stripes": [], "svg": "Prisoner-of-War-Medal"}, {"id": "NPUC", "index": 41, "name": "Presidential Unit Citation (Navy / USMC)", "abbr": "NPUC", "type": "R", "category": "Unit Awards", "branch": "navy", "doc": "", "wiki": "", "stripes": [], "svg": "Presidential-Unit-Citation-Navy-USMC"}, {"id": "CGPUC", "index": 42, "name": "Presidential Unit Citation (Coast Guard)", "abbr": "CGPUC", "type": "R", "category": "Unit Awards", "branch": "uscg", "doc": "", "wiki": "Coast_Guard_Presidential_Unit_Citation_ribbon.svg", "stripes": [], "svg": "Presidential-Unit-Citation-Coast-Guard"}, {"id": "JMUA", "index": 43, "name": "Joint Meritorious Unit Award", "abbr": "JMUA", "type": "R", "category": "Unit Awards", "branch": "dod", "doc": "", "wiki": "Joint_Meritorious_Unit_Award_ribbon.svg", "stripes": [], "svg": "Joint-Meritorious-Unit-Award"}, {"id": "VUA", "index": 44, "name": "Valorous Unit Award", "abbr": "VUA", "type": "R", "category": "Unit Awards", "branch": "army", "doc": "", "wiki": "Valorous_Unit_Award_ribbon.svg", "stripes": [], "svg": "Valorous-Unit-Award"}, {"id": "GUA", "index": 45, "name": "Gallant Unit Citation", "abbr": "GUA", "type": "R", "category": "Unit Awards", "branch": "afsf", "doc": "", "wiki": "Gallant_Unit_Citation_ribbon.svg", "stripes": [], "svg": "Gallant-Unit-Citation"}, {"id": "MUA (AF)", "index": 46, "name": "Meritorious Unit Award (Air Force)", "abbr": "MUA (AF)", "type": "R", "category": "Unit Awards", "branch": "afsf", "doc": "", "wiki": "Air_Force_Meritorious_Unit_Award_ribbon.svg", "stripes": [], "svg": "Meritorious-Unit-Award-Air-Force"}, {"id": "MUC (AR)", "index": 47, "name": "Meritorious Unit Commendation (Army)", "abbr": "MUC (AR)", "type": "R", "category": "Unit Awards", "branch": "army", "doc": "", "wiki": "Meritorious_Unit_Commendation_ribbon.svg", "stripes": [], "svg": "Meritorious-Unit-Commendation-Army"}, {"id": "MUC (N)", "index": 48, "name": "Meritorious Unit Commendation (Navy)", "abbr": "MUC (N)", "type": "R", "category": "Unit Awards", "branch": "navy", "doc": "", "wiki": "", "stripes": [], "svg": "Meritorious-Unit-Commendation-Navy"}, {"id": "CGMUC", "index": 49, "name": "Meritorious Unit Commendation (Coast Guard)", "abbr": "CGMUC", "type": "R", "category": "Unit Awards", "branch": "uscg", "doc": "", "wiki": "Coast_Guard_Meritorious_Unit_Commendation_ribbon.svg", "stripes": [], "svg": "Meritorious-Unit-Commendation-Coast-Guard"}, {"id": "ASUA", "index": 50, "name": "Army Superior Unit Award", "abbr": "ASUA", "type": "R", "category": "Unit Awards", "branch": "army", "doc": "", "wiki": "Army_Superior_Unit_Award_ribbon.svg", "stripes": [], "svg": "Army-Superior-Unit-Award"}, {"id": "AFOCA", "index": 51, "name": "Air Force Outstanding Unit Award", "abbr": "AFOCA", "type": "R", "category": "Unit Awards", "branch": "afsf", "doc": "", "wiki": "Air_Force_Outstanding_Unit_Award_ribbon.svg", "stripes": [], "svg": "Air-Force-Outstanding-Unit-Award"}, {"id": "CGUC", "index": 52, "name": "Coast Guard Unit Commendation", "abbr": "CGUC", "type": "R", "category": "Unit Awards", "branch": "uscg", "doc": "", "wiki": "Coast_Guard_Unit_Commendation_ribbon.svg", "stripes": [], "svg": "Coast-Guard-Unit-Commendation"}, {"id": "CGBUC", "index": 53, "name": "Coast Guard Bicentennial Unit Commendation", "abbr": "CGBUC", "type": "R", "category": "Unit Awards", "branch": "uscg", "doc": "", "wiki": "Coast_Guard_Bicentennial_Unit_Commendation_ribbon.svg", "stripes": [], "svg": "Coast-Guard-Bicentennial-Unit-Commendation"}, {"id": "ACAM", "index": 54, "name": "American Campaign Medal", "abbr": "ACAM", "type": "M", "category": "Service / Campaign", "branch": "dod", "doc": "", "wiki": "American_Campaign_Medal_ribbon.svg", "stripes": [], "svg": "American-Campaign-Medal"}, {"id": "APCAM", "index": 55, "name": "Asiatic-Pacific Campaign Medal", "abbr": "APCAM", "type": "M", "category": "Service / Campaign", "branch": "dod", "doc": "", "wiki": "Asiatic-Pacific_Campaign_Medal_ribbon.svg", "stripes": [], "svg": "Asiatic-Pacific-Campaign-Medal"}, {"id": "EAMECAM", "index": 56, "name": "European-African-Middle Eastern Campaign Medal", "abbr": "EAMECAM", "type": "M", "category": "Service / Campaign", "branch": "dod", "doc": "", "wiki": "European-African-Middle_Eastern_Campaign_Medal_ribbon.svg", "stripes": [], "svg": "European-African-Middle-Eastern-Campaign-Medal"}, {"id": "WWIIVM", "index": 57, "name": "World War II Victory Medal", "abbr": "WWIIVM", "type": "M", "category": "Service / Campaign", "branch": "dod", "doc": "", "wiki": "World_War_II_Victory_Medal_ribbon.svg", "stripes": [], "svg": "World-War-II-Victory-Medal"}, {"id": "AOM", "index": 58, "name": "Army of Occupation Medal", "abbr": "AOM", "type": "M", "category": "Service / Campaign", "branch": "army", "doc": "", "wiki": "Army_of_Occupation_ribbon.svg", "stripes": [], "svg": "Army-of-Occupation-Medal"}, {"id": "NOSM", "index": 59, "name": "Navy Occupation Service Medal", "abbr": "NOSM", "type": "M", "category": "Service / Campaign", "branch": "navy", "doc": "", "wiki": "Navy_Occupation_ribbon.svg", "stripes": [], "svg": "Navy-Occupation-Service-Medal"}, {"id": "MHA", "index": 60, "name": "Medal for Humane Action", "abbr": "MHA", "type": "M", "category": "Service / Campaign", "branch": "dod", "doc": "", "wiki": "Medal_for_Humane_Action_ribbon.svg", "stripes": [], "svg": "Medal-for-Humane-Action"}, {"id": "NDSM-Def", "index": 61, "name": "National Defense Service Medal", "abbr": "NDSM-Def", "type": "M", "category": "Service / Campaign", "branch": "dod", "doc": "", "wiki": "", "stripes": [], "svg": "National-Defense-Service-Medal"}, {"id": "KSM", "index": 62, "name": "Korean Service Medal", "abbr": "KSM", "type": "M", "category": "Service / Campaign", "branch": "dod", "doc": "", "wiki": "Korean_Service_Medal_ribbon.svg", "stripes": [], "svg": "Korean-Service-Medal"}, {"id": "ASM", "index": 63, "name": "Antarctica Service Medal", "abbr": "ASM", "type": "M", "category": "Service / Campaign", "branch": "dod", "doc": "", "wiki": "Antarctica_Service_Medal_ribbon.svg", "stripes": [], "svg": "Antarctica-Service-Medal"}, {"id": "AFEM", "index": 64, "name": "Armed Forces Expeditionary Medal", "abbr": "AFEM", "type": "M", "category": "Service / Campaign", "branch": "dod", "doc": "", "wiki": "Armed_Forces_Expeditionary_Medal_ribbon.svg", "stripes": [], "svg": "Armed-Forces-Expeditionary-Medal"}, {"id": "NEM", "index": 65, "name": "Navy Expeditionary Medal", "abbr": "NEM", "type": "M", "category": "Service / Campaign", "branch": "navy", "doc": "", "wiki": "Navy_Expeditionary_Medal_ribbon.svg", "stripes": [], "svg": "Navy-Expeditionary-Medal"}, {"id": "MCEM", "index": 66, "name": "Marine Corps Expeditionary Medal", "abbr": "MCEM", "type": "M", "category": "Service / Campaign", "branch": "navy", "doc": "", "wiki": "Marine_Corps_Expeditionary_Medal_ribbon.svg", "stripes": [], "svg": "Marine-Corps-Expeditionary-Medal"}, {"id": "VSM", "index": 67, "name": "Vietnam Service Medal", "abbr": "VSM", "type": "M", "category": "Service / Campaign", "branch": "dod", "doc": "", "wiki": "Vietnam_Service_Medal_ribbon.svg", "stripes": [], "svg": "Vietnam-Service-Medal"}, {"id": "SWASM", "index": 68, "name": "Southwest Asia Service Medal", "abbr": "SWASM", "type": "M", "category": "Service / Campaign", "branch": "dod", "doc": "", "wiki": "Southwest_Asia_Service_Medal_ribbon.svg", "stripes": [], "svg": "Southwest-Asia-Service-Medal"}, {"id": "KCM", "index": 69, "name": "Kosovo Campaign Medal", "abbr": "KCM", "type": "M", "category": "Service / Campaign", "branch": "dod", "doc": "", "wiki": "Kosovo_Campaign_Medal_ribbon.svg", "stripes": [], "svg": "Kosovo-Campaign-Medal"}, {"id": "ACM", "index": 70, "name": "Afghanistan Campaign Medal", "abbr": "ACM", "type": "M", "category": "Service / Campaign", "branch": "dod", "doc": "", "wiki": "", "stripes": [], "svg": "Afghanistan-Campaign-Medal"}, {"id": "ICM", "index": 71, "name": "Iraq Campaign Medal", "abbr": "ICM", "type": "M", "category": "Service / Campaign", "branch": "dod", "doc": "", "wiki": "", "stripes": [], "svg": "Iraq-Campaign-Medal"}, {"id": "GWOTEM", "index": 72, "name": "Global War on Terrorism Expeditionary Medal", "abbr": "GWOTEM", "type": "M", "category": "Service / Campaign", "branch": "dod", "doc": "", "wiki": "", "stripes": [], "svg": "Global-War-on-Terrorism-Expeditionary-Medal"}, {"id": "GWOTSM", "index": 73, "name": "Global War on Terrorism Service Medal", "abbr": "GWOTSM", "type": "M", "category": "Service / Campaign", "branch": "dod", "doc": "", "wiki": "", "stripes": [], "svg": "Global-War-on-Terrorism-Service-Medal"}, {"id": "KDSM", "index": 74, "name": "Korean Defense Service Medal", "abbr": "KDSM", "type": "M", "category": "Service / Campaign", "branch": "dod", "doc": "", "wiki": "Korea_Defense_Service_Medal_ribbon.svg", "stripes": [], "svg": "Korean-Defense-Service-Medal"}, {"id": "AFSM", "index": 75, "name": "Armed Forces Service Medal", "abbr": "AFSM", "type": "M", "category": "Service / Campaign", "branch": "dod", "doc": "", "wiki": "Armed_Forces_Service_Medal_ribbon.svg", "stripes": [], "svg": "Armed-Forces-Service-Medal"}, {"id": "HSM", "index": 76, "name": "Humanitarian Service Medal", "abbr": "HSM", "type": "M", "category": "Service / Campaign", "branch": "dod", "doc": "", "wiki": "", "stripes": [], "svg": "Humanitarian-Service-Medal"}, {"id": "MOVSM", "index": 77, "name": "Military Outstanding Volunteer Service Medal", "abbr": "MOVSM", "type": "M", "category": "Service / Campaign", "branch": "dod", "doc": "", "wiki": "Military_Outstanding_Volunteer_Service_Medal_ribbon.svg", "stripes": [], "svg": "Military-Outstanding-Volunteer-Service-Medal"}, {"id": "NDOSM", "index": 78, "name": "Nuclear Deterrence Operations Service Medal", "abbr": "NDOSM", "type": "M", "category": "Service / Campaign", "branch": "afsf", "doc": "", "wiki": "Nuclear_Deterrence_Operations_Service_Medal_ribbon.svg", "stripes": [], "svg": "Nuclear-Deterrence-Operations-Service-Medal"}, {"id": "ASCM", "index": 79, "name": "Air and Space Campaign Medal", "abbr": "ASCM", "type": "M", "category": "Service / Campaign", "branch": "afsf", "doc": "", "wiki": "Air_and_Space_Campaign_Medal_ribbon.svg", "stripes": [], "svg": "Air-and-Space-Campaign-Medal"}, {"id": "AFGCM", "index": 80, "name": "Air Force Good Conduct Medal", "abbr": "AFGCM", "type": "M", "category": "Good Conduct & Reserve", "branch": "afsf", "doc": "", "wiki": "Air_Force_Good_Conduct_Medal_ribbon.svg", "stripes": [], "svg": "Air-Force-Good-Conduct-Medal"}, {"id": "AGCM", "index": 81, "name": "Army Good Conduct Medal", "abbr": "AGCM", "type": "M", "category": "Good Conduct & Reserve", "branch": "army", "doc": "", "wiki": "Army_Good_Conduct_Medal_ribbon.svg", "stripes": [], "svg": "Army-Good-Conduct-Medal"}, {"id": "MCGCM", "index": 82, "name": "Marine Corps Good Conduct Medal", "abbr": "MCGCM", "type": "M", "category": "Good Conduct & Reserve", "branch": "navy", "doc": "", "wiki": "U.S._Marine_Corps_Good_Conduct_Medal_ribbon.svg", "stripes": [], "svg": "Marine-Corps-Good-Conduct-Medal"}, {"id": "NGCM", "index": 83, "name": "Navy Good Conduct Medal", "abbr": "NGCM", "type": "M", "category": "Good Conduct & Reserve", "branch": "navy", "doc": "", "wiki": "Navy_Good_Conduct_Medal_ribbon.svg", "stripes": [], "svg": "Navy-Good-Conduct-Medal"}, {"id": "CGRGCM", "index": 84, "name": "Coast Guard Good Conduct Medal", "abbr": "CGRGCM", "type": "M", "category": "Good Conduct & Reserve", "branch": "uscg", "doc": "", "wiki": "Coast_Guard_Good_Conduct_Medal_ribbon.svg", "stripes": [], "svg": "Coast-Guard-Good-Conduct-Medal"}, {"id": "AFRM", "index": 85, "name": "Armed Forces Reserve Medal", "abbr": "AFRM", "type": "M", "category": "Good Conduct & Reserve", "branch": "dod", "doc": "", "wiki": "", "stripes": [], "svg": "Armed-Forces-Reserve-Medal"}, {"id": "ARCAM", "index": 86, "name": "Army Reserve Components Achievement Medal", "abbr": "ARCAM", "type": "M", "category": "Good Conduct & Reserve", "branch": "army", "doc": "", "wiki": "Army_Reserve_Components_Achievement_Medal_ribbon.svg", "stripes": [], "svg": "Army-Reserve-Components-Achievement-Medal"}, {"id": "NRM", "index": 87, "name": "Naval Reserve Medal", "abbr": "NRM", "type": "M", "category": "Good Conduct & Reserve", "branch": "navy", "doc": "", "wiki": "Naval_Reserve_Medal_ribbon.svg", "stripes": [], "svg": "Naval-Reserve-Medal"}, {"id": "NRMSM", "index": 88, "name": "Naval Reserve Meritorious Service Medal", "abbr": "NRMSM", "type": "M", "category": "Good Conduct & Reserve", "branch": "navy", "doc": "", "wiki": "Naval_Reserve_Meritorious_Service_Medal_ribbon.svg", "stripes": [], "svg": "Naval-Reserve-Meritorious-Service-Medal"}, {"id": "SMCRM", "index": 89, "name": "Selected Marine Corps Reserve Medal", "abbr": "SMCRM", "type": "M", "category": "Good Conduct & Reserve", "branch": "navy", "doc": "", "wiki": "Selected_Marine_Corps_Reserve_Medal_ribbon.svg", "stripes": [], "svg": "Selected-Marine-Corps-Reserve-Medal"}, {"id": "MCRM", "index": 90, "name": "Marine Corps Reserve Ribbon", "abbr": "MCRM", "type": "R", "category": "Good Conduct & Reserve", "branch": "navy", "doc": "", "wiki": "Marine_Corps_Reserve_Ribbon.svg", "stripes": [], "svg": "Marine-Corps-Reserve-Ribbon"}, {"id": "AFRMSM", "index": 91, "name": "Air Reserve Forces Meritorious Service Medal", "abbr": "AFRMSM", "type": "M", "category": "Good Conduct & Reserve", "branch": "afsf", "doc": "", "wiki": "Air_Reserve_Forces_Meritorious_Service_Medal_ribbon.svg", "stripes": [], "svg": "Air-Reserve-Forces-Meritorious-Service-Medal"}, {"id": "AFLSA", "index": 92, "name": "Air Force Longevity Service Award", "abbr": "AFLSA", "type": "R", "category": "Good Conduct & Reserve", "branch": "afsf", "doc": "", "wiki": "Air_Force_Longevity_Service_Award_ribbon.svg", "stripes": [], "svg": "Air-Force-Longevity-Service-Award"}, {"id": "AFTR", "index": 93, "name": "Air Force Training Ribbon", "abbr": "AFTR", "type": "R", "category": "Sea / Overseas / Training", "branch": "afsf", "doc": "", "wiki": "Air_Force_Training_Ribbon.svg", "stripes": [], "svg": "Air-Force-Training-Ribbon"}, {"id": "AFOR", "index": 94, "name": "Air Force Overseas Ribbon (Short/Long)", "abbr": "AFOR", "type": "R", "category": "Sea / Overseas / Training", "branch": "afsf", "doc": "", "wiki": "Air_Force_Overseas_Ribbon_Short_Tour.svg", "stripes": [], "svg": "Air-Force-Overseas-Ribbon-Short-Long"}, {"id": "AFOSR", "index": 95, "name": "Air Force Overseas Ribbon - Long Tour", "abbr": "AFOSR", "type": "R", "category": "Sea / Overseas / Training", "branch": "afsf", "doc": "", "wiki": "Air_Force_Overseas_Ribbon_Long_Tour.svg", "stripes": [], "svg": "Air-Force-Overseas-Ribbon-Long-Tour"}, {"id": "AFOSR-ST", "index": 96, "name": "Air Force Overseas Ribbon - Short Tour", "abbr": "AFOSR-ST", "type": "R", "category": "Sea / Overseas / Training", "branch": "afsf", "doc": "", "wiki": "Air_Force_Overseas_Ribbon_Short_Tour.svg", "stripes": [], "svg": "Air-Force-Overseas-Ribbon-Short-Tour"}, {"id": "AFESR", "index": 97, "name": "Air Force Expeditionary Service Ribbon", "abbr": "AFESR", "type": "R", "category": "Sea / Overseas / Training", "branch": "afsf", "doc": "", "wiki": "Air_Force_Expeditionary_Service_Ribbon.svg", "stripes": [], "svg": "Air-Force-Expeditionary-Service-Ribbon"}, {"id": "AFSDR", "index": 98, "name": "Air Force Special Duty Ribbon", "abbr": "AFSDR", "type": "R", "category": "Sea / Overseas / Training", "branch": "afsf", "doc": "", "wiki": "Air_Force_Special_Duty_Ribbon.svg", "stripes": [], "svg": "Air-Force-Special-Duty-Ribbon"}, {"id": "AFNCOA", "index": 99, "name": "Air Force NCO PME Graduate Ribbon", "abbr": "AFNCOA", "type": "R", "category": "Sea / Overseas / Training", "branch": "afsf", "doc": "", "wiki": "Air_Force_NCO_PME_Graduate_Ribbon.svg", "stripes": [], "svg": "Air-Force-NCO-PME-Graduate-Ribbon"}, {"id": "AFSAMR", "index": 100, "name": "Air Force Small Arms Expert Marksmanship Ribbon", "abbr": "AFSAMR", "type": "R", "category": "Marksmanship", "branch": "afsf", "doc": "", "wiki": "Air_Force_Small_Arms_Expert_Marksmanship_Ribbon.svg", "stripes": [], "svg": "Air-Force-Small-Arms-Expert-Marksmanship-Ribbon"}, {"id": "ASR", "index": 101, "name": "Army Service Ribbon", "abbr": "ASR", "type": "R", "category": "Sea / Overseas / Training", "branch": "army", "doc": "", "wiki": "Army_Service_Ribbon.svg", "stripes": [], "svg": "Army-Service-Ribbon"}, {"id": "AOSR", "index": 102, "name": "Army Overseas Service Ribbon", "abbr": "AOSR", "type": "R", "category": "Sea / Overseas / Training", "branch": "army", "doc": "", "wiki": "Army_Overseas_Service_Ribbon.svg", "stripes": [], "svg": "Army-Overseas-Service-Ribbon"}, {"id": "ANCOPDR", "index": 103, "name": "Army NCO Professional Development Ribbon", "abbr": "ANCOPDR", "type": "R", "category": "Sea / Overseas / Training", "branch": "army", "doc": "", "wiki": "Non-Commissioned_Officer_Professional_Development_Ribbon.svg", "stripes": [], "svg": "Army-NCO-Professional-Development-Ribbon"}, {"id": "ASDR", "index": 104, "name": "Army Sea Duty Ribbon", "abbr": "ASDR", "type": "R", "category": "Sea / Overseas / Training", "branch": "army", "doc": "", "wiki": "U.S._Army_Sea_Duty_Ribbon.svg", "stripes": [], "svg": "Army-Sea-Duty-Ribbon"}, {"id": "FMFR", "index": 105, "name": "Fleet Marine Force Ribbon", "abbr": "FMFR", "type": "R", "category": "Sea / Overseas / Training", "branch": "navy", "doc": "", "wiki": "Fleet_Marine_Force_Ribbon.svg", "stripes": [], "svg": "Fleet-Marine-Force-Ribbon"}, {"id": "NMOSR", "index": 106, "name": "Navy & Marine Corps Overseas Service Ribbon", "abbr": "NMOSR", "type": "R", "category": "Sea / Overseas / Training", "branch": "navy", "doc": "", "wiki": "Navy_and_Marine_Corps_Overseas_Service_Ribbon.svg", "stripes": [], "svg": "Navy-Marine-Corps-Overseas-Service-Ribbon"}, {"id": "NASR", "index": 107, "name": "Navy Arctic Service Ribbon", "abbr": "NASR", "type": "R", "category": "Sea / Overseas / Training", "branch": "navy", "doc": "", "wiki": "Navy_Arctic_Service_Ribbon.svg", "stripes": [], "svg": "Navy-Arctic-Service-Ribbon"}, {"id": "NRSSR", "index": 108, "name": "Navy Reserve Sea Service Ribbon", "abbr": "NRSSR", "type": "R", "category": "Sea / Overseas / Training", "branch": "navy", "doc": "", "wiki": "Navy_Reserve_Sea_Service_Ribbon.svg", "stripes": [], "svg": "Navy-Reserve-Sea-Service-Ribbon"}, {"id": "NRSR", "index": 109, "name": "Navy Recruiting Service Ribbon", "abbr": "NRSR", "type": "R", "category": "Sea / Overseas / Training", "branch": "navy", "doc": "", "wiki": "Navy_Recruiting_Service_Ribbon.svg", "stripes": [], "svg": "Navy-Recruiting-Service-Ribbon"}, {"id": "NRTR", "index": 110, "name": "Navy Recruit Training Service Ribbon", "abbr": "NRTR", "type": "R", "category": "Sea / Overseas / Training", "branch": "navy", "doc": "", "wiki": "Navy_Recruit_Training_Service_Ribbon.svg", "stripes": [], "svg": "Navy-Recruit-Training-Service-Ribbon"}, {"id": "NCGR", "index": 111, "name": "Navy Ceremonial Guard Ribbon", "abbr": "NCGR", "type": "R", "category": "Sea / Overseas / Training", "branch": "navy", "doc": "", "wiki": "Navy_Ceremonial_Guard_Ribbon.svg", "stripes": [], "svg": "Navy-Ceremonial-Guard-Ribbon"}, {"id": "NPMR", "index": 112, "name": "Navy Pistol Marksmanship Ribbon", "abbr": "NPMR", "type": "RM", "category": "Marksmanship", "branch": "navy", "doc": "", "wiki": "U.S._Navy_Pistol_Marksmanship_Ribbon.svg", "stripes": [], "svg": "Navy-Pistol-Marksmanship-Ribbon"}, {"id": "NRMR", "index": 113, "name": "Navy Rifle Marksmanship Ribbon", "abbr": "NRMR", "type": "RM", "category": "Marksmanship", "branch": "navy", "doc": "", "wiki": "U.S._Navy_Rifle_Marksmanship_Ribbon.svg", "stripes": [], "svg": "Navy-Rifle-Marksmanship-Ribbon"}, {"id": "MCRCR", "index": 114, "name": "Marine Corps Recruiting Ribbon", "abbr": "MCRCR", "type": "R", "category": "Sea / Overseas / Training", "branch": "navy", "doc": "", "wiki": "Marine_Corps_Recruiting_Ribbon.svg", "stripes": [], "svg": "Marine-Corps-Recruiting-Ribbon"}, {"id": "MCDISR", "index": 115, "name": "Marine Corps Drill Instructor Ribbon", "abbr": "MCDISR", "type": "R", "category": "Sea / Overseas / Training", "branch": "navy", "doc": "", "wiki": "Marine_Corps_Drill_Instructor_Ribbon.svg", "stripes": [], "svg": "Marine-Corps-Drill-Instructor-Ribbon"}, {"id": "MCSGR", "index": 116, "name": "Marine Corps Security Guard Ribbon", "abbr": "MCSGR", "type": "R", "category": "Sea / Overseas / Training", "branch": "navy", "doc": "", "wiki": "Marine_Corps_Security_Guard_Ribbon.svg", "stripes": [], "svg": "Marine-Corps-Security-Guard-Ribbon"}, {"id": "MCCIR", "index": 117, "name": "Marine Corps Combat Instructor Ribbon", "abbr": "MCCIR", "type": "R", "category": "Sea / Overseas / Training", "branch": "navy", "doc": "", "wiki": "USMC_Combat_Instructor_Ribbon.svg", "stripes": [], "svg": "Marine-Corps-Combat-Instructor-Ribbon"}, {"id": "CGSSR", "index": 118, "name": "Coast Guard Sea Service Ribbon", "abbr": "CGSSR", "type": "R", "category": "Sea / Overseas / Training", "branch": "uscg", "doc": "", "wiki": "Coast_Guard_Sea_Service_Ribbon.svg", "stripes": [], "svg": "Coast-Guard-Sea-Service-Ribbon"}, {"id": "CGASM", "index": 119, "name": "Coast Guard Arctic Service Medal", "abbr": "CGASM", "type": "M", "category": "Sea / Overseas / Training", "branch": "uscg", "doc": "", "wiki": "Coast_Guard_Arctic_Service_Medal_ribbon.svg", "stripes": [], "svg": "Coast-Guard-Arctic-Service-Medal"}, {"id": "CGSOSR", "index": 120, "name": "Coast Guard Special Operations Service Ribbon", "abbr": "CGSOSR", "type": "R", "category": "Sea / Overseas / Training", "branch": "uscg", "doc": "", "wiki": "U.S._Coast_Guard_Special_Operations_Service_Ribbon.svg", "stripes": [], "svg": "Coast-Guard-Special-Operations-Service-Ribbon"}, {"id": "CGRDR", "index": 121, "name": "Coast Guard Restricted Duty Ribbon", "abbr": "CGRDR", "type": "R", "category": "Sea / Overseas / Training", "branch": "uscg", "doc": "", "wiki": "Restricted_Duty_Ribbon.svg", "stripes": [], "svg": "Coast-Guard-Restricted-Duty-Ribbon"}, {"id": "CGRSR", "index": 122, "name": "Coast Guard Recruiting Service Ribbon", "abbr": "CGRSR", "type": "R", "category": "Sea / Overseas / Training", "branch": "uscg", "doc": "", "wiki": "Coast_Guard_Recruiting_Service_Ribbon.svg", "stripes": [], "svg": "Coast-Guard-Recruiting-Service-Ribbon"}];
+const state = { branch: 'dod', audit: JSON.parse(localStorage.getItem('qc-audit') || '{}') };
+
+function saveAudit() { localStorage.setItem('qc-audit', JSON.stringify(state.audit)); }
+function getAudit(id, field) {
+  if (!state.audit[id]) state.audit[id] = {};
+  if (!state.audit[id][field]) state.audit[id][field] = { checked: false, rating: null };
+  return state.audit[id][field];
+}
+
+function render() {
+  const items = AWARDS.filter(a => state.branch === 'dod' || a.branch === state.branch || a.branch === 'dod');
+  items.sort((a, b) => a.index - b.index);
+  document.getElementById('count-label').textContent = items.length + ' awards';
+  const tbody = document.getElementById('awards-tbody');
+  tbody.innerHTML = items.map(a => {
+    const geo = getAudit(a.id, 'geo');
+    const col = getAudit(a.id, 'color');
+    const wikiLink = a.wiki ? `<a class="wiki-link" href="${a.wiki}" target="_blank" rel="noopener">Wiki</a>` : '';
+    const docLink = a.doc ? `<a class="doc-link" href="#" data-doc="${a.doc}">${a.doc}</a>` : '';
+    return `
+      <tr data-id="${a.id}">
+        <td class="rank-cell">#${a.index}</td>
+        <td class="ribbon-cell">
+          <div class="ribbon-frame" data-id="${a.id}">
+            <img src="10-final-ribbons/${a.svg}.svg" alt="${a.name}" onerror="this.style.display='none'">
+          </div>
+        </td>
+        <td>
+          <div class="award-title">${a.name}</div>
+          <div class="award-meta">
+            <span class="abbr-code">${a.abbr}</span>
+            <span class="type-badge type-${a.type}">${a.type}</span>
+            <span class="cat-tag">${a.category}</span>
+          </div>
+        </td>
+        <td class="audit-cell">${auditCell(a.id, 'geo', geo)}</td>
+        <td class="audit-cell">${auditCell(a.id, 'color', col)}</td>
+        <td>${wikiLink} ${docLink}</td>
+      </tr>`;
+  }).join('');
+}
+
+function auditCell(id, field, entry) {
+  return `
+    <div class="audit-group" data-id="${id}" data-field="${field}">
+      <input type="checkbox" class="audit-check" ${entry.checked ? 'checked' : ''}>
+      <label class="radio-pill good ${entry.rating === 'GOOD' ? 'selected' : ''}">
+        <input type="radio" name="${id}-${field}" value="GOOD" ${entry.rating === 'GOOD' ? 'checked' : ''}> G
+      </label>
+      <label class="radio-pill bad ${entry.rating === 'BAD' ? 'selected' : ''}">
+        <input type="radio" name="${id}-${field}" value="BAD" ${entry.rating === 'BAD' ? 'checked' : ''}> B
+      </label>
+    </div>`;
+}
+
+document.getElementById('branch-tabs').addEventListener('click', e => {
+  const btn = e.target.closest('.branch-tab');
+  if (!btn) return;
+  document.querySelectorAll('.branch-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  state.branch = btn.dataset.branch;
+  render();
+});
+
+document.getElementById('awards-tbody').addEventListener('change', e => {
+  const group = e.target.closest('.audit-group');
+  if (!group) return;
+  const id = group.dataset.id;
+  const field = group.dataset.field;
+  const entry = getAudit(id, field);
+  if (e.target.matches('.audit-check')) {
+    entry.checked = e.target.checked;
+    if (!entry.checked) entry.rating = null;
+  } else if (e.target.matches('input[type="radio"]')) {
+    entry.checked = true;
+    entry.rating = e.target.value;
+  }
+  saveAudit();
+  render();
+});
+
+document.getElementById('modal-close').addEventListener('click', () => {
+  document.getElementById('ref-modal').classList.remove('open');
+});
+document.getElementById('ref-modal').addEventListener('click', e => {
+  if (e.target.id === 'ref-modal') document.getElementById('ref-modal').classList.remove('open');
+});
+
+render();
+</script>
+</body>
+</html>
