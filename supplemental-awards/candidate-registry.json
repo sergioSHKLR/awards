@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "catalog_status": "research_candidates_only",
+  "provenance": "User-provided candidate list; no entries independently verified.",
+  "separate_from": [
+    "03-classify/combined-index.json",
+    "05-slash-sheets-organized/source-registry.json"
+  ],
+  "purpose": "Identify foreign and multinational awards that may be encountered in deceased-veteran service and rack reconstruction.",
+  "not_evidence_of": [
+    "An individual veteran having received an award.",
+    "An award being authorized for wear by a U.S. service member.",
+    "A confirmed official name, variant, or ribbon design."
+  ],
+  "review_requirements": [
+    "Verify the official award name and issuing authority.",
+    "Resolve mission, period, citation, and device variants.",
+    "Attach a reliable visual reference for the medal and ribbon.",
+    "Check applicable statutory and DoD authorization rules.",
+    "Use veteran-specific records before attributing an award to an individual."
+  ],
+  "categories": [
+    {
+      "id": "multinational-peacekeeping",
+      "name": "Multinational and Peacekeeping",
+      "items": [
+        {
+          "id": "united-nations-service-medal-korea",
+          "name_as_provided": "United Nations Service Medal (Korea)",
+          "variants_as_provided": [],
+          "review_status": "unverified_candidate"
+        },
+        {
+          "id": "united-nations-mission-medals",
+          "name_as_provided": "United Nations Medal / Ribbon (missions)",
+          "variants_as_provided": ["Mission-specific variants; identify mission"],
+          "review_status": "unverified_candidate"
+        },
+        {
+          "id": "nato-article-5-medals",
+          "name_as_provided": "NATO Article 5 Medals & Ribbons",
+          "variants_as_provided": ["Article 5 operation variants"],
+          "review_status": "unverified_candidate"
+        },
+        {
+          "id": "nato-non-article-5-medals",
+          "name_as_provided": "NATO Non-Article 5 Medals & Ribbons",
+          "variants_as_provided": [
+            "Former Yugoslavia",
+            "Kosovo",
+            "ISAF / Afghanistan",
+            "Iraq / NMI"
+          ],
+          "notes": "Keep operation-specific variants distinct from a generic NATO Medal label.",
+          "review_status": "unverified_candidate"
+        },
+        {
+          "id": "multinational-force-observers-sinai",
+          "name_as_provided": "Multinational Force and Observers (MFO) Medal & Ribbon (Sinai)",
+          "variants_as_provided": [],
+          "review_status": "unverified_candidate"
+        },
+        {
+          "id": "inter-american-defense-board",
+          "name_as_provided": "Inter-American Defense Board (IADB) Medal & Ribbon",
+          "variants_as_provided": [],
+          "review_status": "unverified_candidate"
+        }
+      ]
+    },
+    {
+      "id": "gulf-kuwait",
+      "name": "Gulf and Kuwait (1990-1991)",
+      "items": [
+        {
+          "id": "kuwait-liberation-saudi-arabia",
+          "name_as_provided": "Kuwait Liberation Medal (Saudi Arabia)",
+          "variants_as_provided": [],
+          "review_status": "unverified_candidate"
+        },
+        {
+          "id": "kuwait-liberation-kuwait",
+          "name_as_provided": "Kuwait Liberation Medal (Kuwait)",
+          "variants_as_provided": [],
+          "review_status": "unverified_candidate"
+        }
+      ]
+    },
+    {
+      "id": "korea",
+      "name": "Korea",
+      "items": [
+        {
+          "id": "republic-of-korea-war-service-medal",
+          "name_as_provided": "Republic of Korea War Service Medal (ROK-WSM)",
+          "variants_as_provided": [],
+          "review_status": "unverified_candidate"
+        },
+        {
+          "id": "republic-of-korea-presidential-unit-citation",
+          "name_as_provided": "Republic of Korea Presidential Unit Citation (ROK-PUC)",
+          "variants_as_provided": [],
+          "review_status": "unverified_candidate"
+        },
+        {
+          "id": "republic-of-korea-order-of-military-merit",
+          "name_as_provided": "Republic of Korea Order of Military Merit",
+          "variants_as_provided": ["Senior/select awards"],
+          "review_status": "unverified_candidate"
+        },
+        {
+          "id": "republic-of-korea-order-of-national-security-merit",
+          "name_as_provided": "Republic of Korea Order of National Security Merit",
+          "variants_as_provided": ["Senior/select awards"],
+          "review_status": "unverified_candidate"
+        }
+      ]
+    },
+    {
+      "id": "vietnam",
+      "name": "Vietnam",
+      "items": [
+        {
+          "id": "republic-of-vietnam-campaign-medal",
+          "name_as_provided": "Republic of Vietnam Campaign Medal (RVN-CM)",
+          "variants_as_provided": [],
+          "review_status": "unverified_candidate"
+        },
+        {
+          "id": "republic-of-vietnam-gallantry-cross-individual",
+          "name_as_provided": "RVN Gallantry Cross - Individual Citation",
+          "variants_as_provided": ["Palm", "Gold", "Silver", "Bronze devices"],
+          "review_status": "unverified_candidate"
+        },
+        {
+          "id": "republic-of-vietnam-gallantry-cross-unit",
+          "name_as_provided": "RVN Gallantry Cross - Unit Citation",
+          "variants_as_provided": ["Palm", "Gold", "Silver", "Bronze devices"],
+          "review_status": "unverified_candidate"
+        },
+        {
+          "id": "republic-of-vietnam-civil-actions-individual",
+          "name_as_provided": "RVN Civil Actions Medal - Individual Citation",
+          "variants_as_provided": [],
+          "review_status": "unverified_candidate"
+        },
+        {
+          "id": "republic-of-vietnam-civil-actions-unit",
+          "name_as_provided": "RVN Civil Actions Medal - Unit Citation",
+          "variants_as_provided": [],
+          "review_status": "unverified_candidate"
+        },
+        {
+          "id": "republic-of-vietnam-armed-forces-honor-medal",
+          "name_as_provided": "RVN Armed Forces Honor Medal",
+          "variants_as_provided": [],
+          "review_status": "unverified_candidate"
+        },
+        {
+          "id": "republic-of-vietnam-technical-service-awards",
+          "name_as_provided": "RVN Technical Service awards",
+          "variants_as_provided": ["Exact official award names to be identified"],
+          "review_status": "unverified_candidate"
+        },
+        {
+          "id": "republic-of-vietnam-staff-service-awards",
+          "name_as_provided": "RVN Staff Service awards",
+          "variants_as_provided": ["Exact official award names to be identified"],
+          "review_status": "unverified_candidate"
+        }
+      ]
+    },
+    {
+      "id": "other-foreign-allied",
+      "name": "Other Foreign and Allied Decorations",
+      "items": [
+        {
+          "id": "french-croix-de-guerre-fourragere",
+          "name_as_provided": "French Croix de guerre / Fourragere",
+          "variants_as_provided": [],
+          "review_status": "unverified_candidate"
+        },
+        {
+          "id": "belgian-croix-de-guerre-fourragere",
+          "name_as_provided": "Belgian Croix de guerre / Fourragere",
+          "variants_as_provided": [],
+          "review_status": "unverified_candidate"
+        },
+        {
+          "id": "luxembourg-croix-de-guerre-fourragere",
+          "name_as_provided": "Luxembourg Croix de guerre / Fourragere",
+          "variants_as_provided": [],
+          "review_status": "unverified_candidate"
+        },
+        {
+          "id": "philippine-liberation",
+          "name_as_provided": "Philippine Liberation Ribbon / Medal",
+          "variants_as_provided": [],
+          "review_status": "unverified_candidate"
+        },
+        {
+          "id": "philippine-defense",
+          "name_as_provided": "Philippine Defense Ribbon / Medal",
+          "variants_as_provided": [],
+          "review_status": "unverified_candidate"
+        },
+        {
+          "id": "philippine-independence",
+          "name_as_provided": "Philippine Independence Ribbon / Medal",
+          "variants_as_provided": [],
+          "review_status": "unverified_candidate"
+        },
+        {
+          "id": "allied-commonwealth-host-nation-orders",
+          "name_as_provided": "Allied, Commonwealth, and host-nation orders / merit crosses",
+          "variants_as_provided": ["United Kingdom", "Germany", "Netherlands", "Brazil", "Gulf states"],
+          "notes": "Candidate family only; identify exact order, issuer, class, and ribbon before creating individual records.",
+          "review_status": "unverified_candidate"
+        }
+      ]
+    }
+  ],
+  "medal_template_exceptions": [
+    {
+      "id": "medal-of-honor-inverted-star",
+      "name_as_provided": "Joint Medal of Honor",
+      "current_award_abbreviation": "MOH",
+      "geometry_as_provided": "Inverted star",
+      "suspension_as_provided": "Unique neck-ribbon suspension",
+      "template_status": "no_matching_shape",
+      "notes": "Preserve as an explicit exception to the current six medal blank templates."
+    },
+    {
+      "id": "navy-cross-quatrefoil",
+      "name_as_provided": "Joint Navy Cross",
+      "current_award_abbreviation": "NC",
+      "geometry_as_provided": "Cross / quatrefoil",
+      "template_status": "needs_shape_correction",
+      "notes": "Classify as a heraldic cross, not as a snipped-square planchet template."
+    },
+    {
+      "id": "air-force-cross",
+      "name_as_provided": "Air Force Cross",
+      "current_award_abbreviation": "AFC",
+      "geometry_as_provided": "Cross; exact template geometry to verify",
+      "template_status": "outside_current_templates"
+    },
+    {
+      "id": "distinguished-service-cross",
+      "name_as_provided": "Army Distinguished Service Cross",
+      "current_award_abbreviation": "DSC",
+      "geometry_as_provided": "Cross; exact template geometry to verify",
+      "template_status": "outside_current_templates"
+    },
+    {
+      "id": "distinguished-flying-cross",
+      "name_as_provided": "Joint Distinguished Flying Cross",
+      "current_award_abbreviation": "DFC",
+      "geometry_as_provided": "Cross; exact template geometry to verify",
+      "template_status": "outside_current_templates"
+    },
+    {
+      "id": "silver-star",
+      "name_as_provided": "Joint Silver Star",
+      "current_award_abbreviation": "SS",
+      "geometry_as_provided": "Star; exact template geometry to verify",
+      "template_status": "outside_current_templates"
+    },
+    {
+      "id": "bronze-star",
+      "name_as_provided": "Joint Bronze Star",
+      "current_award_abbreviation": "BSM",
+      "geometry_as_provided": "Star; exact template geometry to verify",
+      "template_status": "outside_current_templates"
+    },
+    {
+      "id": "legion-of-merit",
+      "name_as_provided": "Joint Legion of Merit",
+      "current_award_abbreviation": "LOM",
+      "geometry_as_provided": "Needs visual classification",
+      "template_status": "outside_current_templates"
+    },
+    {
+      "id": "purple-heart",
+      "name_as_provided": "Joint Purple Heart",
+      "current_award_abbreviation": "PH",
+      "geometry_as_provided": "Heart / shield silhouette",
+      "template_status": "no_matching_shape",
+      "notes": "Keep distinct from conventional planchet silhouettes."
+    }
+  ]
+}

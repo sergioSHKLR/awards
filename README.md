@@ -15,60 +15,109 @@ Scope: ~125 awards a veteran up to roughly 100 years of age might have. Initiall
 
 ## SVG Template
 
-All generated ribbons use a fixed canvas:
+Generated ribbons use a fixed canvas:
 
-- 1024 × 280
-- Square corners
-- Three layers, independently toggleable:
-  1. Base: solid color stripes (or other pattern) from the recipe
-  2. Middle: faux fabric mask — 10 px tall horizontal bars, 25% opacity black, criss-crossing at the ends
-  3. Top: outline (thin black, customizable width) plus devices (frames, stars, oak leaves, E/S, etc.)
+- 1024 × 280 with square corners.
+- Base layer: solid-color stripes or another pattern from the recipe.
+- Middle layer: faux fabric mask with 10 px horizontal bars, 25% black opacity,
+  and a cross-hatch at the ends.
+- Top layer: customizable outline and optional frames, stars, oak leaves, E/S,
+  or other devices.
 
-The outline and fabric mask can be external or baked; the pipeline supports both so print and screen can differ.
+The outline and fabric mask can be external or baked so print and screen output
+can differ. This is the ribbon-bar template; medal-blank geometry is separate
+future work.
 
 ## Sequential Pipeline
 
-Each numbered folder is one step. Do the steps in order. Each folder has its own README with the how-to for that step.
+Follow the numbered folders in order; each folder has its own instructions.
 
-1. **01-raw-svgs** — Drop source SVGs here, unedited. Wikimedia and any other collected SVGs.
-2. **02-raw-slash-sheets** — Drop the original MIL-DTL-11589 PDF slash sheets here.
-3. **03-classify** — Identify each ribbon's pattern category (horizontal, vertical, diagonal, irregular, framed, devices). Prefer the slash sheet; use the visual when the sheet is ambiguous. Output: classification.json and combined-index.json (stable DOD precedence, Medal of Honor = 1).
-4. **04-normalized-svgs** — Force collected SVGs to the common 1024×280 template (outline, square corners, fabric mask layer).
-5. **05-slash-sheets-organized** — Rename and sort PDFs by 11589 number. Branch-first naming, title case, "RIBBON" removed. Output: numbered-inventory.json.
-6. **06-recipes-draft** — First-pass stripe recipes extracted from the organized slash sheets. Ordered arrays of [width, cable-or-hex].
-7. **07-recipes-validated** — Recipes checked against Haskins 2024 and Wikimedia for geometry and color. Judgment calls recorded.
-8. **08-cookbook** — Final locked recipes. This is the source of truth for generation.
-9. **09-palette** — Cable number to hex mapping. Locked values for known cables; flagged placeholders for the rest. Cross-checked against current Wikimedia choices with a separation delta.
-10. **10-final-ribbons** — Generated SVGs from cookbook + palette + template. Ready for the builder and for QC.
-11. **11-awards-data** — Precedence, long names, abbreviations, branch, doc numbers, categories. Branch-specific precedence is separate from the stable DOD number.
-12. **12-ribbon-rack-builder** — Web UI that consumes the above. Dynamic resize. PDF preferred for print. Future: suspension ribbons and medal shapes (shape only at first, not inner design).
+1. **01-raw-svgs** — Unedited source SVGs, including Wikimedia references.
+2. **02-raw-slash-sheets** — Original MIL-DTL-11589 PDF slash sheets.
+3. **03-classify** — Ribbon pattern classification and stable precedence in
+   `combined-index.json` (Medal of Honor is #1).
+4. **04-normalized-svgs** — Collected SVGs normalized to the common canvas.
+5. **05-slash-sheets-organized** — Source registry keyed by slash-sheet number.
+6. **06-recipes-draft** — First-pass recipes extracted from source PDFs.
+7. **07-recipes-validated** — Recipes checked against visual references.
+8. **08-cookbook** — Final locked recipes used for generation.
+9. **09-palette** — Cable-to-hex candidates, with unresolved values flagged.
+10. **10-final-ribbons** — Generated ribbon SVGs and the QC page.
+11. **11-awards-data** — Fixed precedence, names, abbreviations, branches, and
+    document numbers.
+12. **12-ribbon-rack-builder** — UI consuming the final ribbons and award data.
 
 ## QC Gate
 
-The root `index.html` is the QC page and the GitHub Pages landing page.
+The root `index.html` is the source-driven QC page and GitHub Pages landing
+page. It preserves fixed U.S. precedence and shows generated ribbon previews,
+source-document evidence, and visual references.
 
-Locked minimum before anything is shown as done:
+The QC page now includes a metadata-only Haskins page index for 124 source
+records; the general-specification `/1` is deliberately excluded because the
+guide uses `/1` for the U.S. Air Force Commendation Medal. The page reference
+follows each row's selected source record, so an unconfirmed source suggestion
+also means an unconfirmed Haskins page candidate. Load your copy of the August
+2024 PDF in the page to compare it locally; the guide itself is not included in
+this repository. These references are not verified until the source mapping
+and visual comparison are checked.
 
-- 120+ awards
-- Fixed DOD precedence number (does not change when filtering by branch or sorting by name)
-- Long name
-- Abbreviation
-- Branch (ALL CAPS)
-- Slash sheet doc number (11589/xxx)
-- Recipe visual (generated SVG)
-- Haskins reference image
-- Radio controls for Geometry and Color accuracy (GOOD/BAD)
+Wikimedia filenames are mapped for 99 of the 122 precedence rows; 23 have no
+current mapping, and two stale keys do not match a current award abbreviation.
+External previews may not load. Do not approve geometry or color without a
+usable comparison. Generated previews use provisional colors and normalized
+stripe widths, not print dimensions.
 
-Branch filter and precedence sorter are required. Numbers stay fixed.
+The locked QC minimum is 120+ awards, stable precedence numbers, long name,
+abbreviation, branch, slash-sheet number, generated recipe preview, a visual
+reference, and Geometry/Color GOOD/BAD ratings. Filtering must not change the
+precedence number. A Haskins page candidate is not visual evidence until the
+correct guide file is loaded and its source-to-award mapping is confirmed.
+
+The QC page reviews the document-keyed source registry and extracted PDF recipe
+drafts. Serve the repository over HTTP to load local JSON files:
+
+```sh
+python3 -m http.server 8000
+```
+
+Open `http://localhost:8000/`. Ratings and pattern tags are stored in the
+browser; use **Export QC** to back up or transfer them.
+
+To compare Haskins pages, click **Load Haskins PDF** and choose the August 2024
+guide. The PDF is read as a local browser file and is neither uploaded nor
+saved by this page. The page index can be regenerated with Poppler's
+`pdftotext` and `pdfinfo` tools:
+
+```sh
+python3 10-final-ribbons/build_haskins_page_map.py --pdf /path/to/your-guide.pdf
+```
+
+## Supplemental Awards and Future Medal Drapes
+
+`supplemental-awards/candidate-registry.json` records user-suggested foreign
+and multinational awards for deceased-veteran reconstruction. It is an
+unverified research queue, not evidence that a veteran received an award or
+that an award was authorized for wear. Keep it separate from the fixed U.S.
+MIL-DTL-11589 precedence until names, variants, visual references, and
+applicable authorization are verified.
+
+The registry also records medal shapes outside the six supplied blank
+templates. Those templates are expected to cover about 95% of cases; preserve
+the listed cross/quatrefoil, star, heart/shield, and neck-ribbon exceptions.
+A future drape builder should treat medal-blank geometry as separate from the
+ribbon recipe and must not exclude an award because its name contains "medal".
 
 ## Sources
 
-- MIL-DTL-11589 slash sheets (primary for recipes)
-- Haskins 2024 Illustrated Guide (preferred visual reference)
-- Wikimedia Commons SVGs (reference only; inconsistent)
+- MIL-DTL-11589 slash sheets: primary recipe source.
+- Haskins 2024 Illustrated Guide: preferred visual reference.
+- Wikimedia Commons SVGs: secondary visual reference.
 
 ## Future
 
-- Suspension ribbons
-- Medal shapes (outer shape first, inner design later)
-- Fold the finished ribbon set and builder into the memorial / Shadowbox repo
+- Visually verify Haskins page candidates against the source-to-award mappings.
+- Fill the 23 missing Wikimedia references and remove the two stale keys.
+- Validate the supplemental foreign-award candidates.
+- Build medal suspension drapes from verified ribbon recipes and medal blanks.
+- Fold the finished ribbon set and builder into the memorial / Shadowbox repo.

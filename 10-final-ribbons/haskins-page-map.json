@@ -1,0 +1,885 @@
+{
+  "schema_version": 1,
+  "guide_title": "Illustrated Guide – United States Military Specification MIL-DTL-11589 Ribbons, August 2024",
+  "guide_page_count": 44,
+  "guide_pdf_included": false,
+  "runtime_note": "Load the user-provided guide PDF in the QC page to view these pages. The PDF is intentionally not copied into this repository.",
+  "mapping_note": "Page links are matched by printed slash-sheet number. Title similarity is shown for review; candidates still need visual confirmation.",
+  "document_pages": {
+    "MIL-DTL-11589/2": {
+      "page": 3,
+      "guide_title": "AIR FORCE CROSS",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/3": {
+      "page": 3,
+      "guide_title": "LONGEVITY SERVICE AWARD, U.S. AIR FORCE",
+      "title_similarity": 0.795,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/4": {
+      "page": 3,
+      "guide_title": "OUTSTANDING UNIT AWARD, U.S. AIR FORCE",
+      "title_similarity": 0.791,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/5": {
+      "page": 3,
+      "guide_title": "SMALL ARMS MARKSMANSHIP, U.S. AIR FORCE",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/6": {
+      "page": 3,
+      "guide_title": "AIRMAN’S MEDAL, U.S. AIR FORCE",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/7": {
+      "page": 3,
+      "guide_title": "AIR MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/8": {
+      "page": 3,
+      "guide_title": "AIR RESERVE FORCES MERITORIOUS SERVICE MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/9": {
+      "page": 3,
+      "guide_title": "AMERICAN CAMPAIGN MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/10": {
+      "page": 3,
+      "guide_title": "AMERICAN DEFENSE SERVICE MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/11": {
+      "page": 3,
+      "guide_title": "ANTARCTICA SERVICE MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/12": {
+      "page": 3,
+      "guide_title": "ARMED FORCES EXPEDITIONARY MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/17": {
+      "page": 3,
+      "guide_title": "ASIATIC-PACIFIC CAMPAIGN MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/18": {
+      "page": 3,
+      "guide_title": "BRONZE STAR",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/27": {
+      "page": 4,
+      "guide_title": "COMMENDATION MEDAL, U. S. COAST GUARD",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/28": {
+      "page": 4,
+      "guide_title": "DISTINGUISHED SERVICE MEDAL, COAST GUARD",
+      "title_similarity": 0.951,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/32": {
+      "page": 4,
+      "guide_title": "COAST GUARD MEDAL (1998 to 2001)",
+      "title_similarity": 0.723,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/33": {
+      "page": 4,
+      "guide_title": "COMBAT AND EXPERT INFANTRY",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/37": {
+      "page": 5,
+      "guide_title": "COMMENDATION MEDAL, U. S. ARMY",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/47": {
+      "page": 5,
+      "guide_title": "DISTINGUISHED FLYING CROSS",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/50": {
+      "page": 5,
+      "guide_title": "DISTINGUISHED SERVICE CROSS, U. S. ARMY",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/51": {
+      "page": 5,
+      "guide_title": "DISTINGUISHED SERVICE MEDAL, U. S. AIR FORCE",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/52": {
+      "page": 5,
+      "guide_title": "DISTINGUISHED SERVICE MEDAL, U. S. ARMY",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/57": {
+      "page": 6,
+      "guide_title": "EUROPEAN-AFRICAN-MIDDLE EASTERN CAMPAIGN MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/66": {
+      "page": 6,
+      "guide_title": "GOLD LIFE-SAVING MEDAL, U. S. COAST GUARD",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/67": {
+      "page": 6,
+      "guide_title": "GOOD CONDUCT MEDAL, U. S. AIR FORCE",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/68": {
+      "page": 6,
+      "guide_title": "GOOD CONDUCT MEDAL, U. S. ARMY",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/69": {
+      "page": 6,
+      "guide_title": "GOOD CONDUCT MEDAL, U. S. MARINE CORPS",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/70": {
+      "page": 6,
+      "guide_title": "GOOD CONDUCT MEDAL, U. S. NAVY",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/77": {
+      "page": 7,
+      "guide_title": "JOINT SERVICE COMMENDATION MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/78": {
+      "page": 7,
+      "guide_title": "KOREAN SERVICE MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/80": {
+      "page": 7,
+      "guide_title": "LEGION OF MERIT",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/81": {
+      "page": 7,
+      "guide_title": "MARINE CORPS EXPEDITIONARY MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/82": {
+      "page": 7,
+      "guide_title": "U.S. MARINE CORPS RESERVE",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/83": {
+      "page": 7,
+      "guide_title": "MEDAL OF HONOR **RESTRICTED** Note 6",
+      "title_similarity": 0.609,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/85": {
+      "page": 7,
+      "guide_title": "MEDAL FOR HUMANE ACTION",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/91": {
+      "page": 8,
+      "guide_title": "GOOD CONDUCT MEDAL, U.S. COAST GUARD RESERVE",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/92": {
+      "page": 8,
+      "guide_title": "MERITORIOUS UNIT COMMENDATION, U.S. ARMY",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/97": {
+      "page": 8,
+      "guide_title": "NATIONAL DEFENSE SERVICE MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/98": {
+      "page": 8,
+      "guide_title": "U.S. NAVAL RESERVE MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/99": {
+      "page": 8,
+      "guide_title": "NAVAL RESERVE MERITORIOUS SERVICE MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/100": {
+      "page": 8,
+      "guide_title": "COMMENDATION MEDAL, U.S. NAVY AND U.S. MARINE CORPS",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/101": {
+      "page": 8,
+      "guide_title": "NAVY CROSS",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/102": {
+      "page": 8,
+      "guide_title": "DISTINGUISHED SERVICE MEDAL, U.S. NAVY AND U.S. MARINE CORPS",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/103": {
+      "page": 8,
+      "guide_title": "EXPEDITIONARY MEDAL, U.S. NAVY",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/104": {
+      "page": 8,
+      "guide_title": "EXPERT PISTOL SHOT, U.S. NAVY",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/105": {
+      "page": 9,
+      "guide_title": "EXPERT RIFLEMAN, U.S. NAVY",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/106": {
+      "page": 9,
+      "guide_title": "U.S. NAVY AND U.S. MARINE CORPS MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/109": {
+      "page": 9,
+      "guide_title": "NCO PROFESSIONAL MILITARY EDUCATION GRADUATE, U. S. AIR FORCE",
+      "title_similarity": 0.863,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/112": {
+      "page": 9,
+      "guide_title": "ARMY OF OCCUPATION MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/113": {
+      "page": 9,
+      "guide_title": "SELECTED MARINE CORPS RESERVE MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/126": {
+      "page": 10,
+      "guide_title": "PURPLE HEART",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/133": {
+      "page": 10,
+      "guide_title": "ACHIEVEMENT MEDAL, U. S. NAVY AND U. S. MARINE CORPS",
+      "title_similarity": 0.907,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/134": {
+      "page": 10,
+      "guide_title": "ACHIEVEMENT MEDAL, U. S. COAST GUARD",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/135": {
+      "page": 10,
+      "guide_title": "SILVER LIFE-SAVING MEDAL, U. S. COAST GUARD",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/136": {
+      "page": 10,
+      "guide_title": "SILVER STAR",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/137": {
+      "page": 10,
+      "guide_title": "SOLDIER'S MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/145": {
+      "page": 11,
+      "guide_title": "COAST GUARD UNIT COMMENDATION",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/149": {
+      "page": 11,
+      "guide_title": "WORLD WAR II VICTORY MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/151": {
+      "page": 11,
+      "guide_title": "VIETNAM SERVICE MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/155": {
+      "page": 11,
+      "guide_title": "VALOROUS UNIT AWARD, U. S. ARMY",
+      "title_similarity": 0.809,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/167": {
+      "page": 12,
+      "guide_title": "MERITORIOUS UNIT COMMENDATION, U. S. NAVY",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/171": {
+      "page": 12,
+      "guide_title": "COMBAT ACTION",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/172": {
+      "page": 12,
+      "guide_title": "MERITORIOUS SERVICE MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/182": {
+      "page": 13,
+      "guide_title": "DEFENSE DISTINGUISHED SERVICE MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/196": {
+      "page": 14,
+      "guide_title": "U.S. ARMY RESERVE COMPONENTS ACHIEVEMENT MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/205": {
+      "page": 14,
+      "guide_title": "MERITORIOUS UNIT COMMENDATION, U. S. COAST GUARD",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/220": {
+      "page": 15,
+      "guide_title": "DEFENSE SUPERIOR SERVICE MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/227": {
+      "page": 15,
+      "guide_title": "“E”, U.S. NAVY",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/232": {
+      "page": 16,
+      "guide_title": "ARCTIC SERVICE MEDAL, U.S. COAST GUARD",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/233": {
+      "page": 16,
+      "guide_title": "HUMANITARIAN SERVICE MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/234": {
+      "page": 16,
+      "guide_title": "DEFENSE MERITORIOUS SERVICE MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/274": {
+      "page": 18,
+      "guide_title": "ACHIEVEMENT MEDAL, U.S. AIR FORCE",
+      "title_similarity": 0.644,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/275": {
+      "page": 18,
+      "guide_title": "U. S. AIR FORCE TRAINING",
+      "title_similarity": 0.379,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/276": {
+      "page": 18,
+      "guide_title": "U. S. AIR FORCE RECOGNITION",
+      "title_similarity": 0.344,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/277": {
+      "page": 18,
+      "guide_title": "U. S. AIR FORCE OVERSEAS",
+      "title_similarity": 0.324,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/278": {
+      "page": 18,
+      "guide_title": "U. S. AIR FORCE OVERSEAS WITH SHORT TOUR DESIGNATION",
+      "title_similarity": 0.515,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/280": {
+      "page": 18,
+      "guide_title": "ACHIEVEMENT MEDAL, U.S. ARMY",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/281": {
+      "page": 18,
+      "guide_title": "U. S. ARMY SERVICE",
+      "title_similarity": 0.857,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/282": {
+      "page": 18,
+      "guide_title": "U. S. ARMY OVERSEAS SERVICE",
+      "title_similarity": 0.913,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/283": {
+      "page": 18,
+      "guide_title": "U. S. ARMY NCO PROFESSIONAL DEVELOPMENT",
+      "title_similarity": 0.943,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/289": {
+      "page": 19,
+      "guide_title": "JOINT MERITORIOUS UNIT AWARD, DEPARTMENT OF DEFENSE",
+      "title_similarity": 0.718,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/293": {
+      "page": 19,
+      "guide_title": "MIL-DTL-11589-293C RIBBON, JOINT SERVICE ACHIEVEMENT MEDAL, DOD",
+      "title_similarity": 0.654,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/294": {
+      "page": 19,
+      "guide_title": "U. S. NAVY FLEET MARINE FORCE SERVICE",
+      "title_similarity": 0.939,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/295": {
+      "page": 19,
+      "guide_title": "U. S. ARMY RESERVE COMPONENT, OVERSEAS TRAINING",
+      "title_similarity": 0.952,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/299": {
+      "page": 19,
+      "guide_title": "U. S. COAST GUARD SEA SERVICE",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/300": {
+      "page": 19,
+      "guide_title": "RESTRICTED DUTY, U.S. COAST GUARD",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/304": {
+      "page": 20,
+      "guide_title": "U. S. ARMY SUPERIOR UNIT AWARD",
+      "title_similarity": 0.923,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/318": {
+      "page": 20,
+      "guide_title": "U. S. NAVY ARCTIC SERVICE",
+      "title_similarity": 0.905,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/319": {
+      "page": 20,
+      "guide_title": "PRISONER OF WAR (POW) MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/324": {
+      "page": 21,
+      "guide_title": "U. S. NAVY AND U. S. MARINE CORPS OVERSEAS SERVICE",
+      "title_similarity": 0.905,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/327": {
+      "page": 21,
+      "guide_title": "NAVAL RESERVE SEA SERVICE",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/330": {
+      "page": 21,
+      "guide_title": "SPECIAL OPERATIONS SERVICE, U. S. COAST GUARD",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/333": {
+      "page": 21,
+      "guide_title": "AERIAL ACHIEVEMENT MEDAL, U. S. AIR FORCE",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/343": {
+      "page": 22,
+      "guide_title": "NAVY RECRUITING SERVICE, U. S. NAVY",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/350": {
+      "page": 22,
+      "guide_title": "U. S. COAST GUARD BICENTENNIAL UNIT COMMENDATION",
+      "title_similarity": 0.955,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/355": {
+      "page": 22,
+      "guide_title": "U. S. COAST GUARD \"E\"",
+      "title_similarity": 0.867,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/356": {
+      "page": 22,
+      "guide_title": "SOUTHWEST ASIA SERVICE MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/374": {
+      "page": 24,
+      "guide_title": "MILITARY OUTSTANDING VOLUNTEER SERVICE MEDAL, DEPARTMENT OF DEFENSE",
+      "title_similarity": 0.8,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/379": {
+      "page": 24,
+      "guide_title": "U. S. NAVY OCCUPATION SERVICE MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/395": {
+      "page": 25,
+      "guide_title": "RECRUITING, U. S. MARINE CORPS",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/467": {
+      "page": 29,
+      "guide_title": "ARMED FORCES SERVICE MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/474": {
+      "page": 29,
+      "guide_title": "RECRUITING SERVICE, U. S. COAST GUARD",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/498": {
+      "page": 31,
+      "guide_title": "DRILL INSTRUCTOR, MARINE CORPS",
+      "title_similarity": 0.935,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/499": {
+      "page": 31,
+      "guide_title": "MARINE SECURITY GUARD, MARINE CORPS",
+      "title_similarity": 0.944,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/509": {
+      "page": 31,
+      "guide_title": "RECRUITING TRAINING, U. S. NAVY",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/532": {
+      "page": 32,
+      "guide_title": "KOSOVO CAMPAIGN",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/577": {
+      "page": 35,
+      "guide_title": "AIR AND SPACE CAMPAIGN MEDAL, U. S. AIR FORCE",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/579": {
+      "page": 35,
+      "guide_title": "GLOBAL WAR ON TERRORISM EXPEDITIONARY MEDAL, DOD",
+      "title_similarity": 0.956,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/580": {
+      "page": 35,
+      "guide_title": "GLOBAL WAR ON TERRORISM SERVICE MEDAL, DOD",
+      "title_similarity": 0.949,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/581": {
+      "page": 35,
+      "guide_title": "MERITORIOUS UNIT AWARD, U. S. AIR FORCE",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/582": {
+      "page": 35,
+      "guide_title": "GALLANT UNIT AWARD, U. S. AIR FORCE",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/585": {
+      "page": 35,
+      "guide_title": "KOREA DEFENSE SERVICE MEDAL, DEPARTMENT OF DEFENSE",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/586": {
+      "page": 35,
+      "guide_title": "EXPEDITIONARY SERVICE, U. S. AIR FORCE",
+      "title_similarity": 0.786,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/589": {
+      "page": 36,
+      "guide_title": "CEREMONIAL GUARD, U. S. NAVY",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/593": {
+      "page": 36,
+      "guide_title": "AFGHANISTAN CAMPAIGN MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/594": {
+      "page": 36,
+      "guide_title": "IRAQ CAMPAIGN MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/603": {
+      "page": 36,
+      "guide_title": "SEA DUTY, U.S. ARMY",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/607": {
+      "page": 37,
+      "guide_title": "PRESIDENTIAL UNIT CITATION, U.S. COAST GUARD",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/617": {
+      "page": 37,
+      "guide_title": "COMBAT ACTION, U. S. AIR FORCE",
+      "title_similarity": 0.735,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/618": {
+      "page": 37,
+      "guide_title": "COMBAT ACTION, U. S. ARMY",
+      "title_similarity": 0.9,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/625": {
+      "page": 38,
+      "guide_title": "COMBAT ACTION, U.S. COAST GUARD",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/658": {
+      "page": 39,
+      "guide_title": "COMBAT INSTRUCTOR, U.S. MARINE CORPS",
+      "title_similarity": 0.786,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/660": {
+      "page": 40,
+      "guide_title": "NUCLEAR DETERRENCE OPERATIONS SERVICE MEDAL, U.S. AIR FORCE",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/661": {
+      "page": 40,
+      "guide_title": "SPECIAL DUTY, U.S. AIR FORCE",
+      "title_similarity": 0.6,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    }
+  },
+  "unresolved_documents": [
+    {
+      "document_id": "MIL-DTL-11589/1",
+      "source_title": "RIBBON, AWARDS, GENERAL SPECIFICATION FOR",
+      "reason": "This is the general specification, not an award ribbon. The guide's printed /1 heading is a U.S. Air Force Commendation Medal and must not be linked to it."
+    }
+  ]
+}

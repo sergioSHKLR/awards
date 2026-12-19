@@ -1,509 +1,1222 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>U.S. Awards QC — Ribbon Rack Pipeline</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>U.S. Awards Ribbon QC</title>
 <style>
-:root, :root[data-theme="dark"] {
-  --bg-base: #0b111a;
-  --bg-surface: #111a27;
-  --bg-elevated: #172334;
-  --bg-hover: #1a273a;
-  --border-subtle: #24344a;
-  --border-strong: #364d6b;
-  --text-primary: #eef2f7;
-  --text-secondary: #9fb0c7;
-  --text-muted: #6c809c;
-  --accent-gold: #d4a64a;
-  --accent-gold-dim: rgba(212, 166, 74, 0.14);
-  --accent-good: #4ade80;
-  --accent-good-bg: rgba(34, 197, 94, 0.15);
-  --accent-bad: #f87171;
-  --accent-bad-bg: rgba(248, 113, 113, 0.15);
-  --badge-m-bg: rgba(212, 166, 74, 0.18);
-  --badge-m-text: #f0ca72;
-  --badge-m-border: rgba(212, 166, 74, 0.45);
-  --badge-r-bg: rgba(76, 139, 245, 0.18);
-  --badge-r-text: #8eb8ff;
-  --badge-r-border: rgba(76, 139, 245, 0.45);
-  --badge-rm-bg: rgba(56, 189, 148, 0.18);
-  --badge-rm-text: #6de2ba;
-  --badge-rm-border: rgba(56, 189, 148, 0.45);
-  --radius-sm: 6px;
-  --radius-md: 10px;
+:root {
+  color-scheme: light;
+  --page: #f6f8fa;
+  --panel: #fff;
+  --panel-soft: #f6f8fa;
+  --border: #d0d7de;
+  --border-strong: #afb8c1;
+  --ink: #1f2328;
+  --muted: #59636e;
+  --subtle: #6e7781;
+  --blue: #0969da;
+  --blue-soft: #ddf4ff;
+  --green: #1a7f37;
+  --green-soft: #dafbe1;
+  --red: #cf222e;
+  --red-soft: #ffebe9;
+  --amber: #9a6700;
+  --amber-soft: #fff8c5;
+  --gold: #8a5a00;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
-*, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; background: var(--bg-base); color: var(--text-primary); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13.5px; line-height: 1.4; }
-.app-header { border-bottom: 1px solid var(--border-subtle); background: linear-gradient(180deg, #101926 0%, #0b111a 100%); padding: 18px 20px 14px; position: sticky; top: 0; z-index: 20; }
-.container { max-width: 1400px; margin: 0 auto; }
-.header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 12px; }
-.brand-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-gold); margin-bottom: 3px; }
-h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
-.count-label { font-size: 12.5px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
-.branch-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
-.branch-tab { background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: var(--radius-sm); padding: 8px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-.branch-tab:hover { background: var(--bg-elevated); color: var(--text-primary); border-color: var(--border-strong); }
-.branch-tab.active { background: var(--accent-gold-dim); border-color: var(--accent-gold); color: var(--accent-gold); }
-.toolbar { padding: 12px 20px; border-bottom: 1px solid var(--border-subtle); background: var(--bg-surface); }
-.search-input { background: var(--bg-base); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 8px 12px; font-size: 13px; color: var(--text-primary); width: 280px; }
-main { padding: 16px 20px 48px; }
-.table-wrap { width: 100%; overflow-x: auto; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
-table.awards-table { width: 100%; border-collapse: collapse; min-width: 1100px; }
-table.awards-table thead th { background: var(--bg-elevated); color: var(--text-secondary); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 10px 12px; border-bottom: 1px solid var(--border-strong); text-align: left; white-space: nowrap; }
-table.awards-table thead th.audit-col { text-align: center; width: 140px; }
-table.awards-table tbody tr { border-bottom: 1px solid var(--border-subtle); }
-table.awards-table tbody tr:hover { background: var(--bg-hover); }
-table.awards-table tbody td { padding: 10px 12px; vertical-align: middle; }
-.rank-cell { width: 64px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--accent-gold); white-space: nowrap; }
-.ribbon-cell { width: 150px; }
-.ribbon-frame { width: 128px; height: 36px; overflow: hidden; background: var(--bg-base); border-radius: 2px; }
-.ribbon-frame svg, .ribbon-frame img { display: block; width: 100%; height: 100%; }
-.award-title { font-weight: 600; color: var(--text-primary); line-height: 1.3; }
-.award-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
-.abbr-code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 700; color: var(--text-secondary); background: var(--bg-base); border: 1px solid var(--border-subtle); padding: 1px 6px; border-radius: 4px; }
-.type-badge { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; border: 1px solid transparent; }
-.type-M { background: var(--badge-m-bg); color: var(--badge-m-text); border-color: var(--badge-m-border); }
-.type-R { background: var(--badge-r-bg); color: var(--badge-r-text); border-color: var(--badge-r-border); }
-.type-RM { background: var(--badge-rm-bg); color: var(--badge-rm-text); border-color: var(--badge-rm-border); }
-.cat-tag { font-size: 11.5px; color: var(--text-muted); }
-.audit-cell { width: 140px; text-align: center; }
-.audit-group { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 5px 7px; border-radius: var(--radius-sm); background: var(--bg-base); border: 1px solid var(--border-subtle); }
-.audit-check { width: 15px; height: 15px; margin: 0; cursor: pointer; accent-color: var(--accent-gold); }
-.radio-pill { display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 700; padding: 2px 5px; border-radius: 4px; cursor: pointer; user-select: none; border: 1px solid transparent; color: var(--text-muted); }
-.radio-pill input[type="radio"] { margin: 0; cursor: pointer; width: 12px; height: 12px; }
-.radio-pill.good.selected { background: var(--accent-good-bg); color: var(--accent-good); border-color: rgba(74, 222, 128, 0.45); }
-.radio-pill.bad.selected { background: var(--accent-bad-bg); color: var(--accent-bad); border-color: rgba(248, 113, 113, 0.45); }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--page); font-size: 14px; line-height: 1.45; }
+button, input, select { font: inherit; }
+button, select, input[type="search"], input[type="file"] { color: inherit; }
+button, select {
+  min-height: 34px;
+  padding: 6px 9px;
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+}
+button { cursor: pointer; }
+button:hover { background: var(--panel-soft); }
+button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible {
+  outline: 3px solid #54aeff;
+  outline-offset: 2px;
+}
+a { color: var(--blue); }
+.shell { max-width: 1800px; margin: 0 auto; padding: 0 20px; }
+header { background: var(--panel); border-bottom: 1px solid var(--border); }
+.masthead { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding-top: 18px; padding-bottom: 14px; }
+.eyebrow { color: var(--gold); font-size: 11px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+h1 { margin: 2px 0 0; font-size: clamp(20px, 2vw, 27px); line-height: 1.2; }
+.masthead p { margin: 5px 0 0; color: var(--muted); }
+.data-status { max-width: 480px; color: var(--muted); text-align: right; }
+.metrics { display: grid; grid-template-columns: repeat(5, minmax(120px, 1fr)); gap: 9px; padding: 0 0 14px; }
+.metric { min-height: 66px; padding: 9px 11px; background: var(--panel-soft); border: 1px solid var(--border); border-radius: 8px; }
+.metric strong { display: block; font-size: 19px; line-height: 1.15; }
+.metric span { color: var(--muted); font-size: 11px; }
+.tabbar { display: flex; gap: 5px; padding: 0 0 10px; }
+.tab { padding: 7px 12px; color: var(--muted); background: transparent; border: 1px solid transparent; }
+.tab[aria-selected="true"] { color: var(--ink); background: var(--panel-soft); border-color: var(--border); font-weight: 700; }
+.toolbar { background: var(--panel-soft); border-bottom: 1px solid var(--border); }
+.toolbar-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 9px; padding-bottom: 9px; }
+input[type="search"] { width: min(360px, 100%); min-height: 34px; padding: 6px 9px; background: var(--panel); border: 1px solid var(--border-strong); border-radius: 6px; }
+.toolbar label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.toolbar input[type="checkbox"] { accent-color: var(--blue); }
+.toolbar-actions { display: flex; gap: 7px; margin-left: auto; }
+.primary { color: #fff; background: #0969da; border-color: #0969da; }
+.primary:hover { color: #fff; background: #0550ae; }
+.notice { margin: 12px 0 0; padding: 9px 12px; color: var(--muted); background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--blue); border-radius: 6px; }
+.notice.warning { background: var(--amber-soft); border-left-color: var(--amber); }
+.notice.error { color: var(--red); background: var(--red-soft); border-left-color: var(--red); }
+.notice:empty { display: none; }
+main { padding-top: 12px; padding-bottom: 48px; }
+.panel-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 14px 0 8px; }
+.panel-heading h2 { margin: 0; font-size: 18px; }
+.panel-heading p { max-width: 850px; margin: 3px 0 0; color: var(--muted); }
+.table-frame { overflow: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; }
+table { width: 100%; min-width: 1570px; border-collapse: collapse; }
+thead th { position: sticky; top: 0; z-index: 1; padding: 8px; color: var(--muted); background: #eef2f6; border-bottom: 1px solid var(--border-strong); text-align: left; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+tbody td { padding: 9px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tbody tr:hover { background: #f6f8fa; }
+tbody tr:last-child td { border-bottom: 0; }
+.precedence { width: 48px; color: var(--muted); font: 700 13px ui-monospace, SFMono-Regular, Consolas, monospace; text-align: center; }
+.award-name { min-width: 260px; max-width: 340px; font-weight: 680; }
+.award-name small { display: block; margin-top: 4px; color: var(--muted); font-weight: 450; }
+.abbr { width: 78px; color: #8250df; font: 650 12px ui-monospace, SFMono-Regular, Consolas, monospace; white-space: nowrap; }
+.branch { width: 110px; color: var(--muted); }
+.source-cell { min-width: 245px; max-width: 290px; }
+.source-link { display: inline-block; margin-top: 5px; overflow-wrap: anywhere; font-size: 11px; }
+.mapping-status, .status-pill { display: inline-block; margin: 3px 3px 0 0; padding: 2px 6px; color: var(--muted); background: var(--panel-soft); border: 1px solid var(--border); border-radius: 999px; font-size: 10px; line-height: 1.4; }
+.status-pill.good { color: var(--green); background: var(--green-soft); border-color: #4ac26b; }
+.status-pill.bad { color: var(--red); background: var(--red-soft); border-color: #ff8182; }
+.status-pill.warn { color: var(--amber); background: var(--amber-soft); border-color: #d4a72c; }
+.mapping-tools { margin-top: 6px; }
+.mapping-tools summary, .recipe-details summary, .pattern-details summary { color: var(--blue); cursor: pointer; font-size: 11px; }
+.mapping-tools select { width: 100%; margin-top: 6px; font-size: 11px; }
+.suggestion { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 5px; color: var(--muted); font-size: 11px; }
+.preview-cell { width: 210px; }
+.ribbon-frame { width: 180px; max-width: 100%; aspect-ratio: 1024 / 280; overflow: hidden; background: #eef2f6; border: 1px solid var(--border-strong); border-radius: 3px; }
+.ribbon-frame svg { display: block; width: 100%; height: 100%; }
+.preview-empty { display: grid; width: 180px; max-width: 100%; min-height: 50px; place-items: center; padding: 6px; color: var(--muted); background: var(--panel-soft); border: 1px dashed var(--border-strong); font-size: 11px; text-align: center; }
+.variant-select { display: block; width: 180px; max-width: 100%; min-height: 30px; margin-top: 5px; font-size: 11px; }
+.preview-caption { display: block; margin-top: 4px; color: var(--subtle); font-size: 10px; }
+.reference-cell { width: 150px; }
+.reference-image { display: block; width: 115px; height: 38px; object-fit: contain; background: var(--panel-soft); border: 1px solid var(--border); }
+.reference-link { display: inline-block; font-size: 11px; }
+.ref-placeholder { display: inline-block; max-width: 130px; padding: 6px; color: var(--muted); background: var(--panel-soft); border: 1px dashed var(--border-strong); border-radius: 5px; font-size: 10px; text-align: left; }
+.ref-button { display: block; width: 130px; min-height: 46px; color: var(--muted); background: var(--panel-soft); border-style: dashed; font-size: 10px; text-align: left; }
+.ref-button small { display: block; margin-top: 3px; color: var(--subtle); font-size: 9px; }
+.haskins-load-status { color: var(--muted); font-size: 10px; }
+.audit-cell { width: 120px; }
+.audit-label { display: block; margin-bottom: 4px; color: var(--muted); font-size: 10px; }
+.audit-controls { display: flex; flex-wrap: wrap; gap: 3px; }
+.audit-button { min-width: 31px; min-height: 27px; padding: 3px 5px; color: var(--muted); border-color: var(--border); font-size: 10px; font-weight: 700; }
+.audit-button.selected.good { color: var(--green); background: var(--green-soft); border-color: #4ac26b; }
+.audit-button.selected.bad { color: var(--red); background: var(--red-soft); border-color: #ff8182; }
+.audit-button.selected.na { color: var(--muted); background: #eaeef2; }
+.audit-button:disabled { cursor: not-allowed; opacity: .48; }
+.audit-hint { display: block; margin-top: 4px; color: var(--subtle); font-size: 10px; }
+.pattern-cell { min-width: 170px; }
+.pattern-details { max-width: 190px; }
+.pattern-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 6px; margin: 7px 0; }
+.pattern-options label { display: flex; align-items: flex-start; gap: 4px; color: var(--muted); font-size: 10px; line-height: 1.25; }
+.pattern-options input { flex: 0 0 auto; margin: 1px 0 0; accent-color: var(--blue); }
+.pattern-reviewed { display: flex; align-items: flex-start; gap: 5px; color: var(--muted); font-size: 10px; }
+.recipe-details { margin-top: 7px; }
+.recipe-table { width: 100%; min-width: 650px; margin: 7px 0; font-size: 11px; }
+.recipe-table th { position: static; font-size: 9px; }
+.recipe-table th, .recipe-table td { padding: 5px 6px; }
+.recipe-table td:last-child { min-width: 210px; }
+.cable-swatch { display: inline-block; width: 13px; height: 13px; margin-right: 4px; vertical-align: -2px; border: 1px solid #0004; }
+.cable-swatch.unresolved { background-image: repeating-linear-gradient(135deg, transparent 0 3px, #0008 3px 5px); }
+.subtle { color: var(--subtle); font-size: 10px; }
+.device-list { margin: 6px 0 0; padding-left: 16px; color: var(--muted); font-size: 11px; }
+.doc-table { min-width: 1180px; }
+.doc-id { width: 165px; white-space: nowrap; font: 650 12px ui-monospace, SFMono-Regular, Consolas, monospace; }
+.doc-table td { vertical-align: middle; }
+.palette-table { min-width: 930px; }
+.palette-name { min-width: 230px; }
+.palette-swatch { display: block; width: 80px; height: 40px; border: 1px solid #0004; border-radius: 3px; }
+.palette-note { margin: 0 0 10px; padding: 10px 12px; color: var(--muted); background: var(--amber-soft); border: 1px solid #d4a72c; border-radius: 7px; }
+.empty-row { padding: 24px; color: var(--muted); text-align: center; }
+.footnote { margin: 10px 0; color: var(--subtle); font-size: 11px; }
+.hidden { display: none !important; }
+dialog { width: min(540px, calc(100vw - 28px)); padding: 0; color: var(--ink); border: 1px solid var(--border-strong); border-radius: 10px; box-shadow: 0 16px 48px #0004; }
+dialog.haskins-dialog { width: min(1400px, calc(100vw - 28px)); max-height: calc(100vh - 28px); overflow: auto; }
+dialog::backdrop { background: #1f232866; }
+.dialog-head, .dialog-body, .dialog-actions { padding: 14px 16px; }
+.dialog-head { border-bottom: 1px solid var(--border); }
+.dialog-head h2 { margin: 0; font-size: 17px; }
+.dialog-body p { margin: 0 0 10px; }
+.haskins-comparison { display: grid; grid-template-columns: minmax(240px, .7fr) minmax(0, 1.5fr); gap: 12px; }
+.haskins-comparison section { min-width: 0; }
+.haskins-comparison h3 { margin: 0 0 6px; font-size: 12px; }
+.haskins-pdf-frame { display: block; width: 100%; height: min(70vh, 780px); background: var(--panel-soft); border: 1px solid var(--border); }
+.haskins-empty { display: grid; min-height: 180px; place-items: center; padding: 18px; color: var(--muted); background: var(--panel-soft); border: 1px dashed var(--border-strong); text-align: center; }
+.dialog-actions { display: flex; justify-content: flex-end; border-top: 1px solid var(--border); }
+.footer { padding: 12px 0 30px; color: var(--subtle); font-size: 11px; }
+@media (max-width: 1000px) {
+  .metrics { grid-template-columns: repeat(3, minmax(110px, 1fr)); }
+}
+@media (max-width: 760px) {
+  .shell { padding: 0 12px; }
+  .masthead { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .data-status { text-align: left; }
+  .metrics { grid-template-columns: repeat(2, minmax(100px, 1fr)); }
+  .toolbar-actions { margin-left: 0; }
+  .haskins-comparison { grid-template-columns: 1fr; }
+  .haskins-pdf-frame { height: 60vh; }
+  .toolbar-inner > input[type="search"] { width: 100%; }
+  .table-frame { overflow: visible; border: 0; background: transparent; }
+  table, .doc-table, .palette-table { min-width: 0; }
+  thead { display: none; }
+  tbody { display: block; }
+  tbody tr { display: block; margin: 9px 0; overflow: hidden; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; }
+  tbody td { display: block; width: auto !important; max-width: none; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  tbody td::before { display: block; margin-bottom: 4px; color: var(--subtle); content: attr(data-label); font-size: 9px; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; }
+  tbody td:last-child { border-bottom: 0; }
+  .precedence { text-align: left; }
+  .award-name { min-width: 0; }
+  .source-cell { min-width: 0; }
+  .preview-cell, .reference-cell, .audit-cell, .pattern-cell { min-width: 0; }
+  .pattern-details { max-width: none; }
+  .empty-row::before { content: none; }
+}
 </style>
 </head>
 <body>
-<header class="app-header">
-  <div class="container">
-    <div class="header-top">
+<header>
+  <div class="shell">
+    <div class="masthead">
       <div>
-        <div class="brand-eyebrow">Ribbon Rack Pipeline</div>
-        <h1>U.S. Armed Forces Awards QC</h1>
+        <div class="eyebrow">MIL-DTL-11589 · Ribbon recipe review</div>
+        <h1>U.S. Awards Ribbon QC</h1>
+        <p>Review source identity, extracted construction, generated preview, and reference evidence.</p>
       </div>
-      <div class="count-label" id="count-label">126 awards</div>
+      <div class="data-status" id="data-status" role="status" aria-live="polite">Loading source data…</div>
     </div>
-    <nav class="branch-tabs" id="branch-tabs">
-      <button class="branch-tab active" data-branch="dod">DoD</button>
-      <button class="branch-tab" data-branch="army">Army</button>
-      <button class="branch-tab" data-branch="navy">Navy / USMC</button>
-      <button class="branch-tab" data-branch="afsf">Air Force / Space Force</button>
-      <button class="branch-tab" data-branch="uscg">Coast Guard</button>
+    <div class="metrics" id="metrics"></div>
+    <nav class="tabbar" aria-label="QC sections" role="tablist">
+      <button class="tab" id="tab-awards" role="tab" aria-selected="true" aria-controls="panel-awards" data-panel="awards">Award order</button>
+      <button class="tab" id="tab-documents" role="tab" aria-selected="false" aria-controls="panel-documents" data-panel="documents">Source PDFs</button>
+      <button class="tab" id="tab-palette" role="tab" aria-selected="false" aria-controls="panel-palette" data-panel="palette">Cable palette</button>
     </nav>
   </div>
 </header>
-<div class="toolbar">
-  <div class="container">
-    <input id="search-input" class="search-input" type="search" placeholder="Search award name or abbreviation..." />
-  </div>
-</div>
-<main>
-  <div class="container">
-    <div class="table-wrap">
-      <table class="awards-table">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Ribbon</th>
-            <th>Award</th>
-            <th class="audit-col">Geometry</th>
-            <th class="audit-col">Colors</th>
-            <th class="audit-col">Devices</th>
-          </tr>
-        </thead>
-        <tbody id="awards-tbody"></tbody>
-      </table>
+
+<div class="toolbar" id="toolbar-awards">
+  <div class="shell toolbar-inner">
+    <input id="award-search" type="search" placeholder="Search precedence, award, source ID, cable…" aria-label="Search awards">
+    <select id="branch-filter" aria-label="Filter by branch"><option value="all">All branches</option></select>
+    <select id="award-filter" aria-label="Filter awards">
+      <option value="all">All awards</option>
+      <option value="unmapped">Source mapping not confirmed</option>
+      <option value="parser">Parser needs review</option>
+      <option value="pending">QC incomplete</option>
+      <option value="bad">Has a BAD rating</option>
+    </select>
+    <label><input id="toggle-outline" type="checkbox" checked> Outline</label>
+    <label><input id="toggle-fabric" type="checkbox" checked> Fabric texture</label>
+    <button id="load-haskins" type="button">Load Haskins PDF</button>
+    <input id="haskins-file" type="file" accept="application/pdf,.pdf" hidden>
+    <span class="haskins-load-status" id="haskins-load-status" role="status" aria-live="polite">Guide not loaded · stays in this browser</span>
+    <div class="toolbar-actions">
+      <button class="primary" id="export-qc" type="button">Export QC</button>
+      <button id="import-qc" type="button">Import QC</button>
+      <input id="import-file" type="file" accept=".json,application/json" hidden>
     </div>
   </div>
+</div>
+<div class="toolbar hidden" id="toolbar-documents">
+  <div class="shell toolbar-inner">
+    <input id="document-search" type="search" placeholder="Search ID, title, filename, cable…" aria-label="Search source PDFs">
+    <select id="document-filter" aria-label="Filter source PDFs">
+      <option value="all">All 125 source PDFs</option>
+      <option value="review">Parser needs review</option>
+      <option value="unpreviewable">No safe ribbon preview</option>
+      <option value="general">General specification</option>
+    </select>
+  </div>
+</div>
+<div class="toolbar hidden" id="toolbar-palette">
+  <div class="shell toolbar-inner">
+    <input id="palette-search" type="search" placeholder="Search cable number or color…" aria-label="Search cable palette">
+    <select id="palette-filter" aria-label="Filter cable colors">
+      <option value="all">All used ribbon cables</option>
+      <option value="unresolved">Unresolved / flagged</option>
+    </select>
+  </div>
+</div>
+
+<main class="shell">
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  <section id="panel-awards" role="tabpanel" aria-labelledby="tab-awards">
+    <div class="notice warning">Preview colors remain provisional; 26 palette entries are flagged. Widths are proportional from the extracted recipes, not print dimensions. Only regular, miniature, and neck-ribbon variants are shown; streamer, guidon-streamer, non-ribbon, and unidentified variants are excluded from previews.</div>
+    <div class="panel-heading">
+      <div>
+        <h2>Fixed-precedence award review</h2>
+        <p>The row number is the original order in <code>03-classify/combined-index.json</code> and never changes when filtering. A suggested PDF match is not a verified crosswalk: confirm it in the source control before rating source accuracy.</p>
+      </div>
+      <span class="subtle" id="award-count"></span>
+    </div>
+    <div class="table-frame">
+      <table class="award-table">
+        <thead><tr>
+          <th>#</th><th>Long name / source link</th><th>Abbrev</th><th>Branch</th>
+          <th>Generated ribbon</th><th>Haskins reference</th><th>Wikimedia reference</th>
+          <th>Source</th><th>Geometry</th><th>Color</th><th>Devices</th><th>Pattern</th>
+        </tr></thead>
+        <tbody id="awards-body"></tbody>
+      </table>
+    </div>
+    <p class="footnote">Haskins references are guide-page candidates keyed by the selected source's printed slash-sheet number. Suggested source links are unverified. Load your copy of the August 2024 guide above to compare pages; the PDF is read locally and is not included in this repository. The /1 general-specification collision is intentionally left unmapped. Wikimedia references are external and should be checked against the PDF.</p>
+  </section>
+
+  <section id="panel-documents" class="hidden" role="tabpanel" aria-labelledby="tab-documents">
+    <div class="panel-heading">
+      <div>
+        <h2>Canonical source registry and parser output</h2>
+        <p>All 125 current PDFs appear here, including the general specification. Identity is the MIL-DTL-11589 slash-sheet number, not the filename.</p>
+      </div>
+      <span class="subtle" id="document-count"></span>
+    </div>
+    <div class="table-frame">
+      <table class="doc-table">
+        <thead><tr><th>Document ID / revision</th><th>Official title / PDF</th><th>Recipe variants</th><th>Parser status / evidence</th></tr></thead>
+        <tbody id="documents-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="panel-palette" class="hidden" role="tabpanel" aria-labelledby="tab-palette">
+    <div class="panel-heading">
+      <div>
+        <h2>Provisional cable palette</h2>
+        <p>Values are display candidates only. Vote counts summarize extracted color-name strings; they are not visual evidence or color approval.</p>
+      </div>
+      <span class="subtle" id="palette-count"></span>
+    </div>
+    <p class="palette-note">Haskins and Wikimedia evidence is not attached to individual cable numbers. Flagged placeholders are intentionally hatched in previews; no palette entry is treated as print-ready.</p>
+    <div class="table-frame">
+      <table class="palette-table">
+        <thead><tr><th>Cable</th><th>Draft swatch</th><th>Color name</th><th>Candidate</th><th>Recipe usage</th><th>Haskins evidence</th><th>Wikimedia evidence</th></tr></thead>
+        <tbody id="palette-body"></tbody>
+      </table>
+    </div>
+  </section>
+  <div class="footer">QC state is stored in this browser. Export regularly to back up or transfer review work. Serve this folder over HTTP; the page fetches local JSON files. Ribbon previews are not print exports.</div>
 </main>
+
+<dialog id="haskins-dialog" class="haskins-dialog">
+  <div class="dialog-head"><h2 id="haskins-dialog-title">Haskins guide comparison</h2></div>
+  <div class="dialog-body">
+    <p id="haskins-dialog-award"></p>
+    <div class="haskins-comparison">
+      <section><h3>Generated recipe preview</h3><div id="haskins-dialog-preview"></div></section>
+      <section><h3>Haskins guide · page <span id="haskins-dialog-page"></span></h3><div id="haskins-dialog-viewer"></div></section>
+    </div>
+    <p class="subtle">A suggested source-to-award match still needs manual confirmation. The selected PDF is used locally in this browser and is not uploaded or saved by the QC page.</p>
+  </div>
+  <div class="dialog-actions"><button id="close-haskins" type="button">Close</button></div>
+</dialog>
+
 <script>
-const VIEW_W = 1024;
-const VIEW_H = 280;
-const OUTLINE_WIDTH = 1;
+"use strict";
 
-const RAW_LIST = [
-      ["MOH","Medal of Honor","M","Personal Decorations","dod"],
-      ["AFC","Air Force Cross","M","Personal Decorations","afsf"],
-      ["NC","Navy Cross","M","Personal Decorations","navy"],
-      ["DSC","Distinguished Service Cross","M","Personal Decorations","army"],
-      ["DDSM","Defense Distinguished Service Medal","M","Personal Decorations","dod"],
-      ["AFDSM","Air Force Distinguished Service Medal","M","Personal Decorations","afsf"],
-      ["DSM","Distinguished Service Medal (Army)","M","Personal Decorations","army"],
-      ["NDSM","Navy Distinguished Service Medal","M","Personal Decorations","navy"],
-      ["CGDSM","Coast Guard Distinguished Service Medal","M","Personal Decorations","uscg"],
-      ["SS","Silver Star Medal","M","Personal Decorations","dod"],
-      ["DSSM","Defense Superior Service Medal","M","Personal Decorations","dod"],
-      ["LOM","Legion of Merit","M","Personal Decorations","dod"],
-      ["DFC","Distinguished Flying Cross","M","Personal Decorations","dod"],
-      ["AmnM","Airman's Medal","M","Personal Decorations","afsf"],
-      ["SM","Soldier's Medal","M","Personal Decorations","army"],
-      ["NMCM","Navy and Marine Corps Medal","M","Personal Decorations","navy"],
-      ["CGM","Coast Guard Medal","M","Personal Decorations","uscg"],
-      ["CGM (98-01)","Coast Guard Medal (1998–2001)","M","Personal Decorations","uscg"],
-      ["BSM","Bronze Star Medal","M","Personal Decorations","dod"],
-      ["PH","Purple Heart","M","Personal Decorations","dod"],
-      ["DMSM","Defense Meritorious Service Medal","M","Personal Decorations","dod"],
-      ["MSM","Meritorious Service Medal","M","Personal Decorations","dod"],
-      ["AM","Air Medal","M","Personal Decorations","dod"],
-      ["AAM (AF)","Aerial Achievement Medal (Air Force)","M","Personal Decorations","afsf"],
-      ["JSCM","Joint Service Commendation Medal","M","Personal Decorations","dod"],
-      ["AFCM","Air Force Commendation Medal","M","Personal Decorations","afsf"],
-      ["ARCOM","Army Commendation Medal","M","Personal Decorations","army"],
-      ["NCM","Navy and Marine Corps Commendation Medal","M","Personal Decorations","navy"],
-      ["CGCM","Coast Guard Commendation Medal","M","Personal Decorations","uscg"],
-      ["JSAM","Joint Service Achievement Medal","M","Personal Decorations","dod"],
-      ["AFAM","Air Force Achievement Medal","M","Personal Decorations","afsf"],
-      ["AAM","Army Achievement Medal","M","Personal Decorations","army"],
-      ["NAM","Navy and Marine Corps Achievement Medal","M","Personal Decorations","navy"],
-      ["CGAM","Coast Guard Achievement Medal","M","Personal Decorations","uscg"],
-      ["AFCA","Air Force Combat Action Medal","M","Combat Action","afsf"],
-      ["CAB","Combat Action Badge","R","Combat Action","army"],
-      ["CGCA","Coast Guard Combat Action Ribbon","R","Combat Action","uscg"],
-      ["CAR","Navy Combat Action Ribbon","R","Combat Action","navy"],
-      ["GLSM","Gold Lifesaving Medal","M","Personal Decorations","uscg"],
-      ["SLSM","Silver Lifesaving Medal","M","Personal Decorations","uscg"],
-      ["POWM","Prisoner of War Medal","M","Service / Campaign","dod"],
-      ["NPUC","Presidential Unit Citation (Navy / USMC)","R","Unit Awards","navy"],
-      ["CGPUC","Presidential Unit Citation (Coast Guard)","R","Unit Awards","uscg"],
-      ["JMUA","Joint Meritorious Unit Award","R","Unit Awards","dod"],
-      ["VUA","Valorous Unit Award","R","Unit Awards","army"],
-      ["GUA","Gallant Unit Citation","R","Unit Awards","afsf"],
-      ["MUA (AF)","Meritorious Unit Award (Air Force)","R","Unit Awards","afsf"],
-      ["MUC (AR)","Meritorious Unit Commendation (Army)","R","Unit Awards","army"],
-      ["MUC (N)","Meritorious Unit Commendation (Navy)","R","Unit Awards","navy"],
-      ["CGMUC","Meritorious Unit Commendation (Coast Guard)","R","Unit Awards","uscg"],
-      ["ASUA","Army Superior Unit Award","R","Unit Awards","army"],
-      ["AFOCA","Air Force Outstanding Unit Award","R","Unit Awards","afsf"],
-      ["CGUC","Coast Guard Unit Commendation","R","Unit Awards","uscg"],
-      ["CGBUC","Coast Guard Bicentennial Unit Commendation","R","Unit Awards","uscg"],
-      ["NE","Navy \"E\" Ribbon","R","Unit Awards","navy"],
-      ["CGE","Coast Guard \"E\" Ribbon","R","Unit Awards","uscg"],
-      ["ACAM","American Campaign Medal","M","Service / Campaign","dod"],
-      ["APCAM","Asiatic-Pacific Campaign Medal","M","Service / Campaign","dod"],
-      ["EAMECAM","European-African-Middle Eastern Campaign Medal","M","Service / Campaign","dod"],
-      ["WWIIVM","World War II Victory Medal","M","Service / Campaign","dod"],
-      ["AOM","Army of Occupation Medal","M","Service / Campaign","army"],
-      ["NOSM","Navy Occupation Service Medal","M","Service / Campaign","navy"],
-      ["MHA","Medal for Humane Action","M","Service / Campaign","dod"],
-      ["NDSM-Def","National Defense Service Medal","M","Service / Campaign","dod"],
-      ["KSM","Korean Service Medal","M","Service / Campaign","dod"],
-      ["ASM","Antarctica Service Medal","M","Service / Campaign","dod"],
-      ["AFEM","Armed Forces Expeditionary Medal","M","Service / Campaign","dod"],
-      ["NEM","Navy Expeditionary Medal","M","Service / Campaign","navy"],
-      ["MCEM","Marine Corps Expeditionary Medal","M","Service / Campaign","navy"],
-      ["VSM","Vietnam Service Medal","M","Service / Campaign","dod"],
-      ["SWASM","Southwest Asia Service Medal","M","Service / Campaign","dod"],
-      ["KCM","Kosovo Campaign Medal","M","Service / Campaign","dod"],
-      ["ACM","Afghanistan Campaign Medal","M","Service / Campaign","dod"],
-      ["ICM","Iraq Campaign Medal","M","Service / Campaign","dod"],
-      ["GWOTEM","Global War on Terrorism Expeditionary Medal","M","Service / Campaign","dod"],
-      ["GWOTSM","Global War on Terrorism Service Medal","M","Service / Campaign","dod"],
-      ["KDSM","Korean Defense Service Medal","M","Service / Campaign","dod"],
-      ["AFSM","Armed Forces Service Medal","M","Service / Campaign","dod"],
-      ["HSM","Humanitarian Service Medal","M","Service / Campaign","dod"],
-      ["MOVSM","Military Outstanding Volunteer Service Medal","M","Service / Campaign","dod"],
-      ["NDOSM","Nuclear Deterrence Operations Service Medal","M","Service / Campaign","afsf"],
-      ["ASCM","Air and Space Campaign Medal","M","Service / Campaign","afsf"],
-      ["AFGCM","Air Force Good Conduct Medal","M","Good Conduct & Reserve","afsf"],
-      ["AGCM","Army Good Conduct Medal","M","Good Conduct & Reserve","army"],
-      ["MCGCM","Marine Corps Good Conduct Medal","M","Good Conduct & Reserve","navy"],
-      ["NGCM","Navy Good Conduct Medal","M","Good Conduct & Reserve","navy"],
-      ["CGRGCM","Coast Guard Good Conduct Medal","M","Good Conduct & Reserve","uscg"],
-      ["AFRM","Armed Forces Reserve Medal","M","Good Conduct & Reserve","dod"],
-      ["ARCAM","Army Reserve Components Achievement Medal","M","Good Conduct & Reserve","army"],
-      ["NRM","Naval Reserve Medal","M","Good Conduct & Reserve","navy"],
-      ["NRMSM","Naval Reserve Meritorious Service Medal","M","Good Conduct & Reserve","navy"],
-      ["SMCRM","Selected Marine Corps Reserve Medal","M","Good Conduct & Reserve","navy"],
-      ["MCRM","Marine Corps Reserve Ribbon","R","Good Conduct & Reserve","navy"],
-      ["AFRMSM","Air Reserve Forces Meritorious Service Medal","M","Good Conduct & Reserve","afsf"],
-      ["AFLSA","Air Force Longevity Service Award","R","Good Conduct & Reserve","afsf"],
-      ["AFTR","Air Force Training Ribbon","R","Sea / Overseas / Training","afsf"],
-      ["AFOR","Air Force Overseas Ribbon (Short/Long)","R","Sea / Overseas / Training","afsf"],
-      ["AFOSR","Air Force Overseas Ribbon - Long Tour","R","Sea / Overseas / Training","afsf"],
-      ["AFOSR-ST","Air Force Overseas Ribbon - Short Tour","R","Sea / Overseas / Training","afsf"],
-      ["AFESR","Air Force Expeditionary Service Ribbon","R","Sea / Overseas / Training","afsf"],
-      ["AFSDR","Air Force Special Duty Ribbon","R","Sea / Overseas / Training","afsf"],
-      ["AFNCOA","Air Force NCO PME Graduate Ribbon","R","Sea / Overseas / Training","afsf"],
-      ["AFSAMR","Air Force Small Arms Expert Marksmanship Ribbon","R","Marksmanship","afsf"],
-      ["ASR","Army Service Ribbon","R","Sea / Overseas / Training","army"],
-      ["AOSR","Army Overseas Service Ribbon","R","Sea / Overseas / Training","army"],
-      ["ANCOPDR","Army NCO Professional Development Ribbon","R","Sea / Overseas / Training","army"],
-      ["ASDR","Army Sea Duty Ribbon","R","Sea / Overseas / Training","army"],
-      ["ARCOTR","Army Reserve Components Overseas Training Ribbon","R","Sea / Overseas / Training","army"],
-      ["FMFR","Fleet Marine Force Ribbon","R","Sea / Overseas / Training","navy"],
-      ["NMOSR","Navy & Marine Corps Overseas Service Ribbon","R","Sea / Overseas / Training","navy"],
-      ["NASR","Navy Arctic Service Ribbon","R","Sea / Overseas / Training","navy"],
-      ["NRSSR","Navy Reserve Sea Service Ribbon","R","Sea / Overseas / Training","navy"],
-      ["NRSR","Navy Recruiting Service Ribbon","R","Sea / Overseas / Training","navy"],
-      ["NRTR","Navy Recruit Training Service Ribbon","R","Sea / Overseas / Training","navy"],
-      ["NCGR","Navy Ceremonial Guard Ribbon","R","Sea / Overseas / Training","navy"],
-      ["NEPSR","Navy Expert Pistol Shot Ribbon","RM","Marksmanship","navy"],
-      ["NERMR","Navy Expert Rifleman Ribbon","RM","Marksmanship","navy"],
-      ["MCRCR","Marine Corps Recruiting Ribbon","R","Sea / Overseas / Training","navy"],
-      ["MCDISR","Marine Corps Drill Instructor Ribbon","R","Sea / Overseas / Training","navy"],
-      ["MCSGR","Marine Corps Security Guard Ribbon","R","Sea / Overseas / Training","navy"],
-      ["MCCIR","Marine Corps Combat Instructor Ribbon","R","Sea / Overseas / Training","navy"],
-      ["CGSSR","Coast Guard Sea Service Ribbon","R","Sea / Overseas / Training","uscg"],
-      ["CGASM","Coast Guard Arctic Service Medal","M","Sea / Overseas / Training","uscg"],
-      ["CGSOSR","Coast Guard Special Operations Service Ribbon","R","Sea / Overseas / Training","uscg"],
-      ["CGRDR","Coast Guard Restricted Duty Ribbon","R","Sea / Overseas / Training","uscg"],
-      ["CGRSR","Coast Guard Recruiting Service Ribbon","R","Sea / Overseas / Training","uscg"]
-    ];
-const RECIPES = {
-      "MOH":     { stripes: [[180, "#5c92b8"]], opts: { overlay: MOH_STARS } },
-      "AFC":     { stripes: [[10,"#b91c1c"],[4,"#ffffff"],[52,"#6892aa"],[4,"#ffffff"],[10,"#b91c1c"]] },
-      "NC":      { stripes: [[34,"#0a2240"],[16,"#ffffff"],[34,"#0a2240"]] },
-      "DSC":     { stripes: [[10,"#b91c1c"],[4,"#ffffff"],[52,"#102a5c"],[4,"#ffffff"],[10,"#b91c1c"]] },
-      "DDSM":    { stripes: [[22,"#5f9bc4"],[18,"#eab308"],[12,"#b91c1c"],[18,"#eab308"],[22,"#5f9bc4"]] },
-      "SS":      { stripes: [[6,"#102a5c"],[4,"#ffffff"],[24,"#102a5c"],[12,"#ffffff"],[14,"#b91c1c"],[12,"#ffffff"],[24,"#102a5c"],[4,"#ffffff"],[6,"#102a5c"]] },
-      "LOM":     { stripes: [[4,"#ffffff"],[76,"#881337"],[4,"#ffffff"]] },
-      "BSM":     { stripes: [[4,"#ffffff"],[34,"#991b1b"],[3,"#ffffff"],[10,"#102a5c"],[3,"#ffffff"],[34,"#991b1b"],[4,"#ffffff"]] },
-      "PH":      { stripes: [[8,"#ffffff"],[74,"#5b2182"],[8,"#ffffff"]] },
-      "MSM":     { stripes: [[8,"#881337"],[18,"#ffffff"],[38,"#881337"],[18,"#ffffff"],[8,"#881337"]] },
-      "JSCM":    { stripes: [[14,"#4f8fc0"],[4,"#ffffff"],[6,"#1b6b3a"],[6,"#ffffff"],[12,"#1b6b3a"],[6,"#ffffff"],[6,"#1b6b3a"],[4,"#ffffff"],[14,"#4f8fc0"]] },
-      "NCM":     { stripes: [[4,"#ffffff"],[20,"#0f5e32"],[8,"#ffffff"],[20,"#0f5e32"],[4,"#ffffff"]] },
-      "NAM":     { stripes: [[16,"#0f5e32"],[8,"#ea580c"],[24,"#0f5e32"],[8,"#ea580c"],[16,"#0f5e32"]] },
-      "CAR":     { stripes: [[12,"#0a2240"],[18,"#facc15"],[4,"#0a2240"],[4,"#facc15"],[4,"#991b1b"],[4,"#facc15"],[4,"#0a2240"],[18,"#facc15"],[12,"#991b1b"]] },
-      "NPUC":    { stripes: [[180,"#f5c518"]], opts: { overlay: `<rect x="0" y="0" width="1024" height="75" fill="#0d2a5c"/><rect x="0" y="205" width="1024" height="75" fill="#b91c1c"/>` } },
-      "MUC (N)": { stripes: [[26,"#0f5e32"],[4,"#facc15"],[4,"#102a5c"],[4,"#facc15"],[8,"#b91c1c"],[4,"#facc15"],[4,"#102a5c"],[4,"#facc15"],[26,"#0f5e32"]] },
-      "NE":      { stripes: [[6,"#ffffff"],[6,"#eab308"],[6,"#ffffff"],[54,"#0a2240"],[6,"#ffffff"],[6,"#eab308"],[6,"#ffffff"]] },
-      "NGCM":    { stripes: [[180,"#6d1b2d"]] },
-      "AFRM":    { stripes: [[14,"#d4af37"],[4,"#60a5fa"],[4,"#d4af37"],[4,"#60a5fa"],[4,"#d4af37"],[16,"#60a5fa"],[4,"#d4af37"],[4,"#60a5fa"],[4,"#d4af37"],[4,"#60a5fa"],[14,"#d4af37"]] },
-      "NDSM-Def":{ stripes: [[18,"#991b1b"],[3,"#ffffff"],[3,"#0a2240"],[3,"#ffffff"],[3,"#991b1b"],[20,"#eab308"],[3,"#991b1b"],[3,"#ffffff"],[3,"#0a2240"],[3,"#ffffff"],[18,"#991b1b"]] },
-      "ACM":     { stripes: [[8,"#15803d"],[8,"#b91c1c"],[8,"#111827"],[14,"#ffffff"],[3,"#1d4ed8"],[3,"#ffffff"],[3,"#b91c1c"],[3,"#ffffff"],[3,"#1d4ed8"],[14,"#ffffff"],[8,"#111827"],[8,"#b91c1c"],[8,"#15803d"]] },
-      "ICM":     { stripes: [[8,"#b91c1c"],[8,"#ffffff"],[8,"#111827"],[28,"#d4af37"],[8,"#111827"],[8,"#ffffff"],[8,"#b91c1c"]] },
-      "GWOTEM":  { stripes: [[6,"#1e3a8a"],[4,"#ffffff"],[6,"#1e3a8a"],[6,"#38bdf8"],[4,"#eab308"],[12,"#b91c1c"],[4,"#eab308"],[6,"#38bdf8"],[6,"#1e3a8a"],[4,"#ffffff"],[6,"#1e3a8a"]] },
-      "GWOTSM":  { stripes: [[10,"#0a2240"],[8,"#b91c1c"],[8,"#eab308"],[10,"#0a2240"],[10,"#ffffff"],[10,"#0a2240"],[8,"#eab308"],[8,"#b91c1c"],[10,"#0a2240"]] },
-      "HSM":     { stripes: [[12,"#7e22ce"],[16,"#93c5fd"],[18,"#0a2240"],[18,"#93c5fd"],[12,"#7e22ce"]] }
-    };
-const WIKIMEDIA_FILES = {
-      "AFDSM": "Air_Force_Distinguished_Service_Medal_ribbon.svg",
-      "DSM": "Army_Distinguished_Service_Medal_ribbon.svg",
-      "NDSM": "Navy_Distinguished_Service_Medal_ribbon.svg",
-      "CGDSM": "Coast_Guard_Distinguished_Service_Medal_ribbon.svg",
-      "DSSM": "Defense_Distinguished_Service_Medal_ribbon.svg",
-      "DFC": "Distinguished_Flying_Cross_ribbon.svg",
-      "AmnM": "Airman%27s_Medal_ribbon.svg",
-      "SM": "Soldier%27s_Medal_ribbon.svg",
-      "NMCM": "Navy_and_Marine_Corps_Medal_ribbon.svg",
-      "CGM": "Coast_Guard_Medal_ribbon.svg",
-      "CGM (98-01)": "Coast_Guard_Medal_ribbon.svg",
-      "DMSM": "Defense_Meritorious_Service_Medal_ribbon.svg",
-      "AM": "Air_Medal_ribbon.svg",
-      "AAM (AF)": "Aerial_Achievement_Medal_ribbon.svg",
-      "AFCM": "Air_Force_Commendation_Medal_ribbon.svg",
-      "ARCOM": "Army_Commendation_Medal_ribbon.svg",
-      "CGCM": "Coast_Guard_Commendation_Medal_ribbon.svg",
-      "JSAM": "Joint_Service_Achievement_Medal_ribbon.svg",
-      "AFAM": "Air_Force_Achievement_Medal_ribbon.svg",
-      "AAM": "Army_Achievement_Medal_ribbon.svg",
-      "CGAM": "Coast_Guard_Achievement_Medal_ribbon.svg",
-      "AFCA": "Air_Force_Combat_Action_Medal_ribbon.svg",
-      "CAB": "Combat_Action_Badge_ribbon.svg",
-      "CGCA": "Coast_Guard_Combat_Action_Ribbon.svg",
-      "GLSM": "Gold_Lifesaving_Medal_ribbon.svg",
-      "SLSM": "Silver_Lifesaving_Medal_ribbon.svg",
-      "POWM": "Prisoner_of_War_Medal_ribbon.svg",
-      "CGPUC": "Coast_Guard_Presidential_Unit_Citation_ribbon.svg",
-      "JMUA": "Joint_Meritorious_Unit_Award_ribbon.svg",
-      "VUA": "Valorous_Unit_Award_ribbon.svg",
-      "GUA": "Gallant_Unit_Citation_ribbon.svg",
-      "MUA (AF)": "Air_Force_Meritorious_Unit_Award_ribbon.svg",
-      "MUC (AR)": "Army_Meritorious_Unit_Commendation_ribbon.svg",
-      "CGMUC": "Coast_Guard_Meritorious_Unit_Commendation_ribbon.svg",
-      "ASUA": "Army_Superior_Unit_Award_ribbon.svg",
-      "AFOCA": "Air_Force_Outstanding_Unit_Award_ribbon.svg",
-      "CGUC": "Coast_Guard_Unit_Commendation_ribbon.svg",
-      "CGBUC": "Coast_Guard_Bicentennial_Unit_Commendation_ribbon.svg",
-      "CGE": "Coast_Guard_E_Ribbon.svg",
-      "ACAM": "American_Campaign_Medal_ribbon.svg",
-      "APCAM": "Asiatic-Pacific_Campaign_Medal_ribbon.svg",
-      "EAMECAM": "European-African-Middle_Eastern_Campaign_Medal_ribbon.svg",
-      "WWIIVM": "World_War_II_Victory_Medal_ribbon.svg",
-      "AOM": "Army_of_Occupation_Medal_ribbon.svg",
-      "NOSM": "Navy_Occupation_Service_Medal_ribbon.svg",
-      "MHA": "Medal_for_Humane_Action_ribbon.svg",
-      "KSM": "Korean_Service_Medal_ribbon.svg",
-      "ASM": "Antarctica_Service_Medal_ribbon.svg",
-      "AFEM": "Armed_Forces_Expeditionary_Medal_ribbon.svg",
-      "NEM": "Navy_Expeditionary_Medal_ribbon.svg",
-      "MCEM": "Marine_Corps_Expeditionary_Medal_ribbon.svg",
-      "VSM": "Vietnam_Service_Medal_ribbon.svg",
-      "SWASM": "Southwest_Asia_Service_Medal_ribbon.svg",
-      "KCM": "Kosovo_Campaign_Medal_ribbon.svg",
-      "KDSM": "Korea_Defense_Service_Medal_ribbon.svg",
-      "AFSM": "Armed_Forces_Service_Medal_ribbon.svg",
-      "MOVSM": "Military_Outstanding_Volunteer_Service_Medal_ribbon.svg",
-      "NDOSM": "Nuclear_Deterrence_Operations_Service_Medal_ribbon.svg",
-      "ASCM": "Air_and_Space_Campaign_Medal_ribbon.svg",
-      "AFGCM": "Air_Force_Good_Conduct_Medal_ribbon.svg",
-      "AGCM": "Army_Good_Conduct_Medal_ribbon.svg",
-      "MCGCM": "Marine_Corps_Good_Conduct_Medal_ribbon.svg",
-      "CGRGCM": "Coast_Guard_Good_Conduct_Medal_ribbon.svg",
-      "ARCAM": "Army_Reserve_Components_Achievement_Medal_ribbon.svg",
-      "NRM": "Naval_Reserve_Medal_ribbon.svg",
-      "NRMSM": "Naval_Reserve_Meritorious_Service_Medal_ribbon.svg",
-      "SMCRM": "Selected_Marine_Corps_Reserve_Medal_ribbon.svg",
-      "MCRM": "Marine_Corps_Reserve_Ribbon.svg",
-      "AFRMSM": "Air_Reserve_Forces_Meritorious_Service_Medal_ribbon.svg",
-      "AFLSA": "Air_Force_Longevity_Service_Award_ribbon.svg",
-      "AFTR": "Air_Force_Training_Ribbon.svg",
-      "AFOR": "Air_Force_Overseas_Ribbon_Short_Tour.svg",
-      "AFOSR": "Air_Force_Overseas_Ribbon_Long_Tour.svg",
-      "AFOSR-ST": "Air_Force_Overseas_Ribbon_Short_Tour.svg",
-      "AFESR": "Air_Force_Expeditionary_Service_Ribbon.svg",
-      "AFSDR": "Air_Force_Special_Duty_Ribbon.svg",
-      "AFNCOA": "Air_Force_NCO_PME_Graduate_Ribbon.svg",
-      "AFSAMR": "Air_Force_Small_Arms_Expert_Marksmanship_Ribbon.svg",
-      "ASR": "Army_Service_Ribbon.svg",
-      "AOSR": "Army_Overseas_Service_Ribbon.svg",
-      "ANCOPDR": "Army_NCO_Professional_Development_Ribbon.svg",
-      "ASDR": "Army_Sea_Duty_Ribbon.svg",
-      "ARCOTR": "Army_Reserve_Components_Overseas_Training_Ribbon.svg",
-      "FMFR": "Fleet_Marine_Force_Ribbon.svg",
-      "NMOSR": "Navy_and_Marine_Corps_Overseas_Service_Ribbon.svg",
-      "NASR": "Navy_Arctic_Service_Ribbon.svg",
-      "NRSSR": "Navy_Reserve_Sea_Service_Ribbon.svg",
-      "NRSR": "Navy_Recruiting_Service_Ribbon.svg",
-      "NRTR": "Navy_Recruit_Training_Service_Ribbon.svg",
-      "NCGR": "Navy_Ceremonial_Guard_Ribbon.svg",
-      "NEPSR": "Navy_Expert_Pistol_Shot_Ribbon.svg",
-      "NERMR": "Navy_Expert_Rifleman_Ribbon.svg",
-      "MCRCR": "Marine_Corps_Recruiting_Ribbon.svg",
-      "MCDISR": "Marine_Corps_Drill_Instructor_Ribbon.svg",
-      "MCSGR": "Marine_Corps_Security_Guard_Ribbon.svg",
-      "MCCIR": "Marine_Corps_Combat_Instructor_Ribbon.svg",
-      "CGSSR": "Coast_Guard_Sea_Service_Ribbon.svg",
-      "CGASM": "Coast_Guard_Arctic_Service_Medal_ribbon.svg",
-      "CGSOSR": "Coast_Guard_Special_Operations_Service_Ribbon.svg",
-      "CGRDR": "Coast_Guard_Restricted_Duty_Ribbon.svg",
-      "CGRSR": "Coast_Guard_Recruiting_Service_Ribbon.svg"
-    };
+const STORAGE_KEY = "awards-ribbon-qc-v2";
+const LEGACY_STORAGE_KEY = "awards-pdf-recipe-qc-v1";
+const AUDIT_FIELDS = ["source", "geometry", "colors", "devices"];
+const PATTERN_LABELS = {
+  vertical_stripes: "Vertical stripes",
+  horizontal_stripes: "Horizontal stripes",
+  diagonals: "Diagonals",
+  symmetric: "Symmetric",
+  asymmetric: "Asymmetric",
+  other: "Other"
+};
+const RIBBON_VARIANTS = new Set(["regular", "miniature", "neck"]);
+const DATA_PATHS = {
+  registry: "05-slash-sheets-organized/source-registry.json",
+  recipes: "06-recipes-draft/pdf-recipe-drafts.json",
+  palette: "09-palette/palette-draft.json",
+  index: "03-classify/combined-index.json",
+  haskins: "10-final-ribbons/haskins-page-map.json"
+};
+const state = {
+  audit: {},
+  patterns: {},
+  patternReviewed: {},
+  mappings: {},
+  previewVariant: {},
+  query: "",
+  branch: "all",
+  awardFilter: "all",
+  documentQuery: "",
+  documentFilter: "all",
+  paletteQuery: "",
+  paletteFilter: "all",
+  outline: true,
+  fabric: true,
+  panel: "awards"
+};
+let documents = [];
+let awards = [];
+let palette = {};
+let wikimedia = {};
+let haskinsPageMap = {};
+let haskinsGuideUrl = null;
+let suggestions = new Map();
+let colorsInUse = new Map();
 
-const AWARDS_DATA = RAW_LIST.map((row, idx) => {
-  const [abbr, name, type, category, branchKey] = row;
-  const rank = idx + 1;
-  const recipe = RECIPES[abbr] || null;
-  return {
-    index: idx,
-    id: abbr.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-    abbr,
-    name,
-    type,
-    category,
-    stripes: recipe ? recipe.stripes : [],
-    opts: recipe && recipe.opts ? recipe.opts : {},
-    branches: {
-      dod: rank,
-      army: branchKey === "dod" || branchKey === "army" ? rank : null,
-      navy: branchKey === "dod" || branchKey === "navy" ? rank : null,
-      afsf: branchKey === "dod" || branchKey === "afsf" ? rank : null,
-      uscg: branchKey === "dod" || branchKey === "uscg" ? rank : null
-    }
-  };
-});
-
-function buildRibbonSVG(stripes, opts = {}) {
-  const half = OUTLINE_WIDTH / 2;
-  const outline = `<rect x="${half}" y="${half}" width="${VIEW_W - OUTLINE_WIDTH}" height="${VIEW_H - OUTLINE_WIDTH}" fill="none" stroke="#000" stroke-width="${OUTLINE_WIDTH}" />`;
-  if (!stripes || stripes.length === 0) {
-    return `<svg viewBox="0 0 ${VIEW_W} ${VIEW_H}" xmlns="http://www.w3.org/2000/svg"><rect width="${VIEW_W}" height="${VIEW_H}" fill="transparent"/>${outline}</svg>`;
-  }
-  const total = stripes.reduce((s, p) => s + p[0], 0);
-  let x = 0;
-  const rects = stripes.map(([w, c]) => {
-    const rx = (x / total) * VIEW_W;
-    const rw = (w / total) * VIEW_W + 0.5;
-    x += w;
-    return `<rect x="${rx.toFixed(2)}" y="0" width="${rw.toFixed(2)}" height="${VIEW_H}" fill="${c}"/>`;
-  }).join("");
-  return `<svg viewBox="0 0 ${VIEW_W} ${VIEW_H}" xmlns="http://www.w3.org/2000/svg">${rects}${outline}</svg>`;
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+  }[char]));
 }
 
-const state = { branch: "dod", query: "", audit: JSON.parse(localStorage.getItem("qc-audit") || "{}") };
-function saveAudit() { localStorage.setItem("qc-audit", JSON.stringify(state.audit)); }
-function getAudit(id, field) {
-  if (!state.audit[id]) state.audit[id] = {};
-  if (!state.audit[id][field]) state.audit[id][field] = { checked: false, rating: null };
-  return state.audit[id][field];
+function safeId(value) {
+  return String(value ?? "").replace(/[^a-zA-Z0-9_-]/g, "-");
+}
+
+function showNotice(message = "", kind = "") {
+  const notice = document.getElementById("notice");
+  notice.textContent = message;
+  notice.className = `notice${kind ? ` ${kind}` : ""}`;
+}
+
+async function fetchJson(path) {
+  const response = await fetch(path);
+  if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
+  return response.json();
+}
+
+function validateSavedPayload(saved) {
+  if (!saved || ![1, 2].includes(saved.schema_version)) throw new Error("Unsupported QC data version.");
+  for (const field of ["audit", "patterns"]) {
+    if (!saved[field] || typeof saved[field] !== "object" || Array.isArray(saved[field])) {
+      throw new Error(`QC data has an invalid ${field} section.`);
+    }
+  }
+  if (saved.mappings !== undefined && (!saved.mappings || typeof saved.mappings !== "object" || Array.isArray(saved.mappings))) {
+    throw new Error("QC data has an invalid source mapping section.");
+  }
+  return {
+    audit: saved.audit,
+    patterns: saved.patterns,
+    patternReviewed: saved.patternReviewed && typeof saved.patternReviewed === "object" ? saved.patternReviewed : {},
+    mappings: saved.mappings && typeof saved.mappings === "object" ? saved.mappings : {}
+  };
+}
+
+function loadSavedState() {
+  let raw = null;
+  let loadedKey = "";
+  try {
+    raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) loadedKey = STORAGE_KEY;
+    else {
+      raw = localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (raw) loadedKey = LEGACY_STORAGE_KEY;
+    }
+    if (!raw) return;
+    const saved = validateSavedPayload(JSON.parse(raw));
+    state.audit = saved.audit;
+    state.patterns = saved.patterns;
+    state.patternReviewed = saved.patternReviewed;
+    state.mappings = saved.mappings;
+    if (loadedKey === LEGACY_STORAGE_KEY) {
+      showNotice("Loaded earlier QC ratings and pattern tags. New source mappings and pattern review marks are available.", "warning");
+    }
+  } catch (error) {
+    showNotice(`Saved QC data was not loaded: ${error.message}. The stored data was left unchanged.`, "error");
+  }
+}
+
+function saveState(message = "QC changes saved in this browser.") {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      schema_version: 2,
+      saved_at: new Date().toISOString(),
+      audit: state.audit,
+      patterns: state.patterns,
+      patternReviewed: state.patternReviewed,
+      mappings: state.mappings
+    }));
+    showNotice(message);
+  } catch (error) {
+    showNotice(`Could not save QC data in this browser: ${error.message}. Export your review to keep it.`, "error");
+  }
+}
+
+function parseWidth(raw) {
+  if (typeof raw !== "string") return null;
+  const value = raw.trim().replace(/[”"′']/g, "");
+  const match = value.match(/^(\d+)(?:-(\d+)\/(\d+)|\/(\d+))?$/);
+  if (!match) return null;
+  const whole = Number(match[1]);
+  if (match[2] !== undefined) return whole + Number(match[2]) / Number(match[3]);
+  if (match[4] !== undefined) return whole / Number(match[4]);
+  return whole;
+}
+
+function visibleVariants(record) {
+  return record.recipe.variants.filter(section =>
+    RIBBON_VARIANTS.has(String(section.variant).toLowerCase())
+  );
+}
+
+function paletteEntry(cable) {
+  return cable ? palette[String(cable)] || null : null;
+}
+
+function buildRibbonSvg(record, section) {
+  if (!section || section.measurement_type === "warp_ends") return "";
+  const stripes = section.rows.filter(row => row.type === "stripe" && parseWidth(row.width_raw) > 0);
+  const total = stripes.reduce((sum, row) => sum + parseWidth(row.width_raw), 0);
+  if (!stripes.length || !Number.isFinite(total) || total <= 0) return "";
+
+  const svgId = `r-${safeId(record.document_id)}-${safeId(section.variant)}`;
+  let x = 0;
+  const stripeMarkup = stripes.map(row => {
+    const width = parseWidth(row.width_raw) / total * 1024;
+    const colorRecord = paletteEntry(row.cable_number);
+    const validColor = colorRecord && /^#[\da-f]{6}$/i.test(colorRecord.hex);
+    const fill = validColor ? colorRecord.hex : "#9aa4af";
+    const unresolved = !validColor || colorRecord.flagged;
+    const rect = `<rect x="${x.toFixed(2)}" y="0" width="${(width + .25).toFixed(2)}" height="280" fill="${fill}"/>`;
+    const hatch = unresolved
+      ? `<rect x="${x.toFixed(2)}" y="0" width="${(width + .25).toFixed(2)}" height="280" fill="url(#draft-${svgId})"/>`
+      : "";
+    x += width;
+    return rect + hatch;
+  }).join("");
+  const draftPattern = `<pattern id="draft-${svgId}" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" stroke="#000" stroke-opacity=".35" stroke-width="2"/></pattern>`;
+  const fabric = state.fabric
+    ? `<pattern id="fabric-${svgId}" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M0 2H8M0 6H8" stroke="#fff" stroke-opacity=".1"/><path d="M2 0V8M6 0V8" stroke="#000" stroke-opacity=".12"/></pattern><rect width="1024" height="280" fill="url(#fabric-${svgId})" pointer-events="none"/>`
+    : "";
+  const outline = state.outline
+    ? `<rect x="2" y="2" width="1020" height="276" fill="none" stroke="#000" stroke-width="4"/>`
+    : "";
+  const title = `${record.document_id} ${section.variant} proportional ribbon preview`;
+  return `<svg viewBox="0 0 1024 280" role="img" aria-label="${escapeHtml(title)}"><defs>${draftPattern}</defs>${stripeMarkup}${fabric}${outline}</svg>`;
+}
+
+function branchLabel(branch) {
+  return ({
+    dod: "DoD",
+    afsf: "Air Force / Space Force",
+    army: "Army",
+    navy: "Navy / Marine Corps",
+    uscg: "Coast Guard"
+  })[branch] || branch || "Unspecified";
+}
+
+function normalizedWords(value) {
+  const plain = String(value ?? "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[’']/g, "")
+    .replace(/u\.?\s*s\.?/g, " ");
+  const ignored = new Set(["ribbon", "department", "the", "of", "u", "s", "us", "and", "medal", "award"]);
+  return new Set(plain.replace(/[^a-z0-9]+/g, " ").split(/\s+/).filter(word => word && !ignored.has(word)));
+}
+
+function branchFits(award, title) {
+  const value = title.toLowerCase();
+  if (award.branch === "army") return !/(air force|navy|marine corps|coast guard)/.test(value);
+  if (award.branch === "afsf") return !/(u\.?\s*s\.?\s*army|navy|marine corps|coast guard)/.test(value);
+  if (award.branch === "navy") return !/(air force|u\.?\s*s\.?\s*army|coast guard)/.test(value);
+  if (award.branch === "uscg") return !/(air force|u\.?\s*s\.?\s*army|navy|marine corps)/.test(value);
+  return true;
+}
+
+function sourceSuggestion(award) {
+  const awardWords = normalizedWords(award.name);
+  const scored = documents
+    .filter(record => record.document_type !== "general_specification" && branchFits(award, record.official_title))
+    .map(record => {
+      const titleWords = normalizedWords(record.official_title);
+      const overlap = [...awardWords].filter(word => titleWords.has(word)).length;
+      const coverage = awardWords.size ? overlap / awardWords.size : 0;
+      const union = new Set([...awardWords, ...titleWords]).size;
+      const jaccard = union ? overlap / union : 0;
+      const text = record.official_title.toLowerCase();
+      const branchBoost =
+        (award.branch === "army" && /\barmy\b/.test(text)) ||
+        (award.branch === "afsf" && /air force/.test(text)) ||
+        (award.branch === "navy" && /(navy|marine corps)/.test(text)) ||
+        (award.branch === "uscg" && /coast guard/.test(text)) ? 0.12 : 0;
+      const exactName = normalizedWords(award.name).size === titleWords.size &&
+        [...awardWords].every(word => titleWords.has(word));
+      const score = Math.min(1, coverage * .62 + jaccard * .28 + branchBoost + (exactName ? .1 : 0));
+      return { record, score };
+    })
+    .sort((a, b) => b.score - a.score || Number(a.record.slash_sheet_number) - Number(b.record.slash_sheet_number));
+  return scored.filter(item => item.score >= .18).slice(0, 4);
+}
+
+function sourceForAward(award) {
+  const mappedId = state.mappings[award.abbr];
+  if (mappedId) return documents.find(record => record.document_id === mappedId) || null;
+  return suggestions.get(award.abbr)?.[0]?.record || null;
+}
+
+function isManualMapping(award) {
+  return Boolean(state.mappings[award.abbr]);
+}
+
+function auditKey(award) {
+  return `award:${award.abbr}`;
+}
+
+function auditRating(award, field) {
+  const own = state.audit[auditKey(award)] && state.audit[auditKey(award)][field];
+  if (typeof own === "string") return own;
+  if (own && typeof own === "object" && own.rating) return own.rating;
+  const source = sourceForAward(award);
+  const legacy = source && state.audit[source.document_id] && state.audit[source.document_id][field];
+  if (typeof legacy === "string") return legacy;
+  return legacy && typeof legacy === "object" ? legacy.rating || null : null;
+}
+
+function setAudit(award, field, rating) {
+  const key = auditKey(award);
+  state.audit[key] ||= {};
+  state.audit[key][field] = rating;
+}
+
+function hasBadRating(award) {
+  return AUDIT_FIELDS.some(field => auditRating(award, field) === "BAD");
+}
+
+function patternTags(award) {
+  const values = state.patterns[award.abbr];
+  return new Set(Array.isArray(values) ? values : []);
+}
+
+function isAwardComplete(award) {
+  return Boolean(isManualMapping(award)) &&
+    AUDIT_FIELDS.every(field => ["GOOD", "BAD", "N/A"].includes(auditRating(award, field))) &&
+    Boolean(state.patternReviewed[award.abbr]);
+}
+
+function rowSearchText(award) {
+  const record = sourceForAward(award);
+  const recipe = record && record.recipe;
+  const rows = recipe ? visibleVariants(record).flatMap(section => section.rows) : [];
+  return [
+    award.precedence, award.name, award.abbr, award.branch, branchLabel(award.branch),
+    record && record.document_id, record && record.official_title, record && record.source_pdf,
+    ...rows.flatMap(row => [row.cable_number, row.color_name, row.function, row.source_text])
+  ].join(" ").toLowerCase();
+}
+
+function passesAwardFilter(award) {
+  const record = sourceForAward(award);
+  if (state.awardFilter === "unmapped") return !isManualMapping(award);
+  if (state.awardFilter === "parser") return Boolean(record && record.recipe.parse_status === "needs_review");
+  if (state.awardFilter === "pending") return !isAwardComplete(award);
+  if (state.awardFilter === "bad") return hasBadRating(award);
+  return true;
+}
+
+function auditControls(award, field, disabled = false, allowNA = false) {
+  const selected = auditRating(award, field);
+  const choices = [
+    ["GOOD", "G", "good", "Mark good"],
+    ["BAD", "B", "bad", "Mark needs correction"]
+  ];
+  if (allowNA) choices.push(["N/A", "N/A", "na", "Mark not applicable"]);
+  return `<td class="audit-cell" data-label="${field === "colors" ? "Color" : field}">
+    <span class="audit-label">${field === "colors" ? "Color" : field[0].toUpperCase() + field.slice(1)}</span>
+    <div class="audit-controls" role="group" aria-label="${escapeHtml(field)} QC for ${escapeHtml(award.name)}">
+      ${choices.map(([value, label, cls, action]) => `<button type="button" class="audit-button ${cls}${selected === value ? ` selected ${cls}` : ""}" data-audit-abbr="${escapeHtml(award.abbr)}" data-audit-field="${field}" data-audit-value="${value}" aria-pressed="${selected === value}" aria-label="${action}" ${disabled ? "disabled" : ""}>${label}</button>`).join("")}
+    </div>
+    ${disabled ? `<span class="audit-hint">Link a source PDF first.</span>` : ""}
+  </td>`;
+}
+
+function hasDeviceRows(record) {
+  return Boolean(record && visibleVariants(record).some(section => section.rows.some(row => row.type === "device")));
+}
+
+function wikimediaFile(award) {
+  const file = wikimedia[award.abbr];
+  if (!file) return null;
+  let decoded = String(file);
+  try { decoded = decodeURIComponent(decoded); } catch { /* retain the source filename as provided */ }
+  const filePage = `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(decoded.replace(/ /g, "_"))}`;
+  const image = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(decoded)}`;
+  return { file: decoded, filePage, image };
+}
+
+function renderReferenceCell(award) {
+  const reference = wikimediaFile(award);
+  const source = sourceForAward(award);
+  const page = source && haskinsPageMap[source.document_id];
+  const mappingLabel = isManualMapping(award) ? "Confirmed source" : "Suggested source · verify";
+  const haskinsCell = page
+    ? `<button class="ref-button" type="button" data-haskins="${escapeHtml(award.abbr)}" aria-label="Compare ${escapeHtml(award.name)} with Haskins guide page ${page.page}">Open Haskins p. ${page.page}<small>${mappingLabel} · ${escapeHtml(source.document_id)}</small></button>`
+    : `<span class="ref-placeholder">No safe Haskins page candidate</span>`;
+  const wikimediaCell = reference
+    ? `<a class="reference-link" href="${escapeHtml(reference.filePage)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(reference.file)}"><img class="reference-image" src="${escapeHtml(reference.image)}" alt="Wikimedia ribbon reference for ${escapeHtml(award.name)}" loading="lazy"><span>Open source file ↗</span></a><span class="subtle hidden" data-image-fallback>Preview unavailable</span>`
+    : `<span class="ref-placeholder">No Wikimedia file mapped</span>`;
+  return `<td class="reference-cell" data-label="Haskins reference">${haskinsCell}</td>
+    <td class="reference-cell" data-label="Wikimedia reference">${wikimediaCell}</td>`;
+}
+
+function openHaskinsDialog(award) {
+  const source = sourceForAward(award);
+  const page = source && haskinsPageMap[source.document_id];
+  if (!page) return;
+
+  const title = `${award.name} (${award.abbr}) · Haskins page ${page.page}`;
+  document.getElementById("haskins-dialog-title").textContent = title;
+  document.getElementById("haskins-dialog-page").textContent = page.page;
+  document.getElementById("haskins-dialog-award").textContent =
+    `${isManualMapping(award) ? "Confirmed source" : "Unconfirmed suggested source"}: ${source.document_id} · ${source.official_title}. Guide heading: ${page.guide_title || "not extracted"}.`;
+
+  const variants = visibleVariants(source);
+  const variant = variants[Math.min(Number(state.previewVariant[award.abbr] || 0), variants.length - 1)];
+  const svg = variant && buildRibbonSvg(source, variant);
+  document.getElementById("haskins-dialog-preview").innerHTML = svg
+    ? `<div class="ribbon-frame">${svg}</div><span class="preview-caption">${escapeHtml(variant.variant)} · proportional only · not print-ready</span>`
+    : `<div class="preview-empty">No proportional recipe preview is available.</div>`;
+
+  document.getElementById("haskins-dialog-viewer").innerHTML = haskinsGuideUrl
+    ? `<iframe class="haskins-pdf-frame" title="Haskins guide page ${page.page}" src="${haskinsGuideUrl}#page=${page.page}&amp;zoom=page-width"></iframe><p class="subtle"><a href="${escapeHtml(haskinsGuideUrl)}#page=${page.page}" target="_blank" rel="noopener noreferrer">Open guide separately · page ${page.page}</a>. If the embedded preview is blank or opens on the cover, use the PDF viewer's page control.</p>`
+    : `<div class="haskins-empty">Load your August 2024 Haskins guide PDF with the toolbar button to view this page. The file remains local to this browser.</div>`;
+  document.getElementById("haskins-dialog").showModal();
+}
+
+function ribbonPreview(award, record) {
+  if (!record) return `<div class="preview-empty">Choose a source PDF to generate a recipe preview.</div>`;
+  const variants = visibleVariants(record);
+  if (!variants.length) return `<div class="preview-empty">No regular, miniature, or neck-ribbon recipe available.</div>`;
+  const currentIndex = Math.min(Number(state.previewVariant[award.abbr] || 0), variants.length - 1);
+  const section = variants[currentIndex];
+  const svg = buildRibbonSvg(record, section);
+  const preview = svg
+    ? `<div class="ribbon-frame">${svg}</div>`
+    : `<div class="preview-empty">No proportional preview: measurement data needs review.</div>`;
+  const chooser = variants.length > 1
+    ? `<select class="variant-select" data-preview-abbr="${escapeHtml(award.abbr)}" aria-label="Preview ribbon variant for ${escapeHtml(award.name)}">${variants.map((item, index) => `<option value="${index}" ${index === currentIndex ? "selected" : ""}>${escapeHtml(item.variant)}</option>`).join("")}</select>`
+    : "";
+  return `${preview}${chooser}<span class="preview-caption">${escapeHtml(section.variant)} · proportional only · not print-ready</span>`;
+}
+
+function recipeRowsTable(record, section) {
+  const rows = section.rows.map(row => {
+    const entry = paletteEntry(row.cable_number);
+    const valid = entry && /^#[\da-f]{6}$/i.test(entry.hex);
+    const unresolved = !valid || entry.flagged;
+    const color = valid ? entry.hex : "#9aa4af";
+    const kind = row.type === "device" ? "Device (not rendered)" : "Stripe";
+    return `<tr>
+      <td>${kind}</td>
+      <td>${escapeHtml(row.width_raw || row.measurements_raw || "—")}${row.width_mm ? ` · ${escapeHtml(row.width_mm)} mm` : ""}</td>
+      <td>${escapeHtml(row.function || "—")}</td>
+      <td><span class="cable-swatch${unresolved ? " unresolved" : ""}" style="background-color:${color}" aria-hidden="true"></span>${escapeHtml((row.color_name || "Color not parsed").trim())}<br><code>${escapeHtml(row.cable_number || "no cable number")}</code><br><span class="subtle">${!entry ? "Unmapped cable" : entry.flagged ? "Provisional / unresolved" : "Provisional candidate"}</span></td>
+      <td>${escapeHtml(row.source_text || "—")}<br><span class="subtle">PDF p. ${escapeHtml(row.source_page)} · line ${escapeHtml(row.source_line)}</span></td>
+    </tr>`;
+  }).join("");
+  return `<details class="recipe-details"><summary>${escapeHtml(section.variant)} recipe · ${section.rows.length} extracted rows · ${escapeHtml(section.finish || "finish not parsed")}</summary>
+    <table class="recipe-table"><thead><tr><th>Row</th><th>Width / measure</th><th>Function</th><th>PDF color and cable</th><th>Source evidence</th></tr></thead><tbody>${rows}</tbody></table>
+  </details>`;
+}
+
+function patternControl(award) {
+  const selected = patternTags(award);
+  const reviewed = Boolean(state.patternReviewed[award.abbr]);
+  const options = Object.entries(PATTERN_LABELS).map(([key, label]) =>
+    `<label><input type="checkbox" data-pattern-abbr="${escapeHtml(award.abbr)}" data-pattern="${key}" ${selected.has(key) ? "checked" : ""}>${label}</label>`
+  ).join("");
+  return `<td class="pattern-cell" data-label="Pattern classification">
+    <details class="pattern-details"><summary>${reviewed ? `${selected.size} tag${selected.size === 1 ? "" : "s"} · reviewed` : "Classification pending"}</summary>
+      <div class="pattern-options">${options}</div>
+      <label class="pattern-reviewed"><input type="checkbox" data-pattern-reviewed="${escapeHtml(award.abbr)}" ${reviewed ? "checked" : ""}>Mark classification reviewed</label>
+    </details>
+  </td>`;
+}
+
+function mappingControl(award) {
+  const currentId = state.mappings[award.abbr] || "";
+  const selected = currentId ? documents.find(doc => doc.document_id === currentId) : null;
+  const ranked = suggestions.get(award.abbr) || [];
+  const top = ranked[0];
+  const previewRecord = selected || (top ? top.record : null);
+  const label = selected
+    ? `<span class="mapping-status">Manual link · source QC pending</span>`
+    : top
+      ? `<span class="mapping-status warn">Suggested match · verify</span>`
+      : `<span class="mapping-status warn">No safe title suggestion</span>`;
+  const link = previewRecord
+    ? `<div><a class="source-link" href="02-raw-slash-sheets/${encodeURIComponent(previewRecord.source_pdf)}" target="_blank" rel="noopener noreferrer">${escapeHtml(previewRecord.document_id)} · ${escapeHtml(previewRecord.source_pdf)}</a></div>`
+    : `<div class="subtle">No source PDF selected.</div>`;
+  const matchDetails = top && !selected
+    ? `<div class="suggestion">Best title candidate: ${escapeHtml(top.record.document_id)} (${Math.round(top.score * 100)}% text similarity; not verified)</div>`
+    : "";
+  const choices = `<details class="mapping-tools"><summary>${selected ? "Change source PDF" : "Confirm or choose source PDF"}</summary>
+      <select data-source-map="${escapeHtml(award.abbr)}" aria-label="Select MIL-DTL source PDF for ${escapeHtml(award.name)}">
+        <option value="">Use unconfirmed suggestion / leave unmapped</option>
+        ${documents.filter(doc => doc.document_type !== "general_specification").map(doc => `<option value="${escapeHtml(doc.document_id)}" ${doc.document_id === currentId ? "selected" : ""}>${escapeHtml(doc.document_id)} · ${escapeHtml(doc.official_title)}</option>`).join("")}
+      </select>
+      ${ranked.length ? `<span class="subtle">Top candidates: ${ranked.slice(0, 3).map(item => `${escapeHtml(item.record.document_id)} (${Math.round(item.score * 100)}%)`).join(" · ")}</span>` : ""}
+    </details>`;
+  return {
+    html: `<td class="source-cell" data-label="Long name / source"><div class="award-name">${escapeHtml(award.name)}<small>${escapeHtml(award.category || "")}</small></div>${label}${link}${matchDetails}${choices}</td>`,
+    sourceAudit: auditControls(award, "source", !selected),
+    previewRecord,
+    selected
+  };
+}
+
+function awardRow(award) {
+  const search = state.query.trim().toLowerCase();
+  if (search && !rowSearchText(award).includes(search)) return "";
+  if (state.branch !== "all" && award.branch !== state.branch) return "";
+  if (!passesAwardFilter(award)) return "";
+
+  const mapping = mappingControl(award);
+  const record = mapping.previewRecord;
+  const variant = record && visibleVariants(record)[Number(state.previewVariant[award.abbr] || 0)];
+  const rowSummary = record ? record.recipe : null;
+  const issueList = rowSummary ? rowSummary.issues.filter(issue => !/streamer|guidon/i.test(issue)) : [];
+  const recipeDetails = record
+    ? visibleVariants(record).map(section => recipeRowsTable(record, section)).join("") || `<span class="subtle">No safe ribbon table was parsed.</span>`
+    : `<span class="subtle">Link a source document to review its recipe.</span>`;
+  const deviceRows = record
+    ? visibleVariants(record).flatMap(section => section.rows.filter(row => row.type === "device").map(row => `${section.variant}: ${row.color_name || "device"}${row.cable_number ? ` · cable ${row.cable_number}` : ""}`))
+    : [];
+  const issueBadge = issueList.length ? `<span class="status-pill warn">${issueList.length} parser issue${issueList.length === 1 ? "" : "s"}</span>` : "";
+  const recipeStatus = rowSummary ? `<span class="status-pill${rowSummary.parse_status === "needs_review" ? " warn" : ""}">${escapeHtml(rowSummary.parse_status.replaceAll("_", " "))}</span>` : "";
+  const auditDisabled = !mapping.selected;
+  return `<tr>
+    <td class="precedence" data-label="#">${award.precedence}</td>
+    ${mapping.html}
+    <td class="abbr" data-label="Abbrev">${escapeHtml(award.abbr)}</td>
+    <td class="branch" data-label="Branch">${escapeHtml(branchLabel(award.branch))}</td>
+    <td class="preview-cell" data-label="Generated">${ribbonPreview(award, record)}${recipeStatus}${issueBadge}
+      ${record ? `<details class="recipe-details"><summary>Extracted ribbon recipe and PDF evidence</summary>${recipeDetails}${issueList.length ? `<p class="subtle">Parser flags: ${issueList.map(escapeHtml).join("; ")}</p>` : ""}${deviceRows.length ? `<strong class="subtle">Device rows (placement is not modeled)</strong><ul class="device-list">${deviceRows.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>` : `<span class="subtle">No device rows found in displayed ribbon variants.</span>`}</details>` : ""}
+    </td>
+    ${renderReferenceCell(award)}
+    ${mapping.sourceAudit}
+    ${auditControls(award, "geometry", auditDisabled)}
+    ${auditControls(award, "colors", auditDisabled)}
+    ${auditControls(award, "devices", auditDisabled, true)}
+    ${patternControl(award)}
+  </tr>`;
+}
+
+function renderAwards() {
+  const body = document.getElementById("awards-body");
+  const rows = awards.map(awardRow).filter(Boolean).join("");
+  body.innerHTML = rows || `<tr><td class="empty-row" colspan="12">No awards match these filters.</td></tr>`;
+  const count = awards.filter(award => {
+    const queryMatch = !state.query.trim() || rowSearchText(award).includes(state.query.trim().toLowerCase());
+    const branchMatch = state.branch === "all" || award.branch === state.branch;
+    return queryMatch && branchMatch && passesAwardFilter(award);
+  }).length;
+  document.getElementById("award-count").textContent = `${count} of ${awards.length} fixed-precedence awards`;
+}
+
+function documentHasSafePreview(record) {
+  return visibleVariants(record).some(section =>
+    section.measurement_type !== "warp_ends" &&
+    section.rows.some(row => row.type === "stripe" && parseWidth(row.width_raw) > 0)
+  );
+}
+
+function documentRow(record) {
+  const variants = visibleVariants(record);
+  const term = state.documentQuery.trim().toLowerCase();
+  const rowText = [
+    record.document_id, record.designation, record.revision, record.supersedes,
+    record.official_title, record.source_pdf, record.recipe.issues.join(" "),
+    ...variants.flatMap(section => section.rows.flatMap(row => [row.cable_number, row.color_name, row.source_text]))
+  ].join(" ").toLowerCase();
+  if (term && !rowText.includes(term)) return "";
+  if (state.documentFilter === "review" && record.recipe.parse_status !== "needs_review") return "";
+  if (state.documentFilter === "unpreviewable" && (record.document_type === "general_specification" || documentHasSafePreview(record))) return "";
+  if (state.documentFilter === "general" && record.document_type !== "general_specification") return "";
+
+  const issues = record.recipe.issues.filter(issue => !/streamer|guidon/i.test(issue));
+  const statusClass = record.recipe.parse_status === "needs_review" ? "warn" : "";
+  const previewVariants = variants.length ? variants.map(section => `${section.variant}${section.measurement_type === "warp_ends" ? " (manual measurement)" : ""}`).join(", ") : "No identified ribbon-bar variant";
+  const sourceLink = `<a class="source-link" href="02-raw-slash-sheets/${encodeURIComponent(record.source_pdf)}" target="_blank" rel="noopener noreferrer">${escapeHtml(record.source_pdf)}</a>`;
+  const issueText = issues.length ? `<details><summary>${issues.length} parser issue${issues.length === 1 ? "" : "s"}</summary><ul>${issues.map(issue => `<li>${escapeHtml(issue)}</li>`).join("")}</ul></details>` : "No parser flags";
+  return `<tr>
+    <td class="doc-id" data-label="Document ID / revision">${escapeHtml(record.document_id)}<br><span class="subtle">${escapeHtml(record.designation)}${record.revision ? ` · Rev ${escapeHtml(record.revision)}` : " · no revision letter"}${record.supersedes ? `<br>Supersedes ${escapeHtml(record.supersedes)}` : ""}</span></td>
+    <td data-label="Official title / PDF"><strong>${escapeHtml(record.official_title)}</strong><br>${sourceLink}<br><span class="subtle">SHA-256 ${escapeHtml(record.sha256)}</span></td>
+    <td data-label="Recipe variants">${record.document_type === "general_specification" ? "General specification (no ribbon recipe)" : escapeHtml(previewVariants)}</td>
+    <td data-label="Parser status / evidence"><span class="status-pill ${statusClass}">${escapeHtml(record.recipe.parse_status.replaceAll("_", " "))}</span><br>${issueText}</td>
+  </tr>`;
+}
+
+function renderDocuments() {
+  const body = document.getElementById("documents-body");
+  const rows = documents.map(documentRow).filter(Boolean).join("");
+  body.innerHTML = rows || `<tr><td class="empty-row" colspan="4">No source PDFs match these filters.</td></tr>`;
+  const count = documents.filter(record => documentRowMatches(record)).length;
+  document.getElementById("document-count").textContent = `${count} of ${documents.length} source PDFs`;
+}
+
+function documentRowMatches(record) {
+  const term = state.documentQuery.trim().toLowerCase();
+  const variants = visibleVariants(record);
+  const rowText = [record.document_id, record.designation, record.revision, record.supersedes, record.official_title, record.source_pdf, record.recipe.issues.join(" "), ...variants.flatMap(section => section.rows.flatMap(row => [row.cable_number, row.color_name, row.source_text]))].join(" ").toLowerCase();
+  if (term && !rowText.includes(term)) return false;
+  if (state.documentFilter === "review" && record.recipe.parse_status !== "needs_review") return false;
+  if (state.documentFilter === "unpreviewable" && (record.document_type === "general_specification" || documentHasSafePreview(record))) return false;
+  if (state.documentFilter === "general" && record.document_type !== "general_specification") return false;
+  return true;
+}
+
+function buildPaletteUsage() {
+  colorsInUse = new Map();
+  for (const record of documents) {
+    for (const section of visibleVariants(record)) {
+      for (const row of section.rows) {
+        if (row.type !== "stripe" || !row.cable_number) continue;
+        const key = String(row.cable_number);
+        const current = colorsInUse.get(key) || { records: new Set(), rows: 0 };
+        current.records.add(record.document_id);
+        current.rows += 1;
+        colorsInUse.set(key, current);
+      }
+    }
+  }
+}
+
+function paletteRow(cable, entry) {
+  const usage = colorsInUse.get(cable);
+  if (!usage) return "";
+  const term = state.paletteQuery.trim().toLowerCase();
+  const name = String(entry.name || "Unparsed color").trim();
+  if (term && !`${cable} ${name}`.toLowerCase().includes(term)) return "";
+  const valid = /^#[\da-f]{6}$/i.test(entry.hex || "");
+  const unresolved = !valid || entry.flagged || entry.hex.toLowerCase() === "#888888";
+  if (state.paletteFilter === "unresolved" && !unresolved) return "";
+  const hex = valid ? entry.hex : "Unresolved";
+  const displayColor = valid ? entry.hex : "#9aa4af";
+  const status = unresolved ? `<span class="status-pill warn">Unresolved candidate</span>` : `<span class="status-pill">Provisional candidate</span>`;
+  return `<tr>
+    <td data-label="Cable"><code>${escapeHtml(cable)}</code></td>
+    <td data-label="Draft swatch"><span class="palette-swatch" style="background:${displayColor}" aria-label="${escapeHtml(hex)}"></span></td>
+    <td class="palette-name" data-label="Color name">${escapeHtml(name)}</td>
+    <td data-label="Candidate">${escapeHtml(hex)}<br>${status}</td>
+    <td data-label="Recipe usage">${usage.records.size} ribbon specs · ${usage.rows} stripe rows</td>
+    <td data-label="Haskins evidence"><span class="ref-placeholder">Not linked to cable</span></td>
+    <td data-label="Wikimedia evidence"><span class="ref-placeholder">Not linked to cable</span></td>
+  </tr>`;
+}
+
+function renderPalette() {
+  const body = document.getElementById("palette-body");
+  const rows = Object.entries(palette).sort(([a], [b]) => Number(a) - Number(b))
+    .map(([cable, entry]) => paletteRow(cable, entry)).filter(Boolean).join("");
+  body.innerHTML = rows || `<tr><td class="empty-row" colspan="7">No cable entries match these filters.</td></tr>`;
+  const count = Object.keys(palette).filter(cable => colorsInUse.has(cable)).length;
+  document.getElementById("palette-count").textContent = `${count} cable values used by displayed ribbon variants`;
+}
+
+function renderMetrics() {
+  const awardPending = awards.filter(award => !isAwardComplete(award)).length;
+  const parserReview = documents.filter(record => record.recipe.parse_status === "needs_review").length;
+  const mapped = awards.filter(award => isManualMapping(award)).length;
+  const usedCables = [...colorsInUse.keys()];
+  const unresolved = usedCables.filter(cable => {
+    const entry = paletteEntry(cable);
+    return !entry || entry.flagged || !/^#[\da-f]{6}$/i.test(entry.hex || "") || entry.hex.toLowerCase() === "#888888";
+  }).length;
+  document.getElementById("metrics").innerHTML = [
+    [documents.length, "Current source PDFs"],
+    [awards.length, "Fixed-precedence awards"],
+    [mapped, "Source links confirmed"],
+    [parserReview, "Parser records flagged"],
+    [unresolved, "Unresolved used cable colors"]
+  ].map(([value, label]) => `<div class="metric"><strong>${value}</strong><span>${label}</span></div>`).join("");
 }
 
 function render() {
-  const q = state.query.trim().toLowerCase();
-  let items = AWARDS_DATA.filter(a => {
-    if (state.branch !== "dod" && a.branches[state.branch] === null) return false;
-    if (q && !`${a.name} ${a.abbr} ${a.category}`.toLowerCase().includes(q)) return false;
-    return true;
-  });
-  items.sort((a, b) => {
-    const pa = a.branches[state.branch], pb = b.branches[state.branch];
-    if (pa !== null && pb !== null) return pa - pb;
-    return a.index - b.index;
-  });
-  document.getElementById("count-label").textContent = items.length + " awards";
-  document.getElementById("awards-tbody").innerHTML = items.map(a => {
-    const rank = a.branches[state.branch];
-    const svg = buildRibbonSVG(a.stripes, a.opts);
-    const geo = getAudit(a.id, "geo");
-    const col = getAudit(a.id, "color");
-    const dev = getAudit(a.id, "dev");
-    return `
-      <tr data-id="${a.id}">
-        <td class="rank-cell">${rank !== null ? "#" + rank : "—"}</td>
-        <td class="ribbon-cell"><div class="ribbon-frame">${svg}</div></td>
-        <td>
-          <div class="award-title">${a.name}</div>
-          <div class="award-meta">
-            <span class="abbr-code">${a.abbr}</span>
-            <span class="type-badge type-${a.type}">${a.type}</span>
-            <span class="cat-tag">${a.category}</span>
-          </div>
-        </td>
-        ${auditCell(a.id, "geo", geo)}
-        ${auditCell(a.id, "color", col)}
-        ${auditCell(a.id, "dev", dev)}
-      </tr>`;
-  }).join("");
+  renderMetrics();
+  renderAwards();
+  renderDocuments();
+  renderPalette();
 }
 
-function auditCell(id, field, entry) {
-  return `
-    <td class="audit-cell">
-      <div class="audit-group" data-id="${id}" data-field="${field}">
-        <input type="checkbox" class="audit-check" ${entry.checked ? "checked" : ""}>
-        <label class="radio-pill good ${entry.rating === "GOOD" ? "selected" : ""}">
-          <input type="radio" name="${id}-${field}" value="GOOD" ${entry.rating === "GOOD" ? "checked" : ""}> G
-        </label>
-        <label class="radio-pill bad ${entry.rating === "BAD" ? "selected" : ""}">
-          <input type="radio" name="${id}-${field}" value="BAD" ${entry.rating === "BAD" ? "checked" : ""}> B
-        </label>
-      </div>
-    </td>`;
+function populateBranchFilter() {
+  const branches = [...new Set(awards.map(award => award.branch))];
+  const select = document.getElementById("branch-filter");
+  select.innerHTML = `<option value="all">All branches</option>` +
+    branches.map(branch => `<option value="${escapeHtml(branch)}">${escapeHtml(branchLabel(branch))}</option>`).join("");
 }
 
-document.getElementById("branch-tabs").addEventListener("click", e => {
-  const btn = e.target.closest(".branch-tab");
-  if (!btn) return;
-  document.querySelectorAll(".branch-tab").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-  state.branch = btn.dataset.branch;
+function setPanel(panel) {
+  state.panel = panel;
+  for (const name of ["awards", "documents", "palette"]) {
+    const active = name === panel;
+    document.getElementById(`panel-${name}`).classList.toggle("hidden", !active);
+    document.getElementById(`toolbar-${name}`).classList.toggle("hidden", !active);
+    const tab = document.getElementById(`tab-${name}`);
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+  }
+}
+
+function validateImport(parsed) {
+  const clean = validateSavedPayload(parsed);
+  const knownAbbr = new Set(awards.map(award => award.abbr));
+  const knownDocs = new Set(documents.map(record => record.document_id));
+  for (const [abbr, documentId] of Object.entries(clean.mappings)) {
+    if (!knownAbbr.has(abbr) || typeof documentId !== "string" || !knownDocs.has(documentId)) {
+      throw new Error(`Invalid source mapping for ${abbr}.`);
+    }
+  }
+  for (const [abbr, tags] of Object.entries(clean.patterns)) {
+    if (!knownAbbr.has(abbr) || !Array.isArray(tags) || tags.some(tag => !(tag in PATTERN_LABELS))) {
+      throw new Error(`Invalid pattern tags for ${abbr}.`);
+    }
+  }
+  return clean;
+}
+
+function exportQc() {
+  const payload = {
+    schema_version: 2,
+    exported_at: new Date().toISOString(),
+    source_registry_records: documents.length,
+    canonical_awards: awards.length,
+    audit: state.audit,
+    patterns: state.patterns,
+    patternReviewed: state.patternReviewed,
+    mappings: state.mappings
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2) + "\n"], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "awards-ribbon-qc.json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showNotice("QC data exported.");
+}
+
+async function importQc(file) {
+  const clean = validateImport(JSON.parse(await file.text()));
+  state.audit = clean.audit;
+  state.patterns = clean.patterns;
+  state.patternReviewed = clean.patternReviewed;
+  state.mappings = clean.mappings;
+  saveState("QC data imported and saved.");
   render();
-});
-document.getElementById("search-input").addEventListener("input", e => { state.query = e.target.value; render(); });
-document.getElementById("awards-tbody").addEventListener("change", e => {
-  const group = e.target.closest(".audit-group");
-  if (!group) return;
-  const id = group.dataset.id, field = group.dataset.field;
-  const entry = getAudit(id, field);
-  if (e.target.matches(".audit-check")) { entry.checked = e.target.checked; if (!entry.checked) entry.rating = null; }
-  else if (e.target.matches('input[type="radio"]')) { entry.checked = true; entry.rating = e.target.value; }
-  saveAudit();
+}
+
+function bindEvents() {
+  document.querySelector(".tabbar").addEventListener("click", event => {
+    const tab = event.target.closest("[data-panel]");
+    if (tab) setPanel(tab.dataset.panel);
+  });
+  document.querySelector(".tabbar").addEventListener("keydown", event => {
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    const tabs = [...document.querySelectorAll(".tab")];
+    const current = tabs.indexOf(document.activeElement);
+    const delta = event.key === "ArrowRight" ? 1 : -1;
+    const next = tabs[(current + delta + tabs.length) % tabs.length];
+    next.focus();
+    setPanel(next.dataset.panel);
+  });
+  document.getElementById("award-search").addEventListener("input", event => {
+    state.query = event.target.value;
+    renderAwards();
+  });
+  document.getElementById("branch-filter").addEventListener("change", event => {
+    state.branch = event.target.value;
+    renderAwards();
+  });
+  document.getElementById("award-filter").addEventListener("change", event => {
+    state.awardFilter = event.target.value;
+    renderAwards();
+  });
+  document.getElementById("document-search").addEventListener("input", event => {
+    state.documentQuery = event.target.value;
+    renderDocuments();
+  });
+  document.getElementById("document-filter").addEventListener("change", event => {
+    state.documentFilter = event.target.value;
+    renderDocuments();
+  });
+  document.getElementById("palette-search").addEventListener("input", event => {
+    state.paletteQuery = event.target.value;
+    renderPalette();
+  });
+  document.getElementById("palette-filter").addEventListener("change", event => {
+    state.paletteFilter = event.target.value;
+    renderPalette();
+  });
+  document.getElementById("toggle-outline").addEventListener("change", event => {
+    state.outline = event.target.checked;
+    renderAwards();
+  });
+  document.getElementById("toggle-fabric").addEventListener("change", event => {
+    state.fabric = event.target.checked;
+    renderAwards();
+  });
+  document.getElementById("awards-body").addEventListener("change", event => {
+    const select = event.target.closest("[data-source-map]");
+    if (select) {
+      if (select.value) state.mappings[select.dataset.sourceMap] = select.value;
+      else delete state.mappings[select.dataset.sourceMap];
+      saveState("Source mapping updated. Review the source before giving it a GOOD rating.");
+      render();
+      return;
+    }
+    const variant = event.target.closest("[data-preview-abbr]");
+    if (variant) {
+      state.previewVariant[variant.dataset.previewAbbr] = Number(variant.value);
+      renderAwards();
+      return;
+    }
+    const pattern = event.target.closest("[data-pattern-abbr]");
+    if (pattern) {
+      const abbr = pattern.dataset.patternAbbr;
+      const tags = patternTags(awards.find(award => award.abbr === abbr));
+      if (pattern.checked) tags.add(pattern.dataset.pattern);
+      else tags.delete(pattern.dataset.pattern);
+      state.patterns[abbr] = [...tags];
+      if (tags.size) state.patternReviewed[abbr] = true;
+      saveState();
+      renderAwards();
+      return;
+    }
+    const reviewed = event.target.closest("[data-pattern-reviewed]");
+    if (reviewed) {
+      state.patternReviewed[reviewed.dataset.patternReviewed] = reviewed.checked;
+      saveState();
+      renderAwards();
+    }
+  });
+  document.getElementById("awards-body").addEventListener("click", event => {
+    const rating = event.target.closest("[data-audit-abbr]");
+    if (rating) {
+      const award = awards.find(item => item.abbr === rating.dataset.auditAbbr);
+      if (!award) return;
+      setAudit(award, rating.dataset.auditField, rating.dataset.auditValue);
+      saveState();
+      renderAwards();
+      return;
+    }
+    const haskins = event.target.closest("[data-haskins]");
+    if (haskins) {
+      const award = awards.find(item => item.abbr === haskins.dataset.haskins);
+      if (award) openHaskinsDialog(award);
+    }
+  });
+  document.getElementById("awards-body").addEventListener("error", event => {
+    const image = event.target.closest(".reference-image");
+    if (image) {
+      image.classList.add("hidden");
+      const fallback = image.closest("td")?.querySelector("[data-image-fallback]");
+      if (fallback) fallback.classList.remove("hidden");
+    }
+  }, true);
+  document.getElementById("export-qc").addEventListener("click", exportQc);
+  document.getElementById("import-qc").addEventListener("click", () => document.getElementById("import-file").click());
+  document.getElementById("import-file").addEventListener("change", async event => {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    try { await importQc(file); }
+    catch (error) { showNotice(`Could not import QC file: ${error.message}`, "error"); }
+    finally { event.target.value = ""; }
+  });
+  document.getElementById("load-haskins").addEventListener("click", () => {
+    document.getElementById("haskins-file").click();
+  });
+  document.getElementById("haskins-file").addEventListener("change", async event => {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    try {
+      const signature = new TextDecoder().decode(await file.slice(0, 5).arrayBuffer());
+      if (signature !== "%PDF-") throw new Error("The selected file is not a PDF.");
+      const previousUrl = haskinsGuideUrl;
+      haskinsGuideUrl = URL.createObjectURL(file);
+      if (previousUrl) URL.revokeObjectURL(previousUrl);
+      document.getElementById("haskins-load-status").textContent =
+        `Loaded locally: ${file.name} · not uploaded or saved`;
+      showNotice("Haskins PDF loaded in this browser. Select a page reference to compare.", "");
+    } catch (error) {
+      showNotice(`Could not load Haskins PDF: ${error.message}`, "error");
+    } finally {
+      event.target.value = "";
+    }
+  });
+  document.getElementById("close-haskins").addEventListener("click", () => document.getElementById("haskins-dialog").close());
+  window.addEventListener("beforeunload", () => {
+    if (haskinsGuideUrl) URL.revokeObjectURL(haskinsGuideUrl);
+  });
+}
+
+async function loadData() {
+  const [registryData, recipesData, paletteData, indexData, haskinsData] = await Promise.all([
+    fetchJson(DATA_PATHS.registry),
+    fetchJson(DATA_PATHS.recipes),
+    fetchJson(DATA_PATHS.palette),
+    fetchJson(DATA_PATHS.index),
+    fetchJson(DATA_PATHS.haskins)
+  ]);
+  if (!Array.isArray(registryData.records) || !Array.isArray(recipesData.records) ||
+      !paletteData.colors || !Array.isArray(indexData.awards) || !indexData.wikimedia ||
+      !haskinsData.document_pages || !Array.isArray(haskinsData.unresolved_documents)) {
+    throw new Error("One or more pipeline data files have an invalid shape.");
+  }
+  const recipeMap = new Map();
+  for (const record of recipesData.records) {
+    if (recipeMap.has(record.document_id)) throw new Error(`Duplicate recipe record for ${record.document_id}.`);
+    recipeMap.set(record.document_id, record);
+  }
+  const ids = new Set();
+  documents = registryData.records.map(source => {
+    if (ids.has(source.document_id)) throw new Error(`Duplicate source document ID ${source.document_id}.`);
+    ids.add(source.document_id);
+    const recipe = recipeMap.get(source.document_id);
+    if (!recipe) throw new Error(`No recipe draft exists for ${source.document_id}.`);
+    if (recipe.source_sha256 !== source.sha256) throw new Error(`Recipe draft checksum does not match ${source.document_id}.`);
+    return { ...source, recipe };
+  });
+  if (recipeMap.size !== documents.length) throw new Error("Recipe draft and registry record counts do not match.");
+  documents.sort((a, b) => Number(a.slash_sheet_number) - Number(b.slash_sheet_number));
+  awards = indexData.awards.map((award, index) => ({ ...award, precedence: index + 1 }));
+  suggestions = new Map(awards.map(award => [award.abbr, sourceSuggestion(award)]));
+  palette = paletteData.colors;
+  wikimedia = indexData.wikimedia;
+  haskinsPageMap = haskinsData.document_pages;
+  for (const [abbr, id] of Object.entries(state.mappings)) {
+    if (!awards.some(award => award.abbr === abbr) || !documents.some(doc => doc.document_id === id)) {
+      delete state.mappings[abbr];
+    }
+  }
+  buildPaletteUsage();
+  populateBranchFilter();
+  const wikimediaMapped = awards.filter(award => Boolean(wikimedia[award.abbr])).length;
+  const haskinsMapped = awards.filter(award => {
+    const source = sourceForAward(award);
+    return Boolean(source && haskinsPageMap[source.document_id]);
+  }).length;
+  const wikimediaOrphans = Object.keys(wikimedia).filter(abbr => !awards.some(award => award.abbr === abbr)).length;
+  document.getElementById("data-status").textContent =
+    `${documents.length} source PDFs · ${awards.length} precedence rows · ${haskinsMapped} Haskins page candidates · ${wikimediaMapped}/${awards.length} Wikimedia refs${wikimediaOrphans ? ` · ${wikimediaOrphans} stale keys` : ""}`;
   render();
+}
+
+loadSavedState();
+bindEvents();
+loadData().catch(error => {
+  document.getElementById("data-status").textContent = "QC data failed to load";
+  showNotice(`Could not load pipeline data: ${error.message}. Serve this folder over HTTP and verify the source files.`, "error");
 });
-render();
 </script>
 </body>
 </html>
