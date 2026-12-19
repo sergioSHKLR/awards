@@ -37,4 +37,10 @@ A QC page must include all of these:
 3. Only then present it.
 4. If any item fails, fix it before showing.
 
+## Scope and Future Medal Drapes
+- This QC page covers the fixed U.S. award order and the keyed MIL-DTL-11589 source PDFs. Foreign-award candidates in `../supplemental-awards/candidate-registry.json` are not part of that precedence or QC count.
+- Candidate foreign awards require an authoritative name, issuer, variant, visual reference, and authorization review before becoming production award data; a candidate is not evidence that an individual veteran received it.
+- Suspension drapes are a separate future stage: apply a ribbon recipe to medal-blank geometry without conflating the two.
+- The six supplied medal blanks do not cover every silhouette. Preserve the registry's explicit geometry exceptions; do not map a cross/quatrefoil to a snipped square or filter records because the award name contains "medal".
+
 Last updated: 2026-12-18

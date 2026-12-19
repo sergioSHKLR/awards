@@ -36,3 +36,18 @@ provisional palette colors and normalized stripe widths, not print dimensions.
 ## Visual Reference
 
 Haskins 2024 Illustrated Guide is the preferred check for geometry and color.
+
+## Supplemental Awards and Future Medal Drapes
+
+`supplemental-awards/candidate-registry.json` records user-suggested foreign
+and multinational awards for future deceased-veteran reconstruction work. It
+is a research queue, not evidence that a veteran received an award or that an
+award was authorized for wear. Keep it separate from the fixed U.S.
+MIL-DTL-11589 precedence and source registry until names, variants, visual
+references, and applicable authorization are verified.
+
+The same registry records medal shapes that do not fit the six supplied blank
+templates. A future suspension-drape builder should treat the medal blank as
+separate geometry from the ribbon recipe, preserve explicit cross, star,
+heart/shield, and neck-ribbon exceptions, and never exclude an award merely
+because its name contains "medal".
