@@ -13,23 +13,39 @@ Scope: ~125 awards a veteran up to roughly 100 years of age might have. Initiall
 - Print-ready. Primary output is vector (SVG/PDF) for premium stock. Raster, if needed, is minimum 300 DPI. Fabric texture is decided at print time, not baked as the only representation.
 - Allowances are explicit: non-symmetric rhythms (horizontal, diagonal, irregular), frames, E/S devices, and other metal devices (stars, oak leaves, letters) are first-class, not afterthoughts.
 
-## Intentions
-
-- Prefer recipes over static SVGs. Slash sheets provide stripe counts, widths,
-  and cable numbers; Wikimedia SVGs are secondary visual references.
-- Use Haskins 2024 as the preferred visual check for geometry and color.
-- Keep the pipeline sequential and the QC page as the gate before work is
-  treated as finished.
-- Keep print output vector-first (SVG/PDF). Fabric texture can be toggled for
-  print and screen.
-- Model irregular rhythms, frames, and devices explicitly.
-
 ## SVG Template
 
-Generated ribbons use a fixed 1024 × 280 canvas with square corners and three
-independently toggleable layers: recipe stripes, faux fabric texture, and an
-outline with optional devices. This is the ribbon-bar template; medal-blank
-geometry is separate future work.
+Generated ribbons use a fixed canvas:
+
+- 1024 × 280 with square corners.
+- Base layer: solid-color stripes or another pattern from the recipe.
+- Middle layer: faux fabric mask with 10 px horizontal bars, 25% black opacity,
+  and a cross-hatch at the ends.
+- Top layer: customizable outline and optional frames, stars, oak leaves, E/S,
+  or other devices.
+
+The outline and fabric mask can be external or baked so print and screen output
+can differ. This is the ribbon-bar template; medal-blank geometry is separate
+future work.
+
+## Sequential Pipeline
+
+Follow the numbered folders in order; each folder has its own instructions.
+
+1. **01-raw-svgs** — Unedited source SVGs, including Wikimedia references.
+2. **02-raw-slash-sheets** — Original MIL-DTL-11589 PDF slash sheets.
+3. **03-classify** — Ribbon pattern classification and stable precedence in
+   `combined-index.json` (Medal of Honor is #1).
+4. **04-normalized-svgs** — Collected SVGs normalized to the common canvas.
+5. **05-slash-sheets-organized** — Source registry keyed by slash-sheet number.
+6. **06-recipes-draft** — First-pass recipes extracted from source PDFs.
+7. **07-recipes-validated** — Recipes checked against visual references.
+8. **08-cookbook** — Final locked recipes used for generation.
+9. **09-palette** — Cable-to-hex candidates, with unresolved values flagged.
+10. **10-final-ribbons** — Generated ribbon SVGs and the QC page.
+11. **11-awards-data** — Fixed precedence, names, abbreviations, branches, and
+    document numbers.
+12. **12-ribbon-rack-builder** — UI consuming the final ribbons and award data.
 
 ## QC Gate
 
@@ -44,6 +60,12 @@ Wikimedia filenames are mapped for 101 of the 122 precedence rows, and external
 previews may not load. Do not approve geometry or color without a usable
 comparison. Generated previews use provisional colors and normalized stripe
 widths, not print dimensions.
+
+The locked QC minimum is 120+ awards, stable precedence numbers, long name,
+abbreviation, branch, slash-sheet number, generated recipe preview, a visual
+reference, and Geometry/Color GOOD/BAD ratings. Filtering must not change the
+precedence number. The current Haskins placeholders do not satisfy visual
+comparison for an award.
 
 The QC page reviews the document-keyed source registry and extracted PDF recipe
 drafts. Serve the repository over HTTP to load local JSON files:
