@@ -16,18 +16,21 @@ A QC page must include all of these:
 5. Generated (recipe SVG)
 6. Geometry (G/B radio)
 7. Color (G/B radio)
-8. Haskins reference (click to enlarge)
+8. Haskins reference (open mapped guide page)
 
 ## Visual References
 - Haskins 2024 Illustrated Guide is the preferred visual reference.
 - Wikimedia SVGs are secondary.
 - Generated recipe SVGs must be shown side-by-side with the reference for geometry and color judgment.
+- The PDF is user-selected at runtime and remains local to the browser. Do not add the copyrighted guide or extracted artwork to the repository.
+- A Haskins page candidate follows the selected slash-sheet source. A suggested source mapping is not verified; confirm it before treating the page as the award's reference.
+- The `/1` general-specification source is intentionally excluded: the guide's `/1` heading identifies the U.S. Air Force Commendation Medal.
 
 ## Pass Criteria
 - Precedence matches the original page order.
 - All required columns are present.
 - Numbers remain stable under filter and sort.
-- Haskins images (or clear placeholder) are wired.
+- Haskins page links (or a clear unresolved state) are wired; comparison requires the user-provided guide PDF.
 - Geometry and Color judgment controls are present.
 - No truncated or garbled award names.
 

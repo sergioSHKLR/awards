@@ -107,6 +107,8 @@ tbody tr:last-child td { border-bottom: 0; }
 .reference-link { display: inline-block; font-size: 11px; }
 .ref-placeholder { display: inline-block; max-width: 130px; padding: 6px; color: var(--muted); background: var(--panel-soft); border: 1px dashed var(--border-strong); border-radius: 5px; font-size: 10px; text-align: left; }
 .ref-button { display: block; width: 130px; min-height: 46px; color: var(--muted); background: var(--panel-soft); border-style: dashed; font-size: 10px; text-align: left; }
+.ref-button small { display: block; margin-top: 3px; color: var(--subtle); font-size: 9px; }
+.haskins-load-status { color: var(--muted); font-size: 10px; }
 .audit-cell { width: 120px; }
 .audit-label { display: block; margin-bottom: 4px; color: var(--muted); font-size: 10px; }
 .audit-controls { display: flex; flex-wrap: wrap; gap: 3px; }
@@ -142,11 +144,17 @@ tbody tr:last-child td { border-bottom: 0; }
 .footnote { margin: 10px 0; color: var(--subtle); font-size: 11px; }
 .hidden { display: none !important; }
 dialog { width: min(540px, calc(100vw - 28px)); padding: 0; color: var(--ink); border: 1px solid var(--border-strong); border-radius: 10px; box-shadow: 0 16px 48px #0004; }
+dialog.haskins-dialog { width: min(1400px, calc(100vw - 28px)); max-height: calc(100vh - 28px); overflow: auto; }
 dialog::backdrop { background: #1f232866; }
 .dialog-head, .dialog-body, .dialog-actions { padding: 14px 16px; }
 .dialog-head { border-bottom: 1px solid var(--border); }
 .dialog-head h2 { margin: 0; font-size: 17px; }
 .dialog-body p { margin: 0 0 10px; }
+.haskins-comparison { display: grid; grid-template-columns: minmax(240px, .7fr) minmax(0, 1.5fr); gap: 12px; }
+.haskins-comparison section { min-width: 0; }
+.haskins-comparison h3 { margin: 0 0 6px; font-size: 12px; }
+.haskins-pdf-frame { display: block; width: 100%; height: min(70vh, 780px); background: var(--panel-soft); border: 1px solid var(--border); }
+.haskins-empty { display: grid; min-height: 180px; place-items: center; padding: 18px; color: var(--muted); background: var(--panel-soft); border: 1px dashed var(--border-strong); text-align: center; }
 .dialog-actions { display: flex; justify-content: flex-end; border-top: 1px solid var(--border); }
 .footer { padding: 12px 0 30px; color: var(--subtle); font-size: 11px; }
 @media (max-width: 1000px) {
@@ -158,6 +166,8 @@ dialog::backdrop { background: #1f232866; }
   .data-status { text-align: left; }
   .metrics { grid-template-columns: repeat(2, minmax(100px, 1fr)); }
   .toolbar-actions { margin-left: 0; }
+  .haskins-comparison { grid-template-columns: 1fr; }
+  .haskins-pdf-frame { height: 60vh; }
   .toolbar-inner > input[type="search"] { width: 100%; }
   .table-frame { overflow: visible; border: 0; background: transparent; }
   table, .doc-table, .palette-table { min-width: 0; }
@@ -209,6 +219,9 @@ dialog::backdrop { background: #1f232866; }
     </select>
     <label><input id="toggle-outline" type="checkbox" checked> Outline</label>
     <label><input id="toggle-fabric" type="checkbox" checked> Fabric texture</label>
+    <button id="load-haskins" type="button">Load Haskins PDF</button>
+    <input id="haskins-file" type="file" accept="application/pdf,.pdf" hidden>
+    <span class="haskins-load-status" id="haskins-load-status" role="status" aria-live="polite">Guide not loaded · stays in this browser</span>
     <div class="toolbar-actions">
       <button class="primary" id="export-qc" type="button">Export QC</button>
       <button id="import-qc" type="button">Import QC</button>
@@ -258,7 +271,7 @@ dialog::backdrop { background: #1f232866; }
         <tbody id="awards-body"></tbody>
       </table>
     </div>
-    <p class="footnote">Haskins per-award samples were removed during the image cleanup because the available page composites and extracted crops were not reliably keyed to individual documents. Each row shows an explicit placeholder until a one-to-one ribbon reference is added. Wikimedia references are external and should be checked against the PDF.</p>
+    <p class="footnote">Haskins references are guide-page candidates keyed by the selected source's printed slash-sheet number. Suggested source links are unverified. Load your copy of the August 2024 guide above to compare pages; the PDF is read locally and is not included in this repository. The /1 general-specification collision is intentionally left unmapped. Wikimedia references are external and should be checked against the PDF.</p>
   </section>
 
   <section id="panel-documents" class="hidden" role="tabpanel" aria-labelledby="tab-documents">
@@ -285,7 +298,7 @@ dialog::backdrop { background: #1f232866; }
       </div>
       <span class="subtle" id="palette-count"></span>
     </div>
-    <p class="palette-note">Haskins and Wikimedia evidence is not yet attached to individual cable numbers. Flagged placeholders are intentionally hatched in previews; no palette entry is treated as print-ready.</p>
+    <p class="palette-note">Haskins and Wikimedia evidence is not attached to individual cable numbers. Flagged placeholders are intentionally hatched in previews; no palette entry is treated as print-ready.</p>
     <div class="table-frame">
       <table class="palette-table">
         <thead><tr><th>Cable</th><th>Draft swatch</th><th>Color name</th><th>Candidate</th><th>Recipe usage</th><th>Haskins evidence</th><th>Wikimedia evidence</th></tr></thead>
@@ -296,11 +309,15 @@ dialog::backdrop { background: #1f232866; }
   <div class="footer">QC state is stored in this browser. Export regularly to back up or transfer review work. Serve this folder over HTTP; the page fetches local JSON files. Ribbon previews are not print exports.</div>
 </main>
 
-<dialog id="haskins-dialog">
-  <div class="dialog-head"><h2>Haskins reference not mapped</h2></div>
+<dialog id="haskins-dialog" class="haskins-dialog">
+  <div class="dialog-head"><h2 id="haskins-dialog-title">Haskins guide comparison</h2></div>
   <div class="dialog-body">
     <p id="haskins-dialog-award"></p>
-    <p>No individual Haskins ribbon-bar image is currently linked to this award. The retained QC view requires a one-to-one match to a listed source document; mixed pages, streamer examples, and unkeyed extractions are not used.</p>
+    <div class="haskins-comparison">
+      <section><h3>Generated recipe preview</h3><div id="haskins-dialog-preview"></div></section>
+      <section><h3>Haskins guide · page <span id="haskins-dialog-page"></span></h3><div id="haskins-dialog-viewer"></div></section>
+    </div>
+    <p class="subtle">A suggested source-to-award match still needs manual confirmation. The selected PDF is used locally in this browser and is not uploaded or saved by the QC page.</p>
   </div>
   <div class="dialog-actions"><button id="close-haskins" type="button">Close</button></div>
 </dialog>
@@ -324,7 +341,8 @@ const DATA_PATHS = {
   registry: "05-slash-sheets-organized/source-registry.json",
   recipes: "06-recipes-draft/pdf-recipe-drafts.json",
   palette: "09-palette/palette-draft.json",
-  index: "03-classify/combined-index.json"
+  index: "03-classify/combined-index.json",
+  haskins: "10-final-ribbons/haskins-page-map.json"
 };
 const state = {
   audit: {},
@@ -347,6 +365,8 @@ let documents = [];
 let awards = [];
 let palette = {};
 let wikimedia = {};
+let haskinsPageMap = {};
+let haskinsGuideUrl = null;
 let suggestions = new Map();
 let colorsInUse = new Map();
 
@@ -635,11 +655,41 @@ function wikimediaFile(award) {
 
 function renderReferenceCell(award) {
   const reference = wikimediaFile(award);
+  const source = sourceForAward(award);
+  const page = source && haskinsPageMap[source.document_id];
+  const mappingLabel = isManualMapping(award) ? "Confirmed source" : "Suggested source · verify";
+  const haskinsCell = page
+    ? `<button class="ref-button" type="button" data-haskins="${escapeHtml(award.abbr)}" aria-label="Compare ${escapeHtml(award.name)} with Haskins guide page ${page.page}">Open Haskins p. ${page.page}<small>${mappingLabel} · ${escapeHtml(source.document_id)}</small></button>`
+    : `<span class="ref-placeholder">No safe Haskins page candidate</span>`;
   const wikimediaCell = reference
     ? `<a class="reference-link" href="${escapeHtml(reference.filePage)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(reference.file)}"><img class="reference-image" src="${escapeHtml(reference.image)}" alt="Wikimedia ribbon reference for ${escapeHtml(award.name)}" loading="lazy"><span>Open source file ↗</span></a><span class="subtle hidden" data-image-fallback>Preview unavailable</span>`
     : `<span class="ref-placeholder">No Wikimedia file mapped</span>`;
-  return `<td class="reference-cell" data-label="Haskins reference"><button class="ref-button" type="button" data-haskins="${escapeHtml(award.abbr)}">No mapped Haskins ribbon image</button></td>
+  return `<td class="reference-cell" data-label="Haskins reference">${haskinsCell}</td>
     <td class="reference-cell" data-label="Wikimedia reference">${wikimediaCell}</td>`;
+}
+
+function openHaskinsDialog(award) {
+  const source = sourceForAward(award);
+  const page = source && haskinsPageMap[source.document_id];
+  if (!page) return;
+
+  const title = `${award.name} (${award.abbr}) · Haskins page ${page.page}`;
+  document.getElementById("haskins-dialog-title").textContent = title;
+  document.getElementById("haskins-dialog-page").textContent = page.page;
+  document.getElementById("haskins-dialog-award").textContent =
+    `${isManualMapping(award) ? "Confirmed source" : "Unconfirmed suggested source"}: ${source.document_id} · ${source.official_title}. Guide heading: ${page.guide_title || "not extracted"}.`;
+
+  const variants = visibleVariants(source);
+  const variant = variants[Math.min(Number(state.previewVariant[award.abbr] || 0), variants.length - 1)];
+  const svg = variant && buildRibbonSvg(source, variant);
+  document.getElementById("haskins-dialog-preview").innerHTML = svg
+    ? `<div class="ribbon-frame">${svg}</div><span class="preview-caption">${escapeHtml(variant.variant)} · proportional only · not print-ready</span>`
+    : `<div class="preview-empty">No proportional recipe preview is available.</div>`;
+
+  document.getElementById("haskins-dialog-viewer").innerHTML = haskinsGuideUrl
+    ? `<iframe class="haskins-pdf-frame" title="Haskins guide page ${page.page}" src="${haskinsGuideUrl}#page=${page.page}&amp;zoom=page-width"></iframe><p class="subtle"><a href="${escapeHtml(haskinsGuideUrl)}#page=${page.page}" target="_blank" rel="noopener noreferrer">Open guide separately · page ${page.page}</a>. If the embedded preview is blank or opens on the cover, use the PDF viewer's page control.</p>`
+    : `<div class="haskins-empty">Load your August 2024 Haskins guide PDF with the toolbar button to view this page. The file remains local to this browser.</div>`;
+  document.getElementById("haskins-dialog").showModal();
 }
 
 function ribbonPreview(award, record) {
@@ -1062,8 +1112,7 @@ function bindEvents() {
     const haskins = event.target.closest("[data-haskins]");
     if (haskins) {
       const award = awards.find(item => item.abbr === haskins.dataset.haskins);
-      document.getElementById("haskins-dialog-award").textContent = award ? `${award.name} (${award.abbr})` : "";
-      document.getElementById("haskins-dialog").showModal();
+      if (award) openHaskinsDialog(award);
     }
   });
   document.getElementById("awards-body").addEventListener("error", event => {
@@ -1083,18 +1132,44 @@ function bindEvents() {
     catch (error) { showNotice(`Could not import QC file: ${error.message}`, "error"); }
     finally { event.target.value = ""; }
   });
+  document.getElementById("load-haskins").addEventListener("click", () => {
+    document.getElementById("haskins-file").click();
+  });
+  document.getElementById("haskins-file").addEventListener("change", async event => {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    try {
+      const signature = new TextDecoder().decode(await file.slice(0, 5).arrayBuffer());
+      if (signature !== "%PDF-") throw new Error("The selected file is not a PDF.");
+      const previousUrl = haskinsGuideUrl;
+      haskinsGuideUrl = URL.createObjectURL(file);
+      if (previousUrl) URL.revokeObjectURL(previousUrl);
+      document.getElementById("haskins-load-status").textContent =
+        `Loaded locally: ${file.name} · not uploaded or saved`;
+      showNotice("Haskins PDF loaded in this browser. Select a page reference to compare.", "");
+    } catch (error) {
+      showNotice(`Could not load Haskins PDF: ${error.message}`, "error");
+    } finally {
+      event.target.value = "";
+    }
+  });
   document.getElementById("close-haskins").addEventListener("click", () => document.getElementById("haskins-dialog").close());
+  window.addEventListener("beforeunload", () => {
+    if (haskinsGuideUrl) URL.revokeObjectURL(haskinsGuideUrl);
+  });
 }
 
 async function loadData() {
-  const [registryData, recipesData, paletteData, indexData] = await Promise.all([
+  const [registryData, recipesData, paletteData, indexData, haskinsData] = await Promise.all([
     fetchJson(DATA_PATHS.registry),
     fetchJson(DATA_PATHS.recipes),
     fetchJson(DATA_PATHS.palette),
-    fetchJson(DATA_PATHS.index)
+    fetchJson(DATA_PATHS.index),
+    fetchJson(DATA_PATHS.haskins)
   ]);
   if (!Array.isArray(registryData.records) || !Array.isArray(recipesData.records) ||
-      !paletteData.colors || !Array.isArray(indexData.awards) || !indexData.wikimedia) {
+      !paletteData.colors || !Array.isArray(indexData.awards) || !indexData.wikimedia ||
+      !haskinsData.document_pages || !Array.isArray(haskinsData.unresolved_documents)) {
     throw new Error("One or more pipeline data files have an invalid shape.");
   }
   const recipeMap = new Map();
@@ -1117,6 +1192,7 @@ async function loadData() {
   suggestions = new Map(awards.map(award => [award.abbr, sourceSuggestion(award)]));
   palette = paletteData.colors;
   wikimedia = indexData.wikimedia;
+  haskinsPageMap = haskinsData.document_pages;
   for (const [abbr, id] of Object.entries(state.mappings)) {
     if (!awards.some(award => award.abbr === abbr) || !documents.some(doc => doc.document_id === id)) {
       delete state.mappings[abbr];
@@ -1124,8 +1200,14 @@ async function loadData() {
   }
   buildPaletteUsage();
   populateBranchFilter();
+  const wikimediaMapped = awards.filter(award => Boolean(wikimedia[award.abbr])).length;
+  const haskinsMapped = awards.filter(award => {
+    const source = sourceForAward(award);
+    return Boolean(source && haskinsPageMap[source.document_id]);
+  }).length;
+  const wikimediaOrphans = Object.keys(wikimedia).filter(abbr => !awards.some(award => award.abbr === abbr)).length;
   document.getElementById("data-status").textContent =
-    `${documents.length} source PDFs · ${awards.length} precedence rows · ${Object.keys(wikimedia).length} Wikimedia links`;
+    `${documents.length} source PDFs · ${awards.length} precedence rows · ${haskinsMapped} Haskins page candidates · ${wikimediaMapped}/${awards.length} Wikimedia refs${wikimediaOrphans ? ` · ${wikimediaOrphans} stale keys` : ""}`;
   render();
 }
 

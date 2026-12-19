@@ -53,19 +53,26 @@ The root `index.html` is the source-driven QC page and GitHub Pages landing
 page. It preserves fixed U.S. precedence and shows generated ribbon previews,
 source-document evidence, and visual references.
 
-The desired visual QC uses the Haskins 2024 guide as the preferred reference
-and Wikimedia as secondary evidence. At present, Haskins per-award images are
-not yet mapped in the page; those cells are placeholders, not visual evidence.
-Wikimedia filenames are mapped for 101 of the 122 precedence rows, and external
-previews may not load. Do not approve geometry or color without a usable
-comparison. Generated previews use provisional colors and normalized stripe
-widths, not print dimensions.
+The QC page now includes a metadata-only Haskins page index for 124 source
+records; the general-specification `/1` is deliberately excluded because the
+guide uses `/1` for the U.S. Air Force Commendation Medal. The page reference
+follows each row's selected source record, so an unconfirmed source suggestion
+also means an unconfirmed Haskins page candidate. Load your copy of the August
+2024 PDF in the page to compare it locally; the guide itself is not included in
+this repository. These references are not verified until the source mapping
+and visual comparison are checked.
+
+Wikimedia filenames are mapped for 99 of the 122 precedence rows; 23 have no
+current mapping, and two stale keys do not match a current award abbreviation.
+External previews may not load. Do not approve geometry or color without a
+usable comparison. Generated previews use provisional colors and normalized
+stripe widths, not print dimensions.
 
 The locked QC minimum is 120+ awards, stable precedence numbers, long name,
 abbreviation, branch, slash-sheet number, generated recipe preview, a visual
 reference, and Geometry/Color GOOD/BAD ratings. Filtering must not change the
-precedence number. The current Haskins placeholders do not satisfy visual
-comparison for an award.
+precedence number. A Haskins page candidate is not visual evidence until the
+correct guide file is loaded and its source-to-award mapping is confirmed.
 
 The QC page reviews the document-keyed source registry and extracted PDF recipe
 drafts. Serve the repository over HTTP to load local JSON files:
@@ -76,6 +83,15 @@ python3 -m http.server 8000
 
 Open `http://localhost:8000/`. Ratings and pattern tags are stored in the
 browser; use **Export QC** to back up or transfer them.
+
+To compare Haskins pages, click **Load Haskins PDF** and choose the August 2024
+guide. The PDF is read as a local browser file and is neither uploaded nor
+saved by this page. The page index can be regenerated with Poppler's
+`pdftotext` and `pdfinfo` tools:
+
+```sh
+python3 10-final-ribbons/build_haskins_page_map.py --pdf /path/to/your-guide.pdf
+```
 
 ## Supplemental Awards and Future Medal Drapes
 
@@ -100,7 +116,8 @@ ribbon recipe and must not exclude an award because its name contains "medal".
 
 ## Future
 
-- Map individual Haskins ribbon references to their source awards.
+- Visually verify Haskins page candidates against the source-to-award mappings.
+- Fill the 23 missing Wikimedia references and remove the two stale keys.
 - Validate the supplemental foreign-award candidates.
 - Build medal suspension drapes from verified ribbon recipes and medal blanks.
 - Fold the finished ribbon set and builder into the memorial / Shadowbox repo.
