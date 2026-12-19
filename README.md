@@ -19,6 +19,20 @@ Pipeline for turning MIL-DTL-11589 slash sheets and source SVGs into a coherent 
 
 Each folder has its own README with the how-to for that step.
 
+## Recipe QC
+
+The root `index.html` reviews the document-keyed source registry and extracted
+PDF recipe drafts. Serve the repository over HTTP so it can load the local JSON
+files:
+
+```sh
+python3 -m http.server 8000
+```
+
+Open `http://localhost:8000/`. QC ratings and pattern tags are saved in the
+browser; use **Export QC** to back up or transfer them. Previews use
+provisional palette colors and normalized stripe widths, not print dimensions.
+
 ## Visual Reference
 
 Haskins 2024 Illustrated Guide is the preferred check for geometry and color.
