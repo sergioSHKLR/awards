@@ -3,7 +3,7 @@
   "exported_at": "2026-12-20T00:07:07.778Z",
   "qcSeedVersion": 2,
   "source_registry_records": 127,
-  "canonical_awards": 120,
+  "canonical_awards": 123,
   "audit": {
     "award:DSM": {
       "geometry": "GOOD",
@@ -591,12 +591,6 @@
       "source": "GOOD",
       "colors": "GOOD"
     },
-    "award:NPMR": {
-      "geometry": "GOOD",
-      "colors": "GOOD",
-      "devices": "N/A",
-      "source": "GOOD"
-    },
     "award:FMFR": {
       "geometry": "BAD",
       "colors": "GOOD",
@@ -681,12 +675,6 @@
       "colors": "GOOD",
       "devices": "N/A"
     },
-    "award:NRMR": {
-      "geometry": "GOOD",
-      "colors": "GOOD",
-      "source": "GOOD",
-      "devices": "N/A"
-    },
     "award:MCCIR": {
       "geometry": "GOOD",
       "colors": "GOOD",
@@ -720,6 +708,18 @@
     "award:NPUC": {
       "geometry": "BAD",
       "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:NEPSR": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD"
+    },
+    "award:NERMR": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
       "devices": "N/A"
     }
   },
@@ -1111,16 +1111,6 @@
       "orientation": "vertical",
       "framed": false
     },
-    "NPMR": {
-      "symmetry": "symmetric",
-      "orientation": "vertical",
-      "framed": false
-    },
-    "NRMR": {
-      "symmetry": "symmetric",
-      "orientation": "vertical",
-      "framed": false
-    },
     "MCRCR": {
       "symmetry": "symmetric",
       "orientation": "vertical",
@@ -1325,6 +1315,16 @@
       "symmetry": "symmetric",
       "orientation": "vertical",
       "framed": false
+    },
+    "NEPSR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NERMR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
     }
   },
   "paletteOverrides": {},
@@ -1438,8 +1438,6 @@
     "NRSR": "MIL-DTL-11589/343",
     "NRTR": "MIL-DTL-11589/509",
     "NCGR": "MIL-DTL-11589/589",
-    "NPMR": "MIL-DTL-11589/104",
-    "NRMR": "MIL-DTL-11589/105",
     "MCRCR": "MIL-DTL-11589/395",
     "MCDISR": "MIL-DTL-11589/498",
     "MCSGR": "MIL-DTL-11589/499",
@@ -1448,7 +1446,9 @@
     "CGASM": "MIL-DTL-11589/232",
     "CGSOSR": "MIL-DTL-11589/330",
     "CGRDR": "MIL-DTL-11589/300",
-    "CGRSR": "MIL-DTL-11589/474"
+    "CGRSR": "MIL-DTL-11589/474",
+    "NEPSR": "MIL-DTL-11589/104",
+    "NERMR": "MIL-DTL-11589/105"
   },
   "ribbonGroups": [
     {
@@ -1537,6 +1537,13 @@
       ]
     },
     {
+      "heading": "\"E\" Ribbon",
+      "awards": [
+        "NE",
+        "CGE"
+      ]
+    },
+    {
       "heading": "Occupation",
       "awards": [
         "AOM",
@@ -1580,7 +1587,8 @@
       "heading": "Training",
       "awards": [
         "AFTR",
-        "NRTR"
+        "NRTR",
+        "ARCOTR"
       ]
     },
     {
@@ -1594,8 +1602,8 @@
       "heading": "Marksmanship",
       "awards": [
         "AFSAMR",
-        "NPMR",
-        "NRMR"
+        "NEPSR",
+        "NERMR"
       ]
     },
     {

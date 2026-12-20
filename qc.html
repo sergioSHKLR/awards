@@ -484,10 +484,16 @@ const ASSIGNED_SHEETS = [
   ["ARCAM", "MIL-DTL-11589/196"],
   ["AFNCOA", "MIL-DTL-11589/109"],
   ["NRTR", "MIL-DTL-11589/509"],
-  ["NRMR", "MIL-DTL-11589/105"],
+  ["NERMR", "MIL-DTL-11589/105"],
   ["MCCIR", "MIL-DTL-11589/658"]
 ];
 const ASSIGNED_SHEET_REVISION = 4;
+// Move expert-ribbon QC keys from the old marksmanship abbreviations to the chart names.
+const EXPERT_RIBBON_RENAMES = [
+  ["NPMR", "NEPSR"],
+  ["NRMR", "NERMR"]
+];
+const EXPERT_RIBBON_RENAME_REVISION = 1;
 const LEGACY_STORAGE_KEY = "awards-pdf-recipe-qc-v1";
 const THEME_STORAGE_KEY = "awards-ribbon-qc-theme-v1";
 const AUDIT_FIELDS = ["source", "geometry", "colors", "devices"];
@@ -561,6 +567,7 @@ let qcSeedVersion = 0;
 let unpairRevision = 0;
 let cgmSheetRevision = 0;
 let assignedSheetsRevision = 0;
+let expertRibbonRenameRevision = 0;
 let savedQcStateInvalid = false;
 
 function escapeHtml(value) {
@@ -686,7 +693,8 @@ function validateSavedPayload(saved) {
     qcSeedVersion: Number.isInteger(saved.qcSeedVersion) ? saved.qcSeedVersion : 0,
     unpairRevision: Number.isInteger(saved.unpairRevision) ? saved.unpairRevision : 0,
     cgmSheetRevision: Number.isInteger(saved.cgmSheetRevision) ? saved.cgmSheetRevision : 0,
-    assignedSheetsRevision: Number.isInteger(saved.assignedSheetsRevision) ? saved.assignedSheetsRevision : 0
+    assignedSheetsRevision: Number.isInteger(saved.assignedSheetsRevision) ? saved.assignedSheetsRevision : 0,
+    expertRibbonRenameRevision: Number.isInteger(saved.expertRibbonRenameRevision) ? saved.expertRibbonRenameRevision : 0
   };
 }
 
@@ -694,6 +702,37 @@ function applyCoastGuardMedalSheet() {
   if (cgmSheetRevision >= CGM_SHEET_REVISION) return false;
   cgmSheetRevision = CGM_SHEET_REVISION;
   return false;
+}
+
+function moveQcAbbrKey(collection, oldAbbr, newAbbr) {
+  if (!collection || typeof collection !== "object" || !(oldAbbr in collection)) return false;
+  if (!(newAbbr in collection)) collection[newAbbr] = collection[oldAbbr];
+  delete collection[oldAbbr];
+  return true;
+}
+
+function applyExpertRibbonRename() {
+  if (expertRibbonRenameRevision >= EXPERT_RIBBON_RENAME_REVISION) return [];
+  const moved = [];
+  for (const [oldAbbr, newAbbr] of EXPERT_RIBBON_RENAMES) {
+    let changed = false;
+    changed = moveQcAbbrKey(state.mappings, oldAbbr, newAbbr) || changed;
+    changed = moveQcAbbrKey(state.patterns, oldAbbr, newAbbr) || changed;
+    changed = moveQcAbbrKey(state.patternReviewed, oldAbbr, newAbbr) || changed;
+    changed = moveQcAbbrKey(state.ribbonClassifications, oldAbbr, newAbbr) || changed;
+    changed = moveQcAbbrKey(state.paletteOverrides, oldAbbr, newAbbr) || changed;
+    changed = moveQcAbbrKey(state.previewVariant, oldAbbr, newAbbr) || changed;
+    const oldAudit = `award:${oldAbbr}`;
+    const newAudit = `award:${newAbbr}`;
+    if (oldAudit in state.audit) {
+      if (!(newAudit in state.audit)) state.audit[newAudit] = state.audit[oldAudit];
+      delete state.audit[oldAudit];
+      changed = true;
+    }
+    if (changed) moved.push(`${oldAbbr} to ${newAbbr}`);
+  }
+  expertRibbonRenameRevision = EXPERT_RIBBON_RENAME_REVISION;
+  return moved;
 }
 
 function applyAssignedSheets() {
@@ -852,6 +891,7 @@ function loadSavedState() {
     unpairRevision = saved.unpairRevision;
     cgmSheetRevision = saved.cgmSheetRevision;
     assignedSheetsRevision = saved.assignedSheetsRevision;
+    expertRibbonRenameRevision = saved.expertRibbonRenameRevision;
     if (loadedKey === LEGACY_STORAGE_KEY) {
       showNotice("Loaded earlier QC ratings and pattern tags. MIL-STD confirmation and ribbon class inputs are now available.", "warning");
     }
@@ -870,6 +910,7 @@ function saveState(message = "QC changes saved in this browser.") {
       unpairRevision,
       cgmSheetRevision,
       assignedSheetsRevision,
+      expertRibbonRenameRevision,
       audit: state.audit,
       patterns: state.patterns,
       patternReviewed: state.patternReviewed,
@@ -2516,6 +2557,7 @@ async function loadData() {
       unpairRevision = UNPAIR_REVISION;
       cgmSheetRevision = CGM_SHEET_REVISION;
       assignedSheetsRevision = ASSIGNED_SHEET_REVISION;
+      expertRibbonRenameRevision = EXPERT_RIBBON_RENAME_REVISION;
       const conflictNotice = seed.mappingConflicts.length
         ? ` Duplicate assignments were removed: ${seed.mappingConflicts.map(({ abbr, documentId, kept }) => `${abbr} was unlinked from ${documentId}, kept by ${kept}`).join("; ")}.`
         : "";
@@ -2524,6 +2566,7 @@ async function loadData() {
       showNotice(`Bundled QC review was not loaded: ${error.message}. The existing QC state was left unchanged.`, "error");
     }
   }
+  const renamedExpertRibbons = applyExpertRibbonRename();
   for (const [abbr, id] of Object.entries(state.mappings)) {
     if (!awards.some(award => award.abbr === abbr) || !documents.some(doc => doc.document_id === id)) {
       delete state.mappings[abbr];
@@ -2558,6 +2601,9 @@ async function loadData() {
     if (assignedSheetUpdate.retired.length) parts.push(`Removed ${assignedSheetUpdate.retired.join(", ")}`);
     if (assignedSheetUpdate.linked.length) parts.push(`Linked slash sheets: ${assignedSheetUpdate.linked.join("; ")}`);
     saveState(parts.length ? `${parts.join(". ")}.` : "Updated the saved award list.");
+  }
+  if (renamedExpertRibbons.length) {
+    saveState(`Renamed expert ribbon QC keys: ${renamedExpertRibbons.join("; ")}.`);
   }
   buildPaletteUsage();
   populateBranchFilter();

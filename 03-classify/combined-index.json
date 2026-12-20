@@ -366,6 +366,20 @@
       "branch": "uscg"
     },
     {
+      "abbr": "NE",
+      "name": "Navy \"E\" Ribbon",
+      "type": "R",
+      "category": "Unit Awards",
+      "branch": "navy"
+    },
+    {
+      "abbr": "CGE",
+      "name": "Coast Guard \"E\" Ribbon",
+      "type": "R",
+      "category": "Unit Awards",
+      "branch": "uscg"
+    },
+    {
       "abbr": "ACAM",
       "name": "American Campaign Medal",
       "type": "M",
@@ -716,6 +730,13 @@
       "branch": "army"
     },
     {
+      "abbr": "ARCOTR",
+      "name": "Army Reserve Components Overseas Training Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "army"
+    },
+    {
       "abbr": "FMFR",
       "name": "Fleet Marine Force Ribbon",
       "type": "R",
@@ -765,15 +786,15 @@
       "branch": "navy"
     },
     {
-      "abbr": "NPMR",
-      "name": "Navy Pistol Marksmanship Ribbon",
+      "abbr": "NEPSR",
+      "name": "Navy Expert Pistol Shot Ribbon",
       "type": "RM",
       "category": "Marksmanship",
       "branch": "navy"
     },
     {
-      "abbr": "NRMR",
-      "name": "Navy Rifle Marksmanship Ribbon",
+      "abbr": "NERMR",
+      "name": "Navy Expert Rifleman Ribbon",
       "type": "RM",
       "category": "Marksmanship",
       "branch": "navy"
@@ -929,8 +950,6 @@
     "NRSR": "Navy_Recruiting_Service_Ribbon.svg",
     "NRTR": "Navy_Recruit_Training_Service_Ribbon.svg",
     "NCGR": "Navy_Ceremonial_Guard_Ribbon.svg",
-    "NPMR": "U.S._Navy_Pistol_Marksmanship_Ribbon.svg",
-    "NRMR": "U.S._Navy_Rifle_Marksmanship_Ribbon.svg",
     "MCRCR": "Marine_Corps_Recruiting_Ribbon.svg",
     "MCDISR": "Marine_Corps_Drill_Instructor_Ribbon.svg",
     "MCSGR": "Marine_Corps_Security_Guard_Ribbon.svg",
@@ -962,7 +981,12 @@
     "GWOTEM": "Global_War_on_Terrorism_Expeditionary_Medal_ribbon.svg",
     "GWOTSM": "Global_War_on_Terrorism_Service_Medal_ribbon.svg",
     "HSM": "Humanitarian_Service_Medal_ribbon.svg",
-    "AFRM": "Armed_Forces_Reserve_Medal_ribbon.svg"
+    "AFRM": "Armed_Forces_Reserve_Medal_ribbon.svg",
+    "NEPSR": "U.S._Navy_Pistol_Marksmanship_Ribbon.svg",
+    "NERMR": "U.S._Navy_Rifle_Marksmanship_Ribbon.svg",
+    "NE": "Navy_E_Ribbon.svg",
+    "CGE": "Coast_Guard_E_Ribbon.svg",
+    "ARCOTR": "Army_Reserve_Components_Overseas_Training_Ribbon.svg"
   },
   "classification_count": 125
 }
