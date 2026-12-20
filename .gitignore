@@ -1,6 +1,7 @@
 *.pdf
 *.svg
 !README.md
+!icons/*.svg
 __pycache__/
 *.pyc
 /10-final-ribbons/haskins-local-crops/
