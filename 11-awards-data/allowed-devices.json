@@ -1,0 +1,59 @@
+{
+  "purpose": "Devices a ribbon may carry. Anything not listed here stays off the drawing.",
+  "devices": [
+    {"id": "oak", "name": "Oak leaf cluster", "sizes": ["bronze", "silver"], "note": "A silver oak leaf cluster stands for five bronze oak leaf clusters."},
+    {"id": "v", "name": "V device"},
+    {"id": "gold-large-star", "name": "Gold star", "size": "5/16 inch"},
+    {"id": "bronze-small-star", "name": "Bronze star", "size": "3/16 inch", "note": "Campaign star and service star."},
+    {"id": "silver-small-star", "name": "Silver star", "size": "3/16 inch", "note": "Stands for five bronze 3/16 inch stars."},
+    {"id": "gold-frame", "name": "Gold frame"},
+    {"id": "battle-e", "name": "Battle E"},
+    {"id": "expert-e", "name": "Expert E"},
+    {"id": "sharpshooter-s", "name": "Sharpshooter S"},
+    {"id": "fmf", "name": "Fleet Marine Force Combat Operation Insignia"},
+    {"id": "arrowhead", "name": "Bronze arrowhead", "note": "Amphibious, airborne, helicopter, or glider assault landing."},
+    {"id": "clasp-germany", "name": "GERMANY clasp", "medal": "Army of Occupation Medal"},
+    {"id": "clasp-japan", "name": "JAPAN clasp", "medal": "Army of Occupation Medal"},
+    {"id": "rvn-1960", "name": "1960- bar", "medal": "Republic of Vietnam Campaign Medal"},
+    {"id": "m", "name": "M device", "medal": "Armed Forces Reserve Medal", "note": "Mobilization."},
+    {"id": "numeral", "name": "Numeral", "medal": "Armed Forces Reserve Medal", "note": "Mobilization count."},
+    {"id": "c", "name": "C device", "note": "Combat. Introduced 2017."},
+    {"id": "r", "name": "R device", "note": "Remote impact. Introduced 2017."}
+  ],
+  "by_era": [
+    {
+      "era": "WWII",
+      "cohort": "Late-war, born about 1926–1928",
+      "medals": ["Asiatic-Pacific Campaign Medal", "European-African-Middle Eastern Campaign Medal", "Army of Occupation Medal"],
+      "devices": ["bronze-small-star", "silver-small-star", "arrowhead", "clasp-germany", "clasp-japan"]
+    },
+    {
+      "era": "Korean War",
+      "years": "1950–1953",
+      "medals": ["Korean Service Medal"],
+      "devices": ["bronze-small-star", "silver-small-star", "arrowhead", "fmf"],
+      "note": "Campaign stars cover up to 10 campaigns. The arrowhead includes the Inchon landing. FMF is for Navy personnel attached to the Marine Corps."
+    },
+    {
+      "era": "Vietnam War",
+      "years": "1961–1975",
+      "medals": ["Vietnam Service Medal", "Republic of Vietnam Campaign Medal"],
+      "devices": ["bronze-small-star", "silver-small-star", "rvn-1960"],
+      "note": "17 designated campaigns on the Vietnam Service Medal. The 1960- bar is on the Republic of Vietnam Campaign Medal."
+    },
+    {
+      "era": "Gulf War",
+      "years": "1990–1991",
+      "medals": ["Southwest Asia Service Medal"],
+      "devices": ["bronze-small-star"],
+      "note": "Up to three campaigns: Defense of Saudi Arabia, Liberation and Defense of Kuwait, and the Cease-Fire."
+    },
+    {
+      "era": "Post-9/11",
+      "years": "2001–2021",
+      "medals": ["Afghanistan Campaign Medal", "Iraq Campaign Medal", "Armed Forces Reserve Medal"],
+      "devices": ["bronze-small-star", "silver-small-star", "m", "numeral", "c", "r"],
+      "note": "M and numerals are the Reserve and Guard mobilization marks. C and R were introduced in 2017."
+    }
+  ]
+}

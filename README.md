@@ -8,6 +8,8 @@ The current QC preview includes regular and miniature ribbon bars only.
 Neck ribbons, medal suspension drapes, and medal-blank geometry are outside
 this stage.
 
+Ribbon-bar review was accepted on 2026-12-20.
+
 ## Intentions
 
 - Prefer recipes over static SVGs. One palette of cable-to-hex values plus a stripe array builds every ribbon. Static SVGs from Wikimedia are inconsistent (different authors, different software, different patterns) and are used only as reference.
@@ -168,7 +170,8 @@ CoPilot, Grok, and Gemini assisted with the pipeline, the recipe extraction, the
 
 ## Future
 
+- Ribbon-bar review accepted 2026-12-20.
 - Visually verify Haskins page candidates against the source-to-award mappings.
 - Validate the supplemental foreign-award candidates.
-- Build medal suspension drapes from verified ribbon recipes and medal blanks.
+- Build medal suspension drapes from verified ribbon recipes and medal blanks. Keep the six blank shapes separate from the recipes. Leave crosses, stars, the Purple Heart, and the Medal of Honor neck suspension as explicit exceptions.
 - Fold the finished ribbon set and builder into the memorial / Shadowbox repo.
