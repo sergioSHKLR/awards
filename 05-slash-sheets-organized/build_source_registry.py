@@ -3,6 +3,7 @@
 
 import argparse
 import hashlib
+import html
 import json
 import re
 import shutil
@@ -26,7 +27,12 @@ SUPERSEDING_RE = re.compile(
     r"(?P<number>\d+)\s*(?P<revision>[A-Z])?\b",
     re.IGNORECASE,
 )
-TITLE_RE = re.compile(r"\bRIBBON\s*,\s*(?P<title>.+?)\s*$", re.IGNORECASE)
+TITLE_RE = re.compile(r"\bRIBBON\s*,?\s*(?P<title>.+?)\s*$", re.IGNORECASE)
+BBOX_WORD_RE = re.compile(
+    r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="[\d.]+">(.*?)</word>',
+    re.DOTALL,
+)
+BBOX_PAGE_RE = re.compile(r"<page\b[^>]*>(.*?)</page>", re.DOTALL)
 
 
 class RegistryError(Exception):
@@ -79,12 +85,12 @@ def extract_metadata(text: str, source_pdf: str) -> dict:
     }
 
 
-def extract_pdf_text(pdf_path: Path) -> str:
+def run_pdftotext(pdf_path: Path, extra_args: list[str]) -> str:
     if not shutil.which("pdftotext"):
         raise RegistryError("pdftotext is required; install Poppler to index source PDFs")
 
     result = subprocess.run(
-        ["pdftotext", "-layout", "-enc", "UTF-8", str(pdf_path), "-"],
+        ["pdftotext", *extra_args, str(pdf_path), "-"],
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -94,6 +100,70 @@ def extract_pdf_text(pdf_path: Path) -> str:
         detail = result.stderr.strip() or f"pdftotext exited with status {result.returncode}"
         raise RegistryError(f"{pdf_path.name}: {detail}")
     return result.stdout
+
+
+def should_join_tracked(left: str, right: str, gap: float) -> bool:
+    """Join glyphs that Word drew as separate positioned runs.
+
+    Real word spaces on these sheets are wider than the tracking gaps inside
+    a word. Digit pieces such as "671" and "22" sit slightly farther apart
+    than letters, and a short fragment may finish a longer piece ("PERSEDI"
+    plus "N"). UNIT must not swallow the next word.
+    """
+    if gap <= 3.2:
+        return True
+    if re.fullmatch(r"[\d./-]+", left) and re.fullmatch(r"[\d./-]+", right) and gap <= 4.2:
+        return True
+    if gap <= 3.6 and re.fullmatch(r"[A-Za-z]{1,12}", left) and re.fullmatch(r"[A-Za-z]{1,2}", right):
+        return True
+    return False
+
+
+def reflow_tracked_words(words: list[tuple[float, float, float, str]]) -> str:
+    lines: list[tuple[float, list[tuple[float, float, str]]]] = []
+    for x0, y0, x1, text in sorted(words, key=lambda item: (item[1], item[0])):
+        if lines and abs(y0 - lines[-1][0]) <= 0.8:
+            lines[-1][1].append((x0, x1, text))
+        else:
+            lines.append((y0, [(x0, x1, text)]))
+    rendered = []
+    for _, tokens in lines:
+        tokens.sort()
+        parts = [tokens[0][2]]
+        previous_end = tokens[0][1]
+        for x0, x1, text in tokens[1:]:
+            if should_join_tracked(parts[-1], text, x0 - previous_end):
+                parts[-1] += text
+            else:
+                parts.append(text)
+            previous_end = x1
+        rendered.append(" ".join(parts))
+    return "\n".join(rendered)
+
+
+def reflow_tracked_pdf(pdf_path: Path) -> str:
+    """Rebuild words when a sheet stores each glyph in its own text run."""
+    markup = run_pdftotext(pdf_path, ["-bbox", "-enc", "UTF-8"])
+    pages = []
+    for page in BBOX_PAGE_RE.findall(markup):
+        words = []
+        for x0, y0, x1, raw in BBOX_WORD_RE.findall(page):
+            text = html.unescape(raw).strip()
+            if text:
+                words.append((float(x0), float(y0), float(x1), text))
+        if words:
+            pages.append(reflow_tracked_words(words))
+    return "\f".join(pages)
+
+
+def extract_pdf_text(pdf_path: Path) -> str:
+    text = run_pdftotext(pdf_path, ["-layout", "-enc", "UTF-8"])
+    if DESIGNATION_RE.search(text):
+        return text
+    reflowed = reflow_tracked_pdf(pdf_path)
+    if DESIGNATION_RE.search(reflowed):
+        return reflowed
+    return text
 
 
 def sha256_file(path: Path) -> str:

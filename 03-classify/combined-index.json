@@ -121,13 +121,6 @@
       "branch": "uscg"
     },
     {
-      "abbr": "CGM (98-01)",
-      "name": "Coast Guard Medal (1998\u20132001)",
-      "type": "M",
-      "category": "Personal Decorations",
-      "branch": "uscg"
-    },
-    {
       "abbr": "BSM",
       "name": "Bronze Star Medal",
       "type": "M",
@@ -653,13 +646,6 @@
       "branch": "afsf"
     },
     {
-      "abbr": "AFOR",
-      "name": "Air Force Overseas Ribbon (Short/Long)",
-      "type": "R",
-      "category": "Sea / Overseas / Training",
-      "branch": "afsf"
-    },
-    {
       "abbr": "AFOSR",
       "name": "Air Force Overseas Ribbon - Long Tour",
       "type": "R",
@@ -861,13 +847,12 @@
     "DSM": "U.S._Army_Distinguished_Service_Medal_ribbon.svg",
     "NDSM": "Navy_Distinguished_Service_Medal_ribbon.svg",
     "CGDSM": "Coast_Guard_Distinguished_Service_Medal_ribbon.svg",
-    "DSSM": "Defense_Distinguished_Service_Medal_ribbon.svg",
+    "DSSM": "Defense_Superior_Service_Medal_ribbon.svg",
     "DFC": "Distinguished_Flying_Cross_ribbon.svg",
     "AmnM": "Airman%27s_Medal_ribbon.svg",
     "SM": "Soldier%27s_Medal_ribbon.svg",
     "NMCM": "Navy_and_Marine_Corps_Medal_ribbon.svg",
     "CGM": "Coast_Guard_Medal_ribbon.svg",
-    "CGM (98-01)": "Coast_Guard_Medal_ribbon.svg",
     "DMSM": "Defense_Meritorious_Service_Medal_ribbon.svg",
     "AM": "Air_Medal_ribbon.svg",
     "AAM (AF)": "Aerial_Achievement_Medal_ribbon.svg",
@@ -879,7 +864,6 @@
     "AAM": "Army_Achievement_Medal_ribbon.svg",
     "CGAM": "Coast_Guard_Achievement_Medal_ribbon.svg",
     "AFCA": "Air_Force_Combat_Action_Medal_ribbon.svg",
-    "CAB": "Combat_Action_Badge_ribbon.svg",
     "CGCA": "Coast_Guard_Combat_Action_Ribbon.svg",
     "GLSM": "Gold_Lifesaving_Medal_ribbon.svg",
     "SLSM": "Silver_Lifesaving_Medal_ribbon.svg",
@@ -895,7 +879,6 @@
     "AFOCA": "Air_Force_Outstanding_Unit_Award_ribbon.svg",
     "CGUC": "Coast_Guard_Unit_Commendation_ribbon.svg",
     "CGBUC": "Coast_Guard_Bicentennial_Unit_Commendation_ribbon.svg",
-    "CGE": "Coast_Guard_E_Ribbon.svg",
     "ACAM": "American_Campaign_Medal_ribbon.svg",
     "APCAM": "Asiatic-Pacific_Campaign_Medal_ribbon.svg",
     "EAMECAM": "European-African-Middle_Eastern_Campaign_Medal_ribbon.svg",
@@ -929,7 +912,6 @@
     "AFRMSM": "Air_Reserve_Forces_Meritorious_Service_Medal_ribbon.svg",
     "AFLSA": "Air_Force_Longevity_Service_Award_ribbon.svg",
     "AFTR": "Air_Force_Training_Ribbon.svg",
-    "AFOR": "Air_Force_Overseas_Ribbon_Short_Tour.svg",
     "AFOSR": "Air_Force_Overseas_Ribbon_Long_Tour.svg",
     "AFOSR-ST": "Air_Force_Overseas_Ribbon_Short_Tour.svg",
     "AFESR": "Air_Force_Expeditionary_Service_Ribbon.svg",
@@ -957,7 +939,30 @@
     "CGASM": "Coast_Guard_Arctic_Service_Medal_ribbon.svg",
     "CGSOSR": "U.S._Coast_Guard_Special_Operations_Service_Ribbon.svg",
     "CGRDR": "Restricted_Duty_Ribbon.svg",
-    "CGRSR": "Coast_Guard_Recruiting_Service_Ribbon.svg"
+    "CGRSR": "Coast_Guard_Recruiting_Service_Ribbon.svg",
+    "MOH": "Medal_of_Honor_ribbon.svg",
+    "AFC": "Air_Force_Cross_ribbon.svg",
+    "NC": "Navy_Cross_ribbon.svg",
+    "DSC": "Distinguished_Service_Cross_ribbon.svg",
+    "DDSM": "Defense_Distinguished_Service_Medal_ribbon.svg",
+    "SS": "Silver_Star_Medal_ribbon.svg",
+    "LOM": "Legion_of_Merit_ribbon.svg",
+    "BSM": "Bronze_Star_Medal_ribbon.svg",
+    "PH": "Purple_Heart_ribbon.svg",
+    "MSM": "Meritorious_Service_Medal_ribbon.svg",
+    "JSCM": "Joint_Service_Commendation_Medal_ribbon.svg",
+    "NCM": "Navy_and_Marine_Corps_Commendation_Medal_ribbon.svg",
+    "NAM": "Navy_and_Marine_Corps_Achievement_Medal_ribbon.svg",
+    "CAR": "Combat_Action_Ribbon.svg",
+    "NPUC": "United_States_Navy_Presidential_Unit_Citation_ribbon.svg",
+    "MUC (N)": "Navy_Meritorious_Unit_Commendation_ribbon.svg",
+    "NDSM-Def": "National_Defense_Service_Medal_ribbon.svg",
+    "ACM": "Afghanistan_Campaign_Medal_ribbon.svg",
+    "ICM": "Iraq_Campaign_Medal_ribbon.svg",
+    "GWOTEM": "Global_War_on_Terrorism_Expeditionary_Medal_ribbon.svg",
+    "GWOTSM": "Global_War_on_Terrorism_Service_Medal_ribbon.svg",
+    "HSM": "Humanitarian_Service_Medal_ribbon.svg",
+    "AFRM": "Armed_Forces_Reserve_Medal_ribbon.svg"
   },
   "classification_count": 125
 }

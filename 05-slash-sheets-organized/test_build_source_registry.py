@@ -1,6 +1,6 @@
 import unittest
 
-from build_source_registry import RegistryError, extract_metadata
+from build_source_registry import RegistryError, extract_metadata, reflow_tracked_words
 
 
 class ExtractMetadataTests(unittest.TestCase):
@@ -55,6 +55,47 @@ class ExtractMetadataTests(unittest.TestCase):
     def test_rejects_missing_title(self):
         with self.assertRaisesRegex(RegistryError, "no ribbon title"):
             extract_metadata("MIL-DTL-11589/2H", "bad.pdf")
+
+    def test_accepts_a_title_line_without_a_comma(self):
+        text = """
+            MIL-DTL-11589/125H
+            SUPERSEDING
+            MIL-DTL-11589/125G
+            RIBBON PRESIDENTIAL UNIT CITATION U.S. NAVY
+        """
+
+        record = extract_metadata(text, "Presidential Unit Citation U.S. Navy.pdf")
+
+        self.assertEqual(record["document_id"], "MIL-DTL-11589/125")
+        self.assertEqual(record["revision"], "H")
+        self.assertEqual(record["supersedes"], "MIL-DTL-11589/125G")
+        self.assertEqual(
+            record["official_title"],
+            "RIBBON, PRESIDENTIAL UNIT CITATION U.S. NAVY",
+        )
+
+    def test_reflow_joins_tracked_fragments_and_keeps_word_spaces(self):
+        words = [
+            (0.0, 10.0, 8.0, "RI"),
+            (10.5, 10.0, 30.0, "BBON"),
+            (38.9, 10.0, 70.0, "PRESI"),
+            (73.0, 10.0, 90.0, "DEN"),
+            (92.7, 10.0, 100.0, "TI"),
+            (102.0, 10.0, 112.0, "AL"),
+            (116.4, 10.0, 124.0, "UNIT"),
+            (127.8, 10.0, 140.0, "CI"),
+            (200.0, 40.0, 214.0, "671"),
+            (217.1, 40.0, 228.0, "22"),
+            (248.0, 40.0, 270.0, "Old"),
+            (274.8, 40.0, 296.0, "Gold"),
+        ]
+
+        text = reflow_tracked_words(words)
+
+        self.assertEqual(
+            text,
+            "RIBBON PRESIDENTIAL UNIT CI\n67122 Old Gold",
+        )
 
 
 if __name__ == "__main__":

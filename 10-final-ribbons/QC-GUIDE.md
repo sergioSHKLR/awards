@@ -14,17 +14,34 @@ A QC page must include all of these:
 3. Abbrev
 4. Branch
 5. Generated (recipe SVG)
-6. Geometry (G/B radio)
-7. Color (G/B radio)
+6. MIL-STD source confirmation or other-source selector
+7. Geometry, Color, and Devices (G/B controls)
 8. Haskins reference (open mapped guide page)
+9. Ribbon class (A symmetry, B orientation, C framed)
+
+## Required Input Controls
+- A: choose Symmetric or Asymmetric with one radio selection.
+- B: choose Vertical, Horizontal, Diagonal, or Other with one radio selection.
+- C: use the Framed checkbox; unchecked means not framed.
+- Confirm the suggested MIL-DTL source with its checkbox, or choose another source in the dropdown.
+- The alternate-source dropdown lists only PDFs not linked to another award and displays its current available count.
+- Each source PDF and ribbon image may be linked to only one award. Local images are checked by file digest; duplicated assignments must be resolved rather than silently reused.
+- G and B QC ratings turn green and red when selected, and can be filtered from the toolbar.
+- Symmetry, orientation, frame status, and G/B ratings must each have toolbar filters.
+- Local reference images may fill missing Wikimedia previews. Accept PNG, JPEG, and WebP files named with the exact award abbreviation; keep them local and never imply they are Wikimedia files.
+- The cable palette provides browser-saved color candidates. Candidate edits update previews and QC export data only; they do not silently change the source palette or mark a color approved.
 
 ## Visual References
 - Haskins 2024 Illustrated Guide is the preferred visual reference.
 - Wikimedia SVGs are secondary.
 - Generated recipe SVGs must be shown side-by-side with the reference for geometry and color judgment.
-- The PDF is user-selected at runtime and remains local to the browser. Do not add the copyrighted guide or extracted artwork to the repository.
+- When local crops are loaded, the Haskins cell shows the full-size ribbon crop beside the generated preview.
+- The PDF may be loaded automatically from the git-ignored `haskins-local/guide.pdf`, or selected at runtime, and remains local to the browser. Do not add the copyrighted guide or extracted artwork to the repository.
+- With reuse permission, local-only full-size crops may be generated in the git-ignored `haskins-local-crops/` directory and load automatically when the server exposes directory indexes.
+- Local images named by exact award abbreviation in `missing-ribbon-images/` load automatically when directory indexes are available; manual folder pickers remain as fallback.
 - A Haskins page candidate follows the selected slash-sheet source. A suggested source mapping is not verified; confirm it before treating the page as the award's reference.
-- The `/1` general-specification source is intentionally excluded: the guide's `/1` heading identifies the U.S. Air Force Commendation Medal.
+- Slash sheet `/1` is the Air and Space Commendation Medal. The August 2024 guide still titles that page as the U.S. Air Force Commendation Medal.
+- This QC stage covers regular and miniature ribbon bars only. Neck ribbons and medal suspension drapes are out of scope.
 
 ## Pass Criteria
 - Precedence matches the original page order.
@@ -32,6 +49,8 @@ A QC page must include all of these:
 - Numbers remain stable under filter and sort.
 - Haskins page links (or a clear unresolved state) are wired; comparison requires the user-provided guide PDF.
 - Geometry and Color judgment controls are present.
+- Ribbon class and source confirmation use the specified fixed-choice controls.
+- G/B ratings are colored and filterable.
 - No truncated or garbled award names.
 
 ## Process

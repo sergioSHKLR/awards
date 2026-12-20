@@ -129,6 +129,10 @@ thead th { position: sticky; top: 0; z-index: 1; padding: 8px; color: var(--mute
 tbody td { padding: 9px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
 tbody tr:hover { background: var(--row-hover); }
 tbody tr:last-child td { border-bottom: 0; }
+.group-row td { padding: 11px 8px 6px; color: var(--ink); background: var(--panel-soft); border-bottom: 1px solid var(--border-strong); font-size: 13px; font-weight: 750; letter-spacing: .02em; }
+.group-row td::before { content: none; }
+tbody tr.group-row:hover { background: transparent; }
+tr.grouped td.branch { padding-left: 18px; }
 .precedence { width: 48px; color: var(--muted); font: 700 13px ui-monospace, SFMono-Regular, Consolas, monospace; text-align: center; }
 .award-name { min-width: 260px; max-width: 340px; font-weight: 680; }
 .award-name small { display: block; margin-top: 4px; color: var(--muted); font-weight: 450; }
@@ -141,7 +145,7 @@ tbody tr:last-child td { border-bottom: 0; }
 .status-pill.bad { color: var(--red); background: var(--red-soft); border-color: var(--bad-border); }
 .status-pill.warn { color: var(--amber); background: var(--amber-soft); border-color: var(--warn-border); }
 .mapping-tools { margin-top: 6px; }
-.mapping-tools summary, .recipe-details summary, .pattern-details summary { color: var(--blue); cursor: pointer; font-size: 11px; }
+.mapping-tools summary, .recipe-details summary { color: var(--blue); cursor: pointer; font-size: 11px; }
 .mapping-tools select { width: 100%; margin-top: 6px; font-size: 11px; }
 .suggestion { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 5px; color: var(--muted); font-size: 11px; }
 .preview-cell { width: 210px; }
@@ -154,7 +158,8 @@ tbody tr:last-child td { border-bottom: 0; }
 .reference-image { display: block; width: 115px; height: 38px; object-fit: contain; background: var(--panel-soft); border: 1px solid var(--border); }
 .reference-link { display: inline-block; font-size: 11px; }
 .ref-placeholder { display: inline-block; max-width: 130px; padding: 6px; color: var(--muted); background: var(--panel-soft); border: 1px dashed var(--border-strong); border-radius: 5px; font-size: 10px; text-align: left; }
-.ref-button { display: block; width: 130px; min-height: 46px; color: var(--muted); background: var(--panel-soft); border-style: dashed; font-size: 10px; text-align: left; }
+.ref-button { display: block; width: 132px; min-height: 46px; color: var(--muted); background: var(--panel-soft); border-style: dashed; font-size: 10px; text-align: left; }
+.ref-button .reference-image { width: 100%; height: 36px; margin-bottom: 4px; }
 .ref-button small { display: block; margin-top: 3px; color: var(--subtle); font-size: 9px; }
 .haskins-load-status { color: var(--muted); font-size: 10px; }
 .audit-cell { width: 120px; }
@@ -166,13 +171,17 @@ tbody tr:last-child td { border-bottom: 0; }
 .audit-button.selected.na { color: var(--muted); background: var(--na-bg); }
 .audit-button:disabled { cursor: not-allowed; opacity: .48; }
 .audit-hint { display: block; margin-top: 4px; color: var(--subtle); font-size: 10px; }
-.pattern-cell { min-width: 170px; }
-.pattern-details { max-width: 190px; }
-.pattern-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 6px; margin: 7px 0; }
-.pattern-options label { display: flex; align-items: flex-start; gap: 4px; color: var(--muted); font-size: 10px; line-height: 1.25; }
-.pattern-options input { flex: 0 0 auto; margin: 1px 0 0; accent-color: var(--blue); }
-.pattern-reviewed { display: flex; align-items: flex-start; gap: 5px; color: var(--muted); font-size: 10px; }
+.classification-cell { min-width: 190px; }
+.classification-group { margin: 0 0 7px; padding: 5px 6px; border: 1px solid var(--border); border-radius: 5px; }
+.classification-group legend { padding: 0 3px; color: var(--muted); font-size: 9px; font-weight: 700; }
+.classification-options { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.classification-options label, .classification-framed { display: inline-flex; align-items: center; gap: 3px; color: var(--muted); font-size: 10px; }
+.classification-options input, .classification-framed input { margin: 0; accent-color: var(--blue); }
+.source-confirm { display: flex; align-items: flex-start; gap: 5px; margin: 6px 0; color: var(--muted); font-size: 10px; }
+.source-confirm input { margin: 1px 0 0; accent-color: var(--green); }
+.source-confirm input:disabled { opacity: .48; }
 .recipe-details { margin-top: 7px; }
+.recipe-branch { font-weight: 700; letter-spacing: 0.04em; }
 .recipe-table { width: 100%; min-width: 650px; margin: 7px 0; font-size: 11px; }
 .recipe-table th { position: static; font-size: 9px; }
 .recipe-table th, .recipe-table td { padding: 5px 6px; }
@@ -187,7 +196,30 @@ tbody tr:last-child td { border-bottom: 0; }
 .palette-table { min-width: 930px; }
 .palette-name { min-width: 230px; }
 .palette-swatch { display: block; width: 80px; height: 40px; border: 1px solid #0004; border-radius: 3px; }
+.palette-editor { display: flex; align-items: center; gap: 5px; }
+.palette-editor input[type="color"] { width: 38px; height: 30px; padding: 2px; background: var(--panel); border: 1px solid var(--border-strong); border-radius: 5px; }
+.palette-reset { min-height: 28px; padding: 3px 6px; font-size: 10px; }
+.local-reference-status { max-width: 180px; color: var(--muted); font-size: 10px; }
 .palette-note { margin: 0 0 10px; padding: 10px 12px; color: var(--muted); background: var(--amber-soft); border: 1px solid var(--warn-border); border-radius: 7px; }
+.problem-block { margin: 14px 0; padding: 12px 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; }
+.problem-block.need { background: var(--red-soft); border-color: var(--red); }
+.problem-block h3 { margin: 0 0 6px; font-size: 16px; }
+.need-mark { color: var(--red); font-weight: 750; }
+.problem-lead { margin: 0; color: var(--muted); }
+.problem-list { margin: 8px 0 0; padding-left: 18px; }
+.problem-list li { margin: 4px 0; }
+.problem-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.problem-chip { min-height: 28px; padding: 3px 8px; font-size: 12px; }
+.swatch-group { margin: 16px 0; }
+.swatch-group h3 { margin: 0 0 8px; font-size: 16px; }
+.swatch-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.swatch-card { overflow: hidden; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; }
+.swatch-card.need { border-color: var(--red); }
+.swatch-card.differ { border-color: var(--warn-border); }
+.swatch-chip { height: 84px; border-bottom: 1px solid var(--border); }
+.swatch-card.need .swatch-chip { background-image: repeating-linear-gradient(135deg, transparent 0 7px, #0006 7px 9px); }
+.swatch-meta { display: grid; gap: 4px; padding: 8px 10px 10px; }
+.swatch-meta code { font-size: 13px; }
 .empty-row { padding: 24px; color: var(--muted); text-align: center; }
 .footnote { margin: 10px 0; color: var(--subtle); font-size: 11px; }
 .hidden { display: none !important; }
@@ -202,6 +234,7 @@ dialog::backdrop { background: var(--dialog-backdrop); }
 .haskins-comparison section { min-width: 0; }
 .haskins-comparison h3 { margin: 0 0 6px; font-size: 12px; }
 .haskins-pdf-frame { display: block; width: 100%; height: min(70vh, 780px); background: var(--panel-soft); border: 1px solid var(--border); }
+.haskins-crop-image { display: block; width: min(100%, 520px); height: auto; background: var(--panel); border: 1px solid var(--border); }
 .haskins-empty { display: grid; min-height: 180px; place-items: center; padding: 18px; color: var(--muted); background: var(--panel-soft); border: 1px dashed var(--border-strong); text-align: center; }
 .dialog-actions { display: flex; justify-content: flex-end; border-top: 1px solid var(--border); }
 .footer { padding: 12px 0 30px; color: var(--subtle); font-size: 11px; }
@@ -226,11 +259,14 @@ dialog::backdrop { background: var(--dialog-backdrop); }
   tbody td { display: block; width: auto !important; max-width: none; padding: 8px 10px; border-bottom: 1px solid var(--border); }
   tbody td::before { display: block; margin-bottom: 4px; color: var(--subtle); content: attr(data-label); font-size: 9px; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; }
   tbody td:last-child { border-bottom: 0; }
+  .group-row { margin-bottom: 0; background: transparent; border: 0; }
+  .group-row td { padding: 14px 2px 4px; background: transparent; border: 0; }
+  tr.grouped td.branch { padding-left: 16px; }
   .precedence { text-align: left; }
   .award-name { min-width: 0; }
   .source-cell { min-width: 0; }
-  .preview-cell, .reference-cell, .audit-cell, .pattern-cell { min-width: 0; }
-  .pattern-details { max-width: none; }
+  .preview-cell, .reference-cell, .audit-cell, .classification-cell { min-width: 0; }
+  .classification-group { max-width: none; }
   .empty-row::before { content: none; }
 }
 </style>
@@ -251,6 +287,7 @@ dialog::backdrop { background: var(--dialog-backdrop); }
     </div>
     <div class="metrics" id="metrics"></div>
     <nav class="tabbar" aria-label="QC sections" role="tablist">
+      <button class="tab" id="tab-problems" role="tab" aria-selected="false" aria-controls="panel-problems" data-panel="problems">Problems</button>
       <button class="tab" id="tab-awards" role="tab" aria-selected="true" aria-controls="panel-awards" data-panel="awards">Award order</button>
       <button class="tab" id="tab-documents" role="tab" aria-selected="false" aria-controls="panel-documents" data-panel="documents">Source PDFs</button>
       <button class="tab" id="tab-palette" role="tab" aria-selected="false" aria-controls="panel-palette" data-panel="palette">Cable palette</button>
@@ -258,6 +295,12 @@ dialog::backdrop { background: var(--dialog-backdrop); }
   </div>
 </header>
 
+<div class="toolbar hidden" id="toolbar-problems">
+  <div class="shell toolbar-inner">
+    <span class="need-mark">Red needs a sheet, a sample, or a color from you.</span>
+    <a href="#palette">Open the palette</a>
+  </div>
+</div>
 <div class="toolbar" id="toolbar-awards">
   <div class="shell toolbar-inner">
     <input id="award-search" type="search" placeholder="Search precedence, award, source ID, cable…" aria-label="Search awards">
@@ -265,15 +308,45 @@ dialog::backdrop { background: var(--dialog-backdrop); }
     <select id="award-filter" aria-label="Filter awards">
       <option value="all">All awards</option>
       <option value="unmapped">Source mapping not confirmed</option>
+      <option value="confirmed">MIL-STD source confirmed</option>
       <option value="parser">Parser needs review</option>
       <option value="pending">QC incomplete</option>
-      <option value="bad">Has a BAD rating</option>
+    </select>
+    <select id="symmetry-filter" aria-label="Filter by symmetry">
+      <option value="all">All symmetry</option>
+      <option value="symmetric">Symmetric</option>
+      <option value="asymmetric">Asymmetric</option>
+      <option value="unclassified">Symmetry not set</option>
+    </select>
+    <select id="orientation-filter" aria-label="Filter by stripe orientation">
+      <option value="all">All orientations</option>
+      <option value="vertical">Vertical</option>
+      <option value="horizontal">Horizontal</option>
+      <option value="diagonal">Diagonal</option>
+      <option value="other">Other</option>
+      <option value="unclassified">Orientation not set</option>
+    </select>
+    <select id="framed-filter" aria-label="Filter by framed status">
+      <option value="all">Framed: all</option>
+      <option value="framed">Framed</option>
+      <option value="not-framed">Not framed</option>
+    </select>
+    <select id="rating-filter" aria-label="Filter by G or B rating">
+      <option value="all">All G/B ratings</option>
+      <option value="GOOD">Has a G rating</option>
+      <option value="BAD">Has a B rating</option>
     </select>
     <label><input id="toggle-outline" type="checkbox" checked> Outline</label>
     <label><input id="toggle-fabric" type="checkbox" checked> Fabric texture</label>
     <button id="load-haskins" type="button">Load Haskins PDF</button>
     <input id="haskins-file" type="file" accept="application/pdf,.pdf" hidden>
     <span class="haskins-load-status" id="haskins-load-status" role="status" aria-live="polite">Guide not loaded · stays in this browser</span>
+    <button id="load-haskins-crops" type="button">Load Haskins crops</button>
+    <input id="haskins-crops-file" type="file" accept="image/png,.png" webkitdirectory multiple hidden>
+    <span class="haskins-load-status" id="haskins-crops-status" role="status" aria-live="polite">Local crops not loaded</span>
+    <button id="load-local-references" type="button">Load missing ribbon images</button>
+    <input id="local-references-file" type="file" accept="image/png,.png,image/jpeg,.jpg,.jpeg,image/webp,.webp" webkitdirectory multiple hidden>
+    <span class="local-reference-status" id="local-references-status" role="status" aria-live="polite">No local reference images loaded</span>
     <div class="toolbar-actions">
       <button class="primary" id="export-qc" type="button">Export QC</button>
       <button id="import-qc" type="button">Import QC</button>
@@ -285,7 +358,7 @@ dialog::backdrop { background: var(--dialog-backdrop); }
   <div class="shell toolbar-inner">
     <input id="document-search" type="search" placeholder="Search ID, title, filename, cable…" aria-label="Search source PDFs">
     <select id="document-filter" aria-label="Filter source PDFs">
-      <option value="all">All 125 source PDFs</option>
+      <option value="all">All 127 source PDFs</option>
       <option value="review">Parser needs review</option>
       <option value="unpreviewable">No safe ribbon preview</option>
       <option value="general">General specification</option>
@@ -297,19 +370,32 @@ dialog::backdrop { background: var(--dialog-backdrop); }
     <input id="palette-search" type="search" placeholder="Search cable number or color…" aria-label="Search cable palette">
     <select id="palette-filter" aria-label="Filter cable colors">
       <option value="all">All used ribbon cables</option>
-      <option value="unresolved">Unresolved / flagged</option>
+      <option value="need">Need a color</option>
+      <option value="samples">Both samples</option>
+      <option value="differ">Sources differ</option>
+      <option value="guess">Named guesses</option>
+      <option value="override">Local candidates</option>
     </select>
   </div>
 </div>
 
 <main class="shell">
   <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  <section id="panel-problems" class="hidden" role="tabpanel" aria-labelledby="tab-problems">
+    <div class="panel-heading">
+      <div>
+        <h2>Problems to resolve</h2>
+        <p>One list for a solid recipe on every ribbon. Red means the next move needs a document, a sample, or a color judgment from you.</p>
+      </div>
+    </div>
+    <div id="problems-body"></div>
+  </section>
   <section id="panel-awards" role="tabpanel" aria-labelledby="tab-awards">
-    <div class="notice warning">Preview colors remain provisional; 26 palette entries are flagged. Widths are proportional from the extracted recipes, not print dimensions. Only regular, miniature, and neck-ribbon variants are shown; streamer, guidon-streamer, non-ribbon, and unidentified variants are excluded from previews.</div>
+    <div class="notice warning">Preview colors remain provisional; 26 palette entries are flagged. Widths are proportional from the extracted recipes, not print dimensions. Only regular and miniature ribbon-bar variants are shown; neck ribbons, suspension drapes, streamers, guidon-streamers, non-ribbon, and unidentified variants are excluded from previews.</div>
     <div class="panel-heading">
       <div>
         <h2>Fixed-precedence award review</h2>
-        <p>The row number is the original order in <code>03-classify/combined-index.json</code> and never changes when filtering. A suggested PDF match is not a verified crosswalk: confirm it in the source control before rating source accuracy.</p>
+        <p>The row number is the original order in <code>03-classify/combined-index.json</code> and never changes when filtering. Branch versions of one ribbon sit under a shared heading, with the branch indented. A suggested PDF match is not a verified crosswalk: confirm it in the source control before rating source accuracy.</p>
       </div>
       <span class="subtle" id="award-count"></span>
     </div>
@@ -318,19 +404,19 @@ dialog::backdrop { background: var(--dialog-backdrop); }
         <thead><tr>
           <th>#</th><th>Long name / source link</th><th>Abbrev</th><th>Branch</th>
           <th>Generated ribbon</th><th>Haskins reference</th><th>Wikimedia reference</th>
-          <th>Source</th><th>Geometry</th><th>Color</th><th>Devices</th><th>Pattern</th>
+          <th>Source</th><th>Geometry</th><th>Color</th><th>Devices</th><th>Ribbon class</th>
         </tr></thead>
         <tbody id="awards-body"></tbody>
       </table>
     </div>
-    <p class="footnote">Haskins references are guide-page candidates keyed by the selected source's printed slash-sheet number. Suggested source links are unverified. Load your copy of the August 2024 guide above to compare pages; the PDF is read locally and is not included in this repository. The /1 general-specification collision is intentionally left unmapped. Wikimedia references are external and should be checked against the PDF.</p>
+    <p class="footnote">Haskins references are guide-page candidates keyed by the selected source's printed slash-sheet number. Suggested source links are unverified. Load your copy of the August 2024 guide above to compare pages; the PDF is read locally and is not included in this repository. Wikimedia references are external and should be checked against the PDF.</p>
   </section>
 
   <section id="panel-documents" class="hidden" role="tabpanel" aria-labelledby="tab-documents">
     <div class="panel-heading">
       <div>
         <h2>Canonical source registry and parser output</h2>
-        <p>All 125 current PDFs appear here, including the general specification. Identity is the MIL-DTL-11589 slash-sheet number, not the filename.</p>
+        <p>All 127 current PDFs appear here. Identity is the MIL-DTL-11589 slash-sheet number, not the filename. The code in front of each title is the branch named on that sheet.</p>
       </div>
       <span class="subtle" id="document-count"></span>
     </div>
@@ -346,17 +432,12 @@ dialog::backdrop { background: var(--dialog-backdrop); }
     <div class="panel-heading">
       <div>
         <h2>Provisional cable palette</h2>
-        <p>Values are display candidates only. Vote counts summarize extracted color-name strings; they are not visual evidence or color approval.</p>
+        <p>Both samples is the print color from a Wikimedia file and a Haskins crop on the same ribbon. Sources differ means those two samples disagree, or two cable names landed on one hex. Named guesses have no paired sample. Red cards have no color yet.</p>
       </div>
       <span class="subtle" id="palette-count"></span>
     </div>
-    <p class="palette-note">Haskins and Wikimedia evidence is not attached to individual cable numbers. Flagged placeholders are intentionally hatched in previews; no palette entry is treated as print-ready.</p>
-    <div class="table-frame">
-      <table class="palette-table">
-        <thead><tr><th>Cable</th><th>Draft swatch</th><th>Color name</th><th>Candidate</th><th>Recipe usage</th><th>Haskins evidence</th><th>Wikimedia evidence</th></tr></thead>
-        <tbody id="palette-body"></tbody>
-      </table>
-    </div>
+    <p class="palette-note">Red cards have no paired sample, and the hatch is still a placeholder. A picker stores a candidate in this browser only; it does not approve the cable.</p>
+    <div id="palette-board"></div>
   </section>
   <div class="footer">QC state is stored in this browser. Export regularly to back up or transfer review work. Serve this folder over HTTP; the page fetches local JSON files. Ribbon previews are not print exports.</div>
 </main>
@@ -378,10 +459,31 @@ dialog::backdrop { background: var(--dialog-backdrop); }
 "use strict";
 
 const STORAGE_KEY = "awards-ribbon-qc-v2";
+// Precedence rows whose automatic or seeded PDF link was rejected.
+const UNPAIRED_PRECEDENCE = new Set([]);
+const UNPAIR_REVISION = 1;
+const BAKED_QC_VERSION = 2;
+const CGM_SHEET_REVISION = 1;
+const RETIRED_AWARDS = ["CGM (98-01)"];
+// Slash sheets the reviewer assigned after the unpair pass. One sheet, one award.
+const ASSIGNED_SHEETS = [
+  ["AFCM", "MIL-DTL-11589/1"],
+  ["CGM", "MIL-DTL-11589/32"],
+  ["NPUC", "MIL-DTL-11589/125"],
+  ["AFRM", "MIL-DTL-11589/13"],
+  ["NRSSR", "MIL-DTL-11589/327"],
+  ["KDSM", "MIL-DTL-11589/585"],
+  ["ARCAM", "MIL-DTL-11589/196"],
+  ["AFNCOA", "MIL-DTL-11589/109"],
+  ["NRTR", "MIL-DTL-11589/509"],
+  ["NRMR", "MIL-DTL-11589/105"],
+  ["MCCIR", "MIL-DTL-11589/658"]
+];
+const ASSIGNED_SHEET_REVISION = 4;
 const LEGACY_STORAGE_KEY = "awards-pdf-recipe-qc-v1";
 const THEME_STORAGE_KEY = "awards-ribbon-qc-theme-v1";
 const AUDIT_FIELDS = ["source", "geometry", "colors", "devices"];
-const PATTERN_LABELS = {
+const LEGACY_PATTERN_LABELS = {
   vertical_stripes: "Vertical stripes",
   horizontal_stripes: "Horizontal stripes",
   diagonals: "Diagonals",
@@ -389,23 +491,45 @@ const PATTERN_LABELS = {
   asymmetric: "Asymmetric",
   other: "Other"
 };
-const RIBBON_VARIANTS = new Set(["regular", "miniature", "neck"]);
+const RIBBON_SYMMETRY = {
+  symmetric: "Symmetric",
+  asymmetric: "Asymmetric"
+};
+const RIBBON_ORIENTATION = {
+  vertical: "Vertical",
+  horizontal: "Horizontal",
+  diagonal: "Diagonal",
+  other: "Other"
+};
+const RIBBON_VARIANTS = new Set(["regular", "miniature"]);
 const DATA_PATHS = {
   registry: "05-slash-sheets-organized/source-registry.json",
   recipes: "06-recipes-draft/pdf-recipe-drafts.json",
   palette: "09-palette/palette-draft.json",
   index: "03-classify/combined-index.json",
-  haskins: "10-final-ribbons/haskins-page-map.json"
+  haskins: "10-final-ribbons/haskins-page-map.json",
+  qcSeed: "awards-ribbon-qc.json"
+};
+const LOCAL_ASSET_PATHS = {
+  haskinsPdf: "10-final-ribbons/haskins-local/guide.pdf",
+  haskinsCrops: "10-final-ribbons/haskins-local-crops/",
+  ribbonImages: "10-final-ribbons/missing-ribbon-images/"
 };
 const state = {
   audit: {},
   patterns: {},
   patternReviewed: {},
+  ribbonClassifications: {},
+  paletteOverrides: {},
   mappings: {},
   previewVariant: {},
   query: "",
   branch: "all",
   awardFilter: "all",
+  symmetryFilter: "all",
+  orientationFilter: "all",
+  framedFilter: "all",
+  ratingFilter: "all",
   documentQuery: "",
   documentFilter: "all",
   paletteQuery: "",
@@ -416,12 +540,20 @@ const state = {
 };
 let documents = [];
 let awards = [];
+let ribbonGroups = [];
 let palette = {};
 let wikimedia = {};
 let haskinsPageMap = {};
 let haskinsGuideUrl = null;
+let haskinsCropUrls = new Map();
+let localReferenceUrls = new Map();
 let suggestions = new Map();
 let colorsInUse = new Map();
+let qcSeedVersion = 0;
+let unpairRevision = 0;
+let cgmSheetRevision = 0;
+let assignedSheetsRevision = 0;
+let savedQcStateInvalid = false;
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -464,13 +596,68 @@ function loadTheme() {
 }
 
 async function fetchJson(path) {
-  const response = await fetch(path);
+  const response = await fetch(path, { cache: "no-store" });
   if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
   return response.json();
 }
 
+function migrateLegacyPatterns(patterns) {
+  const classifications = {};
+  const orientationMap = {
+    vertical_stripes: "vertical",
+    horizontal_stripes: "horizontal",
+    diagonals: "diagonal",
+    other: "other"
+  };
+  for (const [abbr, tags] of Object.entries(patterns)) {
+    if (!Array.isArray(tags)) continue;
+    const symmetry = Object.keys(RIBBON_SYMMETRY).filter(value => tags.includes(value));
+    const orientations = Object.entries(orientationMap)
+      .filter(([tag]) => tags.includes(tag))
+      .map(([, value]) => value);
+    if (symmetry.length || orientations.length) {
+      classifications[abbr] = {
+        symmetry: symmetry.length === 1 ? symmetry[0] : "",
+        orientation: orientations.length === 1 ? orientations[0] : "",
+        framed: false
+      };
+    }
+  }
+  return classifications;
+}
+
+function validateRibbonClassifications(classifications) {
+  if (!classifications || typeof classifications !== "object" || Array.isArray(classifications)) {
+    throw new Error("QC data has an invalid ribbon classification section.");
+  }
+  for (const [abbr, classification] of Object.entries(classifications)) {
+    if (
+      !classification ||
+      typeof classification !== "object" ||
+      !(classification.symmetry === "" || Object.hasOwn(RIBBON_SYMMETRY, classification.symmetry)) ||
+      !(classification.orientation === "" || Object.hasOwn(RIBBON_ORIENTATION, classification.orientation)) ||
+      typeof classification.framed !== "boolean"
+    ) {
+      throw new Error(`Invalid ribbon classification for ${abbr}.`);
+    }
+  }
+  return classifications;
+}
+
+function validatePaletteOverrides(overrides) {
+  if (!overrides || typeof overrides !== "object" || Array.isArray(overrides)) {
+    throw new Error("QC data has an invalid palette candidate section.");
+  }
+  for (const [cable, hex] of Object.entries(overrides)) {
+    if (!/^\d+$/.test(cable) || typeof hex !== "string" || !/^#[\da-f]{6}$/i.test(hex)) {
+      throw new Error(`Invalid palette candidate for cable ${cable}.`);
+    }
+  }
+  return overrides;
+}
+
 function validateSavedPayload(saved) {
-  if (!saved || ![1, 2].includes(saved.schema_version)) throw new Error("Unsupported QC data version.");
+  if (!saved || ![1, 2, 3, 4].includes(saved.schema_version)) throw new Error("Unsupported QC data version.");
   for (const field of ["audit", "patterns"]) {
     if (!saved[field] || typeof saved[field] !== "object" || Array.isArray(saved[field])) {
       throw new Error(`QC data has an invalid ${field} section.`);
@@ -483,8 +670,156 @@ function validateSavedPayload(saved) {
     audit: saved.audit,
     patterns: saved.patterns,
     patternReviewed: saved.patternReviewed && typeof saved.patternReviewed === "object" ? saved.patternReviewed : {},
-    mappings: saved.mappings && typeof saved.mappings === "object" ? saved.mappings : {}
+    ribbonClassifications: saved.ribbonClassifications === undefined
+      ? migrateLegacyPatterns(saved.patterns)
+      : validateRibbonClassifications(saved.ribbonClassifications),
+    paletteOverrides: saved.paletteOverrides === undefined ? {} : validatePaletteOverrides(saved.paletteOverrides),
+    mappings: saved.mappings && typeof saved.mappings === "object" ? saved.mappings : {},
+    qcSeedVersion: Number.isInteger(saved.qcSeedVersion) ? saved.qcSeedVersion : 0,
+    unpairRevision: Number.isInteger(saved.unpairRevision) ? saved.unpairRevision : 0,
+    cgmSheetRevision: Number.isInteger(saved.cgmSheetRevision) ? saved.cgmSheetRevision : 0,
+    assignedSheetsRevision: Number.isInteger(saved.assignedSheetsRevision) ? saved.assignedSheetsRevision : 0
   };
+}
+
+function applyCoastGuardMedalSheet() {
+  if (cgmSheetRevision >= CGM_SHEET_REVISION) return false;
+  cgmSheetRevision = CGM_SHEET_REVISION;
+  return false;
+}
+
+function applyAssignedSheets() {
+  if (assignedSheetsRevision >= ASSIGNED_SHEET_REVISION) return null;
+  const retired = [];
+  for (const abbr of RETIRED_AWARDS) {
+    const auditKey = `award:${abbr}`;
+    if (
+      abbr in state.mappings ||
+      auditKey in state.audit ||
+      abbr in state.patterns ||
+      abbr in state.patternReviewed ||
+      abbr in state.ribbonClassifications
+    ) retired.push(abbr);
+    delete state.mappings[abbr];
+    delete state.audit[auditKey];
+    delete state.patterns[abbr];
+    delete state.patternReviewed[abbr];
+    delete state.ribbonClassifications[abbr];
+  }
+  const linked = [];
+  for (const [abbr, documentId] of ASSIGNED_SHEETS) {
+    if (!documents.some(doc => doc.document_id === documentId)) continue;
+    const award = awards.find(item => item.abbr === abbr);
+    if (!award) continue;
+    const previous = state.mappings[abbr];
+    for (const [owner, current] of Object.entries(state.mappings)) {
+      if (current === documentId && owner !== abbr) delete state.mappings[owner];
+    }
+    state.mappings[abbr] = documentId;
+    if (previous !== documentId) linked.push(`#${award.precedence} ${abbr} to ${documentId}`);
+  }
+  assignedSheetsRevision = ASSIGNED_SHEET_REVISION;
+  return { linked, retired };
+}
+
+function isUnpairedAward(award) {
+  return UNPAIRED_PRECEDENCE.has(award.precedence);
+}
+
+function uniqueSourceMappings(mappings) {
+  const cleaned = {};
+  const owners = new Map();
+  const conflicts = [];
+  const orderedAbbrs = [
+    ...awards.map(award => award.abbr),
+    ...Object.keys(mappings).filter(abbr => !awards.some(award => award.abbr === abbr))
+  ];
+  for (const abbr of orderedAbbrs) {
+    const documentId = mappings[abbr];
+    if (!documentId) continue;
+    const owner = owners.get(documentId);
+    if (owner) {
+      conflicts.push({ abbr, documentId, kept: owner });
+      continue;
+    }
+    owners.set(documentId, abbr);
+    cleaned[abbr] = documentId;
+  }
+  return { mappings: cleaned, conflicts };
+}
+
+function uniqueImageMappings(imageMap, awardRows) {
+  const owners = new Map();
+  const mappings = {};
+  const conflicts = [];
+  const orderedAbbrs = [
+    ...awardRows.map(award => award.abbr),
+    ...Object.keys(imageMap).filter(abbr => !awardRows.some(award => award.abbr === abbr))
+  ];
+  for (const abbr of orderedAbbrs) {
+    const filename = imageMap[abbr];
+    if (!filename) continue;
+    let canonicalName = filename;
+    try { canonicalName = decodeURIComponent(filename); } catch { /* use the registry value as provided */ }
+    canonicalName = canonicalName.normalize("NFC").replace(/ /g, "_").toLowerCase();
+    const owner = owners.get(canonicalName);
+    if (owner) {
+      conflicts.push({ abbr, filename, kept: owner });
+      continue;
+    }
+    owners.set(canonicalName, abbr);
+    mappings[abbr] = filename;
+  }
+  return { mappings, conflicts };
+}
+
+function mergeQcSeed(seed) {
+  for (const [key, incoming] of Object.entries(seed.audit)) {
+    const current = state.audit[key];
+    if (!current || typeof current !== "object" || Array.isArray(current)) {
+      state.audit[key] = { ...incoming };
+      continue;
+    }
+    for (const [field, rating] of Object.entries(incoming)) {
+      if (!Object.hasOwn(current, field)) current[field] = rating;
+    }
+  }
+  for (const [abbr, values] of Object.entries(seed.patterns)) {
+    if (!Object.hasOwn(state.patterns, abbr)) state.patterns[abbr] = values;
+  }
+  for (const [abbr, reviewed] of Object.entries(seed.patternReviewed)) {
+    if (!Object.hasOwn(state.patternReviewed, abbr)) state.patternReviewed[abbr] = reviewed;
+  }
+  for (const [abbr, incoming] of Object.entries(seed.ribbonClassifications)) {
+    const current = state.ribbonClassifications[abbr];
+    state.ribbonClassifications[abbr] = current
+      ? {
+          ...incoming,
+          ...current,
+          symmetry: current.symmetry || incoming.symmetry,
+          orientation: current.orientation || incoming.orientation
+        }
+      : { ...incoming };
+  }
+  for (const [cable, hex] of Object.entries(seed.paletteOverrides)) {
+    if (!Object.hasOwn(state.paletteOverrides, cable)) state.paletteOverrides[cable] = hex;
+  }
+  const conflicts = [];
+  for (const [abbr, documentId] of Object.entries(seed.mappings)) {
+    if (awards.some(award => award.abbr === abbr && isUnpairedAward(award))) continue;
+    if (Object.hasOwn(state.mappings, abbr)) continue;
+    const owner = Object.entries(state.mappings).find(([, currentId]) => currentId === documentId);
+    if (owner) {
+      conflicts.push({ abbr, documentId, kept: owner[0] });
+      continue;
+    }
+    state.mappings[abbr] = documentId;
+  }
+  const unique = uniqueSourceMappings(state.mappings);
+  state.mappings = unique.mappings;
+  conflicts.push(...unique.conflicts);
+  qcSeedVersion = 1;
+  return conflicts;
 }
 
 function loadSavedState() {
@@ -502,11 +837,18 @@ function loadSavedState() {
     state.audit = saved.audit;
     state.patterns = saved.patterns;
     state.patternReviewed = saved.patternReviewed;
+    state.ribbonClassifications = saved.ribbonClassifications;
+    state.paletteOverrides = saved.paletteOverrides;
     state.mappings = saved.mappings;
+    qcSeedVersion = saved.qcSeedVersion;
+    unpairRevision = saved.unpairRevision;
+    cgmSheetRevision = saved.cgmSheetRevision;
+    assignedSheetsRevision = saved.assignedSheetsRevision;
     if (loadedKey === LEGACY_STORAGE_KEY) {
-      showNotice("Loaded earlier QC ratings and pattern tags. New source mappings and pattern review marks are available.", "warning");
+      showNotice("Loaded earlier QC ratings and pattern tags. MIL-STD confirmation and ribbon class inputs are now available.", "warning");
     }
   } catch (error) {
+    savedQcStateInvalid = true;
     showNotice(`Saved QC data was not loaded: ${error.message}. The stored data was left unchanged.`, "error");
   }
 }
@@ -514,11 +856,17 @@ function loadSavedState() {
 function saveState(message = "QC changes saved in this browser.") {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      schema_version: 2,
+      schema_version: 4,
       saved_at: new Date().toISOString(),
+      qcSeedVersion,
+      unpairRevision,
+      cgmSheetRevision,
+      assignedSheetsRevision,
       audit: state.audit,
       patterns: state.patterns,
       patternReviewed: state.patternReviewed,
+      ribbonClassifications: state.ribbonClassifications,
+      paletteOverrides: state.paletteOverrides,
       mappings: state.mappings
     }));
     showNotice(message);
@@ -544,12 +892,123 @@ function visibleVariants(record) {
   );
 }
 
+const CABLE_ALIASES = { "16717": "67178" };
+
+function paletteCable(cable) {
+  const key = String(cable || "");
+  return CABLE_ALIASES[key] || key;
+}
+
+function paletteRecord(cable) {
+  const key = paletteCable(cable);
+  return key ? palette[key] || null : null;
+}
+
 function paletteEntry(cable) {
-  return cable ? palette[String(cable)] || null : null;
+  const key = String(cable || "");
+  const entry = paletteRecord(key);
+  return entry && state.paletteOverrides[key]
+    ? { ...entry, hex: state.paletteOverrides[key] }
+    : entry || null;
+}
+
+function stripePaint(row) {
+  const colorRecord = paletteEntry(row.cable_number);
+  const validColor = colorRecord && /^#[\da-f]{6}$/i.test(colorRecord.hex);
+  return {
+    fill: validColor ? colorRecord.hex : "#9aa4af",
+    unresolved: !validColor || colorRecord.flagged
+  };
+}
+
+function buildDiagonalRibbonSvg(record, section) {
+  const layout = section.stripe_layout;
+  const stripes = section.rows.filter(row => row.type === "stripe" && parseWidth(row.width_raw) > 0);
+  const band = stripes.find(row => String(row.cable_number) === String(layout.band_cable));
+  const field = stripes.find(row => row !== band);
+  if (!band || !field) return "";
+  const bar = String(section.variant).toLowerCase() === "miniature" ? 11 / 16 : 11 / 8;
+  const pxPerInch = 1024 / bar;
+  const angle = Number(layout.angle_degrees) * Math.PI / 180;
+  const inset = parseWidth(layout.edge_inset_raw) * pxPerInch;
+  const bandWidth = parseWidth(band.width_raw) * pxPerInch;
+  const fieldWidth = parseWidth(field.width_raw) * pxPerInch;
+  const period = bandWidth + fieldWidth;
+  if (!Number.isFinite(angle) || !Number.isFinite(inset) || inset < 0 || inset * 2 >= 280 || !(period > 0)) return "";
+  const upperRight = String(layout.from || "").toLowerCase().includes("right");
+  const sin = Math.sin(angle);
+  const cos = Math.cos(angle);
+  const nx = upperRight ? sin : -sin;
+  const ny = cos;
+  if (Math.abs(nx) < 1e-6) return "";
+  const top = inset;
+  const bottom = 280 - inset;
+  const ts = [0, 1024].flatMap(x => [top, bottom].map(y => x * nx + y * ny));
+  const tMin = Math.min(...ts);
+  const tMax = Math.max(...ts);
+  const tCenter = 512 * nx + ((top + bottom) / 2) * ny;
+  const dx = upperRight ? -cos : cos;
+  const dy = sin;
+  const svgId = `r-${safeId(record.document_id)}-${safeId(section.variant)}`;
+  const fieldPaint = stripePaint(field);
+  const bandPaint = stripePaint(band);
+  const lines = [];
+  const k0 = Math.floor((tMin - tCenter) / period) - 1;
+  const k1 = Math.ceil((tMax - tCenter) / period) + 1;
+  for (let k = k0; k <= k1; k += 1) {
+    const t = tCenter + k * period;
+    const midY = (top + bottom) / 2;
+    const midX = (t - midY * ny) / nx;
+    lines.push(`<line x1="${(midX - dx * 1600).toFixed(2)}" y1="${(midY - dy * 1600).toFixed(2)}" x2="${(midX + dx * 1600).toFixed(2)}" y2="${(midY + dy * 1600).toFixed(2)}" stroke="${bandPaint.fill}" stroke-width="${bandWidth.toFixed(2)}"/>`);
+  }
+  const draftPattern = `<pattern id="draft-${svgId}" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" stroke="#000" stroke-opacity=".35" stroke-width="2"/></pattern>`;
+  const hatch = bandPaint.unresolved
+    ? lines.map(line => line.replace(`stroke="${bandPaint.fill}"`, `stroke="url(#draft-${svgId})"`)).join("")
+    : "";
+  const fieldHatch = fieldPaint.unresolved
+    ? `<rect width="1024" height="280" fill="url(#draft-${svgId})"/>`
+    : "";
+  const fabric = state.fabric
+    ? `<pattern id="fabric-${svgId}" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M0 2H8M0 6H8" stroke="#fff" stroke-opacity=".1"/><path d="M2 0V8M6 0V8" stroke="#000" stroke-opacity=".12"/></pattern><rect width="1024" height="280" fill="url(#fabric-${svgId})" pointer-events="none"/>`
+    : "";
+  const outline = state.outline
+    ? `<rect x="2" y="2" width="1020" height="276" fill="none" stroke="#000" stroke-width="4"/>`
+    : "";
+  const title = `${record.document_id} ${section.variant} diagonal ribbon preview`;
+  return `<svg viewBox="0 0 1024 280" role="img" aria-label="${escapeHtml(title)}"><defs>${draftPattern}<clipPath id="clip-${svgId}"><rect x="0" y="${top.toFixed(2)}" width="1024" height="${(bottom - top).toFixed(2)}"/></clipPath></defs><rect width="1024" height="280" fill="${fieldPaint.fill}"/>${fieldHatch}<g clip-path="url(#clip-${svgId})">${lines.join("")}${hatch}</g>${fabric}${outline}</svg>`;
+}
+
+function buildHorizontalRibbonSvg(record, section) {
+  const stripes = section.rows.filter(row => row.type === "stripe" && parseWidth(row.width_raw) > 0);
+  const total = stripes.reduce((sum, row) => sum + parseWidth(row.width_raw), 0);
+  if (!stripes.length || !Number.isFinite(total) || total <= 0) return "";
+  const svgId = `r-${safeId(record.document_id)}-${safeId(section.variant)}`;
+  let y = 0;
+  const stripeMarkup = stripes.map(row => {
+    const height = parseWidth(row.width_raw) / total * 280;
+    const paint = stripePaint(row);
+    const rect = `<rect x="0" y="${y.toFixed(2)}" width="1024" height="${(height + .25).toFixed(2)}" fill="${paint.fill}"/>`;
+    const hatch = paint.unresolved
+      ? `<rect x="0" y="${y.toFixed(2)}" width="1024" height="${(height + .25).toFixed(2)}" fill="url(#draft-${svgId})"/>`
+      : "";
+    y += height;
+    return rect + hatch;
+  }).join("");
+  const draftPattern = `<pattern id="draft-${svgId}" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" stroke="#000" stroke-opacity=".35" stroke-width="2"/></pattern>`;
+  const fabric = state.fabric
+    ? `<pattern id="fabric-${svgId}" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M0 2H8M0 6H8" stroke="#fff" stroke-opacity=".1"/><path d="M2 0V8M6 0V8" stroke="#000" stroke-opacity=".12"/></pattern><rect width="1024" height="280" fill="url(#fabric-${svgId})" pointer-events="none"/>`
+    : "";
+  const outline = state.outline
+    ? `<rect x="2" y="2" width="1020" height="276" fill="none" stroke="#000" stroke-width="4"/>`
+    : "";
+  const title = `${record.document_id} ${section.variant} horizontal ribbon preview`;
+  return `<svg viewBox="0 0 1024 280" role="img" aria-label="${escapeHtml(title)}"><defs>${draftPattern}</defs>${stripeMarkup}${fabric}${outline}</svg>`;
 }
 
 function buildRibbonSvg(record, section) {
   if (!section || section.measurement_type === "warp_ends") return "";
+  if (section.stripe_layout && section.stripe_layout.kind === "diagonal") return buildDiagonalRibbonSvg(record, section);
+  if (section.stripe_layout && section.stripe_layout.kind === "horizontal") return buildHorizontalRibbonSvg(record, section);
   const stripes = section.rows.filter(row => row.type === "stripe" && parseWidth(row.width_raw) > 0);
   const total = stripes.reduce((sum, row) => sum + parseWidth(row.width_raw), 0);
   if (!stripes.length || !Number.isFinite(total) || total <= 0) return "";
@@ -569,15 +1028,91 @@ function buildRibbonSvg(record, section) {
     x += width;
     return rect + hatch;
   }).join("");
+  const dots = ribbonSkipMarkup(stripes, total, svgId);
   const draftPattern = `<pattern id="draft-${svgId}" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" stroke="#000" stroke-opacity=".35" stroke-width="2"/></pattern>`;
   const fabric = state.fabric
     ? `<pattern id="fabric-${svgId}" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M0 2H8M0 6H8" stroke="#fff" stroke-opacity=".1"/><path d="M2 0V8M6 0V8" stroke="#000" stroke-opacity=".12"/></pattern><rect width="1024" height="280" fill="url(#fabric-${svgId})" pointer-events="none"/>`
     : "";
+  const stars = ribbonStarMarkup(section, total);
   const outline = state.outline
     ? `<rect x="2" y="2" width="1020" height="276" fill="none" stroke="#000" stroke-width="4"/>`
     : "";
   const title = `${record.document_id} ${section.variant} proportional ribbon preview`;
-  return `<svg viewBox="0 0 1024 280" role="img" aria-label="${escapeHtml(title)}"><defs>${draftPattern}</defs>${stripeMarkup}${fabric}${outline}</svg>`;
+  return `<svg viewBox="0 0 1024 280" role="img" aria-label="${escapeHtml(title)}"><defs>${draftPattern}</defs>${stripeMarkup}${dots}${fabric}${stars}${outline}</svg>`;
+}
+
+function ribbonSkipMarkup(stripes, total, svgId) {
+  let x = 0;
+  const marks = [];
+  stripes.forEach(row => {
+    const width = parseWidth(row.width_raw) / total * 1024;
+    const skip = row.skip_ends;
+    const columns = skip ? Number(skip.count) : 0;
+    const rows = skip ? Number(skip.bar_rows) : 0;
+    if (columns > 0 && rows > 0) {
+      const paint = stripePaint({ cable_number: skip.cable_number });
+      const columnGap = width / (columns + 1);
+      const rowGap = 280 / (rows + 1);
+      const dotWidth = Math.min(columnGap * 0.34, 28);
+      const dotHeight = Math.min(rowGap * 0.42, 36);
+      for (let column = 1; column <= columns; column += 1) {
+        for (let line = 1; line <= rows; line += 1) {
+          const cx = x + columnGap * column;
+          const cy = rowGap * line;
+          const mark = `<rect x="${(cx - dotWidth / 2).toFixed(2)}" y="${(cy - dotHeight / 2).toFixed(2)}" width="${dotWidth.toFixed(2)}" height="${dotHeight.toFixed(2)}" fill="${paint.fill}"/>`;
+          const hatch = paint.unresolved
+            ? `<rect x="${(cx - dotWidth / 2).toFixed(2)}" y="${(cy - dotHeight / 2).toFixed(2)}" width="${dotWidth.toFixed(2)}" height="${dotHeight.toFixed(2)}" fill="url(#draft-${svgId})"/>`
+            : "";
+          marks.push(mark + hatch);
+        }
+      }
+    }
+    x += width;
+  });
+  return marks.join("");
+}
+
+function starPoints(cx, cy, outerRadius) {
+  const innerRadius = outerRadius * 0.382;
+  const points = [];
+  for (let i = 0; i < 10; i += 1) {
+    const radius = i % 2 === 0 ? outerRadius : innerRadius;
+    const angle = -Math.PI / 2 + (i * Math.PI) / 5;
+    points.push(`${(cx + Math.cos(angle) * radius).toFixed(2)},${(cy + Math.sin(angle) * radius).toFixed(2)}`);
+  }
+  return points.join(" ");
+}
+
+function ribbonStarMarkup(section, total) {
+  if (!section || String(section.variant).toLowerCase() !== "regular") return "";
+  if (Math.abs(total - 11 / 8) > 0.02) return "";
+  const device = (section.rows || []).find(row =>
+    row.type === "device" &&
+    row.device_layout &&
+    row.device_layout.kind === "star" &&
+    row.device_layout.arrangement === "m" &&
+    Number(row.device_layout.count) === 5 &&
+    row.device_layout.point === "up" &&
+    !row.width_raw
+  );
+  if (!device) return "";
+  const bar = 11 / 8;
+  const radius = ((7 / 64) / 2 / bar) * 1024;
+  // 9/64" keeps the outer points off the edge. The other centers divide what remains.
+  const inset = 9 / 64;
+  const gap = (bar - 2 * inset) / 4;
+  const xs = [0, 1, 2, 3, 4].map(step => ((inset + gap * step) / bar) * 1024);
+  const ys = [0.58, 0.36, 0.5, 0.36, 0.58].map(fraction => fraction * 280);
+  const color = paletteEntry(device.cable_number || "67101");
+  const fill = color && /^#[\da-f]{6}$/i.test(color.hex) ? color.hex : "#ffffff";
+  return xs.map((x, index) => `<polygon points="${starPoints(x, ys[index], radius)}" fill="${fill}"/>`).join("");
+}
+
+function formatBranches(recipe) {
+  const codes = recipe && Array.isArray(recipe.branches)
+    ? recipe.branches.filter(code => typeof code === "string" && code)
+    : [];
+  return codes.length ? codes.join(" ") : "—";
 }
 
 function branchLabel(branch) {
@@ -611,6 +1146,7 @@ function branchFits(award, title) {
 }
 
 function sourceSuggestion(award) {
+  if (isUnpairedAward(award)) return [];
   const awardWords = normalizedWords(award.name);
   const scored = documents
     .filter(record => record.document_type !== "general_specification" && branchFits(award, record.official_title))
@@ -665,19 +1201,24 @@ function setAudit(award, field, rating) {
   state.audit[key][field] = rating;
 }
 
-function hasBadRating(award) {
-  return AUDIT_FIELDS.some(field => auditRating(award, field) === "BAD");
+function ribbonClassification(award) {
+  return state.ribbonClassifications[award.abbr] || null;
 }
 
-function patternTags(award) {
-  const values = state.patterns[award.abbr];
-  return new Set(Array.isArray(values) ? values : []);
+function isRibbonClassificationComplete(award) {
+  const classification = ribbonClassification(award);
+  return Boolean(
+    classification &&
+    classification.symmetry &&
+    classification.orientation &&
+    typeof classification.framed === "boolean"
+  );
 }
 
 function isAwardComplete(award) {
   return Boolean(isManualMapping(award)) &&
     AUDIT_FIELDS.every(field => ["GOOD", "BAD", "N/A"].includes(auditRating(award, field))) &&
-    Boolean(state.patternReviewed[award.abbr]);
+    isRibbonClassificationComplete(award);
 }
 
 function rowSearchText(award) {
@@ -686,6 +1227,7 @@ function rowSearchText(award) {
   const rows = recipe ? visibleVariants(record).flatMap(section => section.rows) : [];
   return [
     award.precedence, award.name, award.abbr, award.branch, branchLabel(award.branch),
+    formatBranches(recipe),
     record && record.document_id, record && record.official_title, record && record.source_pdf,
     ...rows.flatMap(row => [row.cable_number, row.color_name, row.function, row.source_text])
   ].join(" ").toLowerCase();
@@ -693,10 +1235,21 @@ function rowSearchText(award) {
 
 function passesAwardFilter(award) {
   const record = sourceForAward(award);
-  if (state.awardFilter === "unmapped") return !isManualMapping(award);
-  if (state.awardFilter === "parser") return Boolean(record && record.recipe.parse_status === "needs_review");
-  if (state.awardFilter === "pending") return !isAwardComplete(award);
-  if (state.awardFilter === "bad") return hasBadRating(award);
+  if (state.awardFilter === "unmapped" && isManualMapping(award)) return false;
+  if (state.awardFilter === "confirmed" && !isManualMapping(award)) return false;
+  if (state.awardFilter === "parser" && !(record && record.recipe.parse_status === "needs_review")) return false;
+  if (state.awardFilter === "pending" && isAwardComplete(award)) return false;
+  const classification = ribbonClassification(award);
+  if (state.symmetryFilter === "unclassified" && classification?.symmetry) return false;
+  if (state.symmetryFilter !== "all" && state.symmetryFilter !== "unclassified" &&
+      classification?.symmetry !== state.symmetryFilter) return false;
+  if (state.orientationFilter === "unclassified" && classification?.orientation) return false;
+  if (state.orientationFilter !== "all" && state.orientationFilter !== "unclassified" &&
+      classification?.orientation !== state.orientationFilter) return false;
+  if (state.framedFilter === "framed" && !classification?.framed) return false;
+  if (state.framedFilter === "not-framed" && classification?.framed) return false;
+  if (state.ratingFilter !== "all" &&
+      !AUDIT_FIELDS.some(field => auditRating(award, field) === state.ratingFilter)) return false;
   return true;
 }
 
@@ -732,15 +1285,22 @@ function wikimediaFile(award) {
 
 function renderReferenceCell(award) {
   const reference = wikimediaFile(award);
+  const localImageUrl = localReferenceUrls.get(award.abbr.toUpperCase());
   const source = sourceForAward(award);
   const page = source && haskinsPageMap[source.document_id];
   const mappingLabel = isManualMapping(award) ? "Confirmed source" : "Suggested source · verify";
+  const cropUrl = source ? (haskinsCropUrls.get(String(Number(source.slash_sheet_number))) || "") : "";
+  const cropThumb = cropUrl
+    ? `<img class="reference-image" src="${escapeHtml(cropUrl)}" alt="Haskins full-size ribbon for ${escapeHtml(award.name)}" loading="lazy">`
+    : "";
   const haskinsCell = page
-    ? `<button class="ref-button" type="button" data-haskins="${escapeHtml(award.abbr)}" aria-label="Compare ${escapeHtml(award.name)} with Haskins guide page ${page.page}">Open Haskins p. ${page.page}<small>${mappingLabel} · ${escapeHtml(source.document_id)}</small></button>`
+    ? `<button class="ref-button" type="button" data-haskins="${escapeHtml(award.abbr)}" aria-label="Compare ${escapeHtml(award.name)} with Haskins guide page ${page.page}">${cropThumb}Open Haskins p. ${page.page}<small>${mappingLabel} · ${escapeHtml(source.document_id)}</small></button>`
     : `<span class="ref-placeholder">No safe Haskins page candidate</span>`;
   const wikimediaCell = reference
-    ? `<a class="reference-link" href="${escapeHtml(reference.filePage)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(reference.file)}"><img class="reference-image" src="${escapeHtml(reference.image)}" alt="Wikimedia ribbon reference for ${escapeHtml(award.name)}" loading="lazy"><span>Open source file ↗</span></a><span class="subtle hidden" data-image-fallback>Preview unavailable</span>`
-    : `<span class="ref-placeholder">No Wikimedia file mapped</span>`;
+    ? `<a class="reference-link" data-reference-link href="${escapeHtml(reference.filePage)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(reference.file)}"><img class="reference-image" src="${escapeHtml(reference.image)}" data-local-fallback-src="${escapeHtml(localImageUrl || "")}" alt="Wikimedia ribbon reference for ${escapeHtml(award.name)}" loading="lazy"><span data-reference-caption>Open source file ↗</span></a><span class="subtle hidden" data-image-fallback>Preview unavailable</span>`
+    : localImageUrl
+      ? `<a class="reference-link" href="${escapeHtml(localImageUrl)}" target="_blank" rel="noopener noreferrer"><img class="reference-image" src="${escapeHtml(localImageUrl)}" alt="Local ribbon reference for ${escapeHtml(award.name)}" loading="lazy"><span>Local reference · not uploaded</span></a>`
+      : `<span class="ref-placeholder">No Wikimedia file mapped</span>`;
   return `<td class="reference-cell" data-label="Haskins reference">${haskinsCell}</td>
     <td class="reference-cell" data-label="Wikimedia reference">${wikimediaCell}</td>`;
 }
@@ -749,6 +1309,7 @@ function openHaskinsDialog(award) {
   const source = sourceForAward(award);
   const page = source && haskinsPageMap[source.document_id];
   if (!page) return;
+  const cropUrl = source && haskinsCropUrls.get(String(Number(source.slash_sheet_number)));
 
   const title = `${award.name} (${award.abbr}) · Haskins page ${page.page}`;
   document.getElementById("haskins-dialog-title").textContent = title;
@@ -763,16 +1324,21 @@ function openHaskinsDialog(award) {
     ? `<div class="ribbon-frame">${svg}</div><span class="preview-caption">${escapeHtml(variant.variant)} · proportional only · not print-ready</span>`
     : `<div class="preview-empty">No proportional recipe preview is available.</div>`;
 
-  document.getElementById("haskins-dialog-viewer").innerHTML = haskinsGuideUrl
-    ? `<iframe class="haskins-pdf-frame" title="Haskins guide page ${page.page}" src="${haskinsGuideUrl}#page=${page.page}&amp;zoom=page-width"></iframe><p class="subtle"><a href="${escapeHtml(haskinsGuideUrl)}#page=${page.page}" target="_blank" rel="noopener noreferrer">Open guide separately · page ${page.page}</a>. If the embedded preview is blank or opens on the cover, use the PDF viewer's page control.</p>`
-    : `<div class="haskins-empty">Load your August 2024 Haskins guide PDF with the toolbar button to view this page. The file remains local to this browser.</div>`;
+  const guideLink = haskinsGuideUrl
+    ? `<p class="subtle"><a href="${escapeHtml(haskinsGuideUrl)}#page=${page.page}" target="_blank" rel="noopener noreferrer">Open guide separately · page ${page.page}</a></p>`
+    : "";
+  document.getElementById("haskins-dialog-viewer").innerHTML = cropUrl
+    ? `<img class="haskins-crop-image" src="${escapeHtml(cropUrl)}" alt="Full-size Haskins ribbon for ${escapeHtml(award.name)}"><p class="subtle">Full-size ribbon crop · Haskins page ${page.page}. This does not validate neck ribbons or suspension drapes.</p>${guideLink}`
+    : haskinsGuideUrl
+      ? `<iframe class="haskins-pdf-frame" title="Haskins guide page ${page.page}" src="${haskinsGuideUrl}#page=${page.page}&amp;zoom=page-width"></iframe>${guideLink}<p class="subtle">If the embedded preview is blank or opens on the cover, use the PDF viewer's page control.</p>`
+      : `<div class="haskins-empty">Load local Haskins crops, or load your August 2024 guide PDF with the toolbar buttons. Files remain local to this browser.</div>`;
   document.getElementById("haskins-dialog").showModal();
 }
 
 function ribbonPreview(award, record) {
   if (!record) return `<div class="preview-empty">Choose a source PDF to generate a recipe preview.</div>`;
   const variants = visibleVariants(record);
-  if (!variants.length) return `<div class="preview-empty">No regular, miniature, or neck-ribbon recipe available.</div>`;
+  if (!variants.length) return `<div class="preview-empty">No regular or miniature ribbon-bar recipe available.</div>`;
   const currentIndex = Math.min(Number(state.previewVariant[award.abbr] || 0), variants.length - 1);
   const section = variants[currentIndex];
   const svg = buildRibbonSvg(record, section);
@@ -782,7 +1348,17 @@ function ribbonPreview(award, record) {
   const chooser = variants.length > 1
     ? `<select class="variant-select" data-preview-abbr="${escapeHtml(award.abbr)}" aria-label="Preview ribbon variant for ${escapeHtml(award.name)}">${variants.map((item, index) => `<option value="${index}" ${index === currentIndex ? "selected" : ""}>${escapeHtml(item.variant)}</option>`).join("")}</select>`
     : "";
-  return `${preview}${chooser}<span class="preview-caption">${escapeHtml(section.variant)} · proportional only · not print-ready</span>`;
+  const layoutKind = section.stripe_layout && section.stripe_layout.kind;
+  const skip = (section.rows || []).find(row => row.skip_ends);
+  const layoutCaption = layoutKind === "diagonal"
+    ? ` · diagonal ${section.stripe_layout.angle_degrees}°`
+    : layoutKind === "horizontal"
+      ? " · horizontal"
+      : "";
+  const dotCaption = skip
+    ? ` · ${Number(skip.skip_ends.count) * Number(skip.skip_ends.bar_rows)} dots`
+    : "";
+  return `${preview}${chooser}<span class="preview-caption">${escapeHtml(section.variant)}${layoutCaption}${dotCaption} · proportional only · not print-ready</span>`;
 }
 
 function recipeRowsTable(record, section) {
@@ -791,31 +1367,47 @@ function recipeRowsTable(record, section) {
     const valid = entry && /^#[\da-f]{6}$/i.test(entry.hex);
     const unresolved = !valid || entry.flagged;
     const color = valid ? entry.hex : "#9aa4af";
-    const kind = row.type === "device" ? "Device (not rendered)" : "Stripe";
+    const layoutKind = section.stripe_layout && section.stripe_layout.kind;
+    const kind = row.type === "device"
+      ? (row.device_layout ? "Device" : "Device (not rendered)")
+      : layoutKind === "diagonal" ? "Diagonal stripe"
+      : layoutKind === "horizontal" ? "Horizontal stripe"
+      : "Stripe";
     return `<tr>
       <td>${kind}</td>
       <td>${escapeHtml(row.width_raw || row.measurements_raw || "—")}${row.width_mm ? ` · ${escapeHtml(row.width_mm)} mm` : ""}</td>
       <td>${escapeHtml(row.function || "—")}</td>
-      <td><span class="cable-swatch${unresolved ? " unresolved" : ""}" style="background-color:${color}" aria-hidden="true"></span>${escapeHtml((row.color_name || "Color not parsed").trim())}<br><code>${escapeHtml(row.cable_number || "no cable number")}</code><br><span class="subtle">${!entry ? "Unmapped cable" : entry.flagged ? "Provisional / unresolved" : "Provisional candidate"}</span></td>
+      <td><span class="cable-swatch${unresolved ? " unresolved" : ""}" style="background-color:${color}" aria-hidden="true"></span>${escapeHtml((row.color_name || "Color not parsed").trim())}<br><code>${escapeHtml(row.cable_number || "no cable number")}</code><br><span class="subtle">${escapeHtml(cableStatus(row.cable_number))}</span></td>
       <td>${escapeHtml(row.source_text || "—")}<br><span class="subtle">PDF p. ${escapeHtml(row.source_page)} · line ${escapeHtml(row.source_line)}</span></td>
     </tr>`;
   }).join("");
+  const layoutKind = section.stripe_layout && section.stripe_layout.kind;
+  const skip = (section.rows || []).find(row => row.skip_ends);
+  const layout = layoutKind === "diagonal"
+    ? `<p class="subtle">Diagonal repeat at ${escapeHtml(section.stripe_layout.angle_degrees)}° from horizontal, ${escapeHtml(section.stripe_layout.from)} to ${escapeHtml(section.stripe_layout.to)}. Widths are perpendicular to the stripes. Cable ${escapeHtml(section.stripe_layout.band_cable)} stops ${escapeHtml(section.stripe_layout.edge_inset_raw)} inch from the top and bottom edges.</p>`
+    : layoutKind === "horizontal"
+      ? `<p class="subtle">Mounted on the ribbon bar with the ${escapeHtml(section.stripe_layout.named_stripe)} stripe horizontal. Widths are band heights from top to bottom.</p>`
+      : skip
+        ? `<p class="subtle">${escapeHtml(skip.skip_ends.count)} skip ends, cable ${escapeHtml(skip.skip_ends.cable_number)}, sit inside the ${escapeHtml(skip.width_raw)} inch stripe between ${escapeHtml(skip.skip_ends.band_width_raw)} inch bands. The bar shows ${escapeHtml(skip.skip_ends.bar_rows)} centered floats on each.</p>`
+        : "";
   return `<details class="recipe-details"><summary>${escapeHtml(section.variant)} recipe · ${section.rows.length} extracted rows · ${escapeHtml(section.finish || "finish not parsed")}</summary>
-    <table class="recipe-table"><thead><tr><th>Row</th><th>Width / measure</th><th>Function</th><th>PDF color and cable</th><th>Source evidence</th></tr></thead><tbody>${rows}</tbody></table>
+    ${layout}<table class="recipe-table"><thead><tr><th>Row</th><th>Width / measure</th><th>Function</th><th>PDF color and cable</th><th>Source evidence</th></tr></thead><tbody>${rows}</tbody></table>
   </details>`;
 }
 
-function patternControl(award) {
-  const selected = patternTags(award);
-  const reviewed = Boolean(state.patternReviewed[award.abbr]);
-  const options = Object.entries(PATTERN_LABELS).map(([key, label]) =>
-    `<label><input type="checkbox" data-pattern-abbr="${escapeHtml(award.abbr)}" data-pattern="${key}" ${selected.has(key) ? "checked" : ""}>${label}</label>`
+function ribbonClassificationControl(award) {
+  const classification = ribbonClassification(award) || {
+    symmetry: "",
+    orientation: "",
+    framed: false
+  };
+  const radioOptions = (field, options, selected) => Object.entries(options).map(([value, label]) =>
+    `<label><input type="radio" name="${field}-${escapeHtml(award.abbr)}" data-ribbon-classification="${escapeHtml(award.abbr)}" data-classification-field="${field}" value="${value}" ${selected === value ? "checked" : ""}>${label}</label>`
   ).join("");
-  return `<td class="pattern-cell" data-label="Pattern classification">
-    <details class="pattern-details"><summary>${reviewed ? `${selected.size} tag${selected.size === 1 ? "" : "s"} · reviewed` : "Classification pending"}</summary>
-      <div class="pattern-options">${options}</div>
-      <label class="pattern-reviewed"><input type="checkbox" data-pattern-reviewed="${escapeHtml(award.abbr)}" ${reviewed ? "checked" : ""}>Mark classification reviewed</label>
-    </details>
+  return `<td class="classification-cell" data-label="Ribbon class">
+    <fieldset class="classification-group"><legend>A · symmetry</legend><div class="classification-options">${radioOptions("symmetry", RIBBON_SYMMETRY, classification.symmetry)}</div></fieldset>
+    <fieldset class="classification-group"><legend>B · stripe orientation</legend><div class="classification-options">${radioOptions("orientation", RIBBON_ORIENTATION, classification.orientation)}</div></fieldset>
+    <label class="classification-framed" title="Unchecked means not framed"><input type="checkbox" aria-label="C: ribbon is framed" data-ribbon-classification="${escapeHtml(award.abbr)}" data-classification-field="framed" ${classification.framed ? "checked" : ""}>C · Framed</label>
   </td>`;
 }
 
@@ -824,39 +1416,57 @@ function mappingControl(award) {
   const selected = currentId ? documents.find(doc => doc.document_id === currentId) : null;
   const ranked = suggestions.get(award.abbr) || [];
   const top = ranked[0];
+  const assignedElsewhere = new Map(
+    Object.entries(state.mappings)
+      .filter(([abbr]) => abbr !== award.abbr)
+      .map(([abbr, documentId]) => [documentId, awards.find(item => item.abbr === abbr)?.name || abbr])
+  );
+  const confirmedSuggestion = Boolean(selected && top && selected.document_id === top.record.document_id);
+  const otherId = selected && !confirmedSuggestion ? selected.document_id : "";
+  const suggestedOwner = top && assignedElsewhere.get(top.record.document_id);
+  const availableDocs = documents.filter(doc =>
+    doc.document_type !== "general_specification" &&
+    doc.document_id !== top?.record.document_id &&
+    (!assignedElsewhere.has(doc.document_id) || doc.document_id === otherId)
+  );
   const previewRecord = selected || (top ? top.record : null);
   const label = selected
-    ? `<span class="mapping-status">Manual link · source QC pending</span>`
-    : top
-      ? `<span class="mapping-status warn">Suggested match · verify</span>`
-      : `<span class="mapping-status warn">No safe title suggestion</span>`;
+    ? `<span class="mapping-status">${confirmedSuggestion ? "MIL-STD source confirmed" : "Other MIL-STD source selected"}</span>`
+    : isUnpairedAward(award)
+      ? `<span class="mapping-status warn">Source PDF unpaired</span>`
+      : top
+        ? `<span class="mapping-status warn">Suggested match · verify</span>`
+        : `<span class="mapping-status warn">No safe title suggestion</span>`;
   const link = previewRecord
     ? `<div><a class="source-link" href="02-raw-slash-sheets/${encodeURIComponent(previewRecord.source_pdf)}" target="_blank" rel="noopener noreferrer">${escapeHtml(previewRecord.document_id)} · ${escapeHtml(previewRecord.source_pdf)}</a></div>`
     : `<div class="subtle">No source PDF selected.</div>`;
   const matchDetails = top && !selected
     ? `<div class="suggestion">Best title candidate: ${escapeHtml(top.record.document_id)} (${Math.round(top.score * 100)}% text similarity; not verified)</div>`
     : "";
-  const choices = `<details class="mapping-tools"><summary>${selected ? "Change source PDF" : "Confirm or choose source PDF"}</summary>
-      <select data-source-map="${escapeHtml(award.abbr)}" aria-label="Select MIL-DTL source PDF for ${escapeHtml(award.name)}">
-        <option value="">Use unconfirmed suggestion / leave unmapped</option>
-        ${documents.filter(doc => doc.document_type !== "general_specification").map(doc => `<option value="${escapeHtml(doc.document_id)}" ${doc.document_id === currentId ? "selected" : ""}>${escapeHtml(doc.document_id)} · ${escapeHtml(doc.official_title)}</option>`).join("")}
+  const confirmation = `<label class="source-confirm"><input type="checkbox" data-source-confirm="${escapeHtml(award.abbr)}" ${confirmedSuggestion ? "checked" : ""} ${top && (!suggestedOwner || confirmedSuggestion) ? "" : "disabled"}>Confirm suggested MIL-STD document</label>${suggestedOwner && !confirmedSuggestion ? `<span class="subtle">Suggested PDF is already linked to ${escapeHtml(suggestedOwner)}.</span>` : ""}`;
+  const choices = `<details class="mapping-tools"><summary>${otherId ? "Change other MIL-STD document" : "Select other MIL-STD document"} · ${availableDocs.length} available</summary>
+      <select data-source-map="${escapeHtml(award.abbr)}" aria-label="Select from ${availableDocs.length} available MIL-DTL source PDFs for ${escapeHtml(award.name)}" ${availableDocs.length ? "" : "disabled"}>
+        <option value="">${availableDocs.length ? `Select from ${availableDocs.length} available PDFs` : "No unassigned PDFs available"}</option>
+        ${availableDocs.map(doc => `<option value="${escapeHtml(doc.document_id)}" ${doc.document_id === otherId ? "selected" : ""}>${escapeHtml(doc.document_id)} · ${escapeHtml(doc.official_title)}</option>`).join("")}
       </select>
       ${ranked.length ? `<span class="subtle">Top candidates: ${ranked.slice(0, 3).map(item => `${escapeHtml(item.record.document_id)} (${Math.round(item.score * 100)}%)`).join(" · ")}</span>` : ""}
     </details>`;
   return {
-    html: `<td class="source-cell" data-label="Long name / source"><div class="award-name">${escapeHtml(award.name)}<small>${escapeHtml(award.category || "")}</small></div>${label}${link}${matchDetails}${choices}</td>`,
+    html: `<td class="source-cell" data-label="Long name / source"><div class="award-name">${escapeHtml(award.name)}<small>${escapeHtml(award.category || "")}</small></div>${label}${link}${matchDetails}${confirmation}${choices}</td>`,
     sourceAudit: auditControls(award, "source", !selected),
     previewRecord,
     selected
   };
 }
 
-function awardRow(award) {
+function awardMatches(award) {
   const search = state.query.trim().toLowerCase();
-  if (search && !rowSearchText(award).includes(search)) return "";
-  if (state.branch !== "all" && award.branch !== state.branch) return "";
-  if (!passesAwardFilter(award)) return "";
+  if (search && !rowSearchText(award).includes(search)) return false;
+  if (state.branch !== "all" && award.branch !== state.branch) return false;
+  return passesAwardFilter(award);
+}
 
+function awardRow(award, grouped = false) {
   const mapping = mappingControl(award);
   const record = mapping.previewRecord;
   const variant = record && visibleVariants(record)[Number(state.previewVariant[award.abbr] || 0)];
@@ -868,36 +1478,75 @@ function awardRow(award) {
   const deviceRows = record
     ? visibleVariants(record).flatMap(section => section.rows.filter(row => row.type === "device").map(row => `${section.variant}: ${row.color_name || "device"}${row.cable_number ? ` · cable ${row.cable_number}` : ""}`))
     : [];
+  const starsAreDrawn = record
+    ? visibleVariants(record).some(section => section.rows.some(row => row.device_layout && row.device_layout.kind === "star"))
+    : false;
   const issueBadge = issueList.length ? `<span class="status-pill warn">${issueList.length} parser issue${issueList.length === 1 ? "" : "s"}</span>` : "";
   const recipeStatus = rowSummary ? `<span class="status-pill${rowSummary.parse_status === "needs_review" ? " warn" : ""}">${escapeHtml(rowSummary.parse_status.replaceAll("_", " "))}</span>` : "";
   const auditDisabled = !mapping.selected;
-  return `<tr>
+  return `<tr class="award-row${grouped ? " grouped" : ""}">
     <td class="precedence" data-label="#">${award.precedence}</td>
     ${mapping.html}
     <td class="abbr" data-label="Abbrev">${escapeHtml(award.abbr)}</td>
     <td class="branch" data-label="Branch">${escapeHtml(branchLabel(award.branch))}</td>
     <td class="preview-cell" data-label="Generated">${ribbonPreview(award, record)}${recipeStatus}${issueBadge}
-      ${record ? `<details class="recipe-details"><summary>Extracted ribbon recipe and PDF evidence</summary>${recipeDetails}${issueList.length ? `<p class="subtle">Parser flags: ${issueList.map(escapeHtml).join("; ")}</p>` : ""}${deviceRows.length ? `<strong class="subtle">Device rows (placement is not modeled)</strong><ul class="device-list">${deviceRows.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>` : `<span class="subtle">No device rows found in displayed ribbon variants.</span>`}</details>` : ""}
+      ${record ? `<details class="recipe-details"><summary><span class="recipe-branch">${escapeHtml(formatBranches(record.recipe))}</span> · extracted ribbon recipe</summary>${recipeDetails}${issueList.length ? `<p class="subtle">Parser flags: ${issueList.map(escapeHtml).join("; ")}</p>` : ""}${deviceRows.length ? `<strong class="subtle">${starsAreDrawn ? "Device rows (parsed star groups are drawn on the regular bar)" : "Device rows (placement is not modeled)"}</strong><ul class="device-list">${deviceRows.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>` : `<span class="subtle">No device rows found in displayed ribbon variants.</span>`}</details>` : ""}
     </td>
     ${renderReferenceCell(award)}
     ${mapping.sourceAudit}
     ${auditControls(award, "geometry", auditDisabled)}
     ${auditControls(award, "colors", auditDisabled)}
     ${auditControls(award, "devices", auditDisabled, true)}
-    ${patternControl(award)}
+    ${ribbonClassificationControl(award)}
   </tr>`;
+}
+
+function normalizeRibbonGroups(seed) {
+  const source = seed && Array.isArray(seed.ribbonGroups) ? seed.ribbonGroups : [];
+  const known = new Set(awards.map(award => award.abbr));
+  const seen = new Set();
+  const groups = [];
+  for (const group of source) {
+    if (!group || typeof group.heading !== "string" || !Array.isArray(group.awards)) continue;
+    const members = [];
+    for (const abbr of group.awards) {
+      if (typeof abbr !== "string" || !known.has(abbr) || seen.has(abbr)) continue;
+      seen.add(abbr);
+      members.push(abbr);
+    }
+    if (members.length > 1) groups.push({ heading: group.heading.trim(), awards: members });
+  }
+  return groups;
+}
+
+function ribbonGroupHeading(heading) {
+  return `<tr class="group-row"><td colspan="12">${escapeHtml(heading)}</td></tr>`;
 }
 
 function renderAwards() {
   const body = document.getElementById("awards-body");
-  const rows = awards.map(awardRow).filter(Boolean).join("");
-  body.innerHTML = rows || `<tr><td class="empty-row" colspan="12">No awards match these filters.</td></tr>`;
-  const count = awards.filter(award => {
-    const queryMatch = !state.query.trim() || rowSearchText(award).includes(state.query.trim().toLowerCase());
-    const branchMatch = state.branch === "all" || award.branch === state.branch;
-    return queryMatch && branchMatch && passesAwardFilter(award);
-  }).length;
-  document.getElementById("award-count").textContent = `${count} of ${awards.length} fixed-precedence awards`;
+  const byAbbr = new Map(awards.map(award => [award.abbr, award]));
+  const groupOf = new Map();
+  for (const group of ribbonGroups) {
+    for (const abbr of group.awards) groupOf.set(abbr, group);
+  }
+  const started = new Set();
+  const rows = [];
+  for (const award of awards) {
+    const group = groupOf.get(award.abbr);
+    if (group) {
+      if (started.has(group)) continue;
+      const members = group.awards.map(abbr => byAbbr.get(abbr)).filter(item => item && awardMatches(item));
+      if (!members.length || members[0].abbr !== award.abbr) continue;
+      started.add(group);
+      rows.push(ribbonGroupHeading(group.heading));
+      for (const member of members) rows.push(awardRow(member, true));
+      continue;
+    }
+    if (awardMatches(award)) rows.push(awardRow(award));
+  }
+  body.innerHTML = rows.join("") || `<tr><td class="empty-row" colspan="12">No awards match these filters.</td></tr>`;
+  document.getElementById("award-count").textContent = `${awards.filter(awardMatches).length} of ${awards.length} fixed-precedence awards`;
 }
 
 function documentHasSafePreview(record) {
@@ -911,6 +1560,7 @@ function documentRow(record) {
   const variants = visibleVariants(record);
   const term = state.documentQuery.trim().toLowerCase();
   const rowText = [
+    formatBranches(record.recipe),
     record.document_id, record.designation, record.revision, record.supersedes,
     record.official_title, record.source_pdf, record.recipe.issues.join(" "),
     ...variants.flatMap(section => section.rows.flatMap(row => [row.cable_number, row.color_name, row.source_text]))
@@ -927,7 +1577,7 @@ function documentRow(record) {
   const issueText = issues.length ? `<details><summary>${issues.length} parser issue${issues.length === 1 ? "" : "s"}</summary><ul>${issues.map(issue => `<li>${escapeHtml(issue)}</li>`).join("")}</ul></details>` : "No parser flags";
   return `<tr>
     <td class="doc-id" data-label="Document ID / revision">${escapeHtml(record.document_id)}<br><span class="subtle">${escapeHtml(record.designation)}${record.revision ? ` · Rev ${escapeHtml(record.revision)}` : " · no revision letter"}${record.supersedes ? `<br>Supersedes ${escapeHtml(record.supersedes)}` : ""}</span></td>
-    <td data-label="Official title / PDF"><strong>${escapeHtml(record.official_title)}</strong><br>${sourceLink}<br><span class="subtle">SHA-256 ${escapeHtml(record.sha256)}</span></td>
+    <td data-label="Official title / PDF"><div class="recipe-branch">${escapeHtml(formatBranches(record.recipe))}</div><strong>${escapeHtml(record.official_title)}</strong><br>${sourceLink}<br><span class="subtle">SHA-256 ${escapeHtml(record.sha256)}</span></td>
     <td data-label="Recipe variants">${record.document_type === "general_specification" ? "General specification (no ribbon recipe)" : escapeHtml(previewVariants)}</td>
     <td data-label="Parser status / evidence"><span class="status-pill ${statusClass}">${escapeHtml(record.recipe.parse_status.replaceAll("_", " "))}</span><br>${issueText}</td>
   </tr>`;
@@ -944,7 +1594,7 @@ function renderDocuments() {
 function documentRowMatches(record) {
   const term = state.documentQuery.trim().toLowerCase();
   const variants = visibleVariants(record);
-  const rowText = [record.document_id, record.designation, record.revision, record.supersedes, record.official_title, record.source_pdf, record.recipe.issues.join(" "), ...variants.flatMap(section => section.rows.flatMap(row => [row.cable_number, row.color_name, row.source_text]))].join(" ").toLowerCase();
+  const rowText = [formatBranches(record.recipe), record.document_id, record.designation, record.revision, record.supersedes, record.official_title, record.source_pdf, record.recipe.issues.join(" "), ...variants.flatMap(section => section.rows.flatMap(row => [row.cable_number, row.color_name, row.source_text]))].join(" ").toLowerCase();
   if (term && !rowText.includes(term)) return false;
   if (state.documentFilter === "review" && record.recipe.parse_status !== "needs_review") return false;
   if (state.documentFilter === "unpreviewable" && (record.document_type === "general_specification" || documentHasSafePreview(record))) return false;
@@ -968,36 +1618,259 @@ function buildPaletteUsage() {
   }
 }
 
-function paletteRow(cable, entry) {
-  const usage = colorsInUse.get(cable);
-  if (!usage) return "";
+function cableColorNames() {
+  const labels = new Map();
+  for (const record of documents) {
+    for (const section of record.recipe.variants || []) {
+      for (const row of section.rows || []) {
+        if (row.type !== "stripe" || !row.cable_number) continue;
+        const name = String(row.color_name || "").replace(/\s+/g, " ").trim();
+        if (!name) continue;
+        const cable = String(row.cable_number);
+        const bucket = labels.get(cable) || new Map();
+        bucket.set(name, (bucket.get(name) || 0) + 1);
+        labels.set(cable, bucket);
+      }
+    }
+  }
+  const best = new Map();
+  for (const [cable, bucket] of labels) {
+    best.set(cable, [...bucket.entries()].sort((a, b) => b[1] - a[1])[0][0]);
+  }
+  return best;
+}
+
+function cableDisplayName(name) {
+  return String(name || "Unparsed color").replace(/\s+/g, " ").trim().replace(/^(?:Ground|Binder|Edge)\s+/i, "");
+}
+
+function agreementFor(entry) {
+  if (!entry || entry.flagged || !/^#[\da-f]{6}$/i.test(entry.hex || "") || String(entry.hex).toLowerCase() === "#888888") {
+    return "Need a color";
+  }
+  if (!entry.derived) return "Named guess";
+  const hex = entry.hex.toLowerCase();
+  let shared = 0;
+  for (const other of Object.values(palette)) {
+    if (other && other.derived && String(other.hex || "").toLowerCase() === hex) shared += 1;
+  }
+  const delta = Number(entry.wiki_haskins_delta_e);
+  return shared > 1 || delta > 12 ? "Sources differ" : "Both samples";
+}
+
+function cableStatus(cable) {
+  const entry = paletteRecord(cable);
+  if (!entry) return "Unmapped cable";
+  const alias = CABLE_ALIASES[String(cable || "")];
+  if (alias) return `Drawn as ${alias}`;
+  return agreementFor(entry);
+}
+
+function cmykText(entry) {
+  if (!entry || !Array.isArray(entry.cmyk) || entry.cmyk.length !== 4) return "";
+  const channels = entry.cmyk.map(value => Number(value));
+  if (channels.some(value => !Number.isFinite(value))) return "";
+  return `CMYK ${channels.join(" ")}`;
+}
+
+function paletteCards() {
+  const names = cableColorNames();
+  const cables = new Set([...Object.keys(palette), ...colorsInUse.keys()]);
+  return [...cables].sort((a, b) => Number(a) - Number(b)).map(cable => {
+    const entry = paletteRecord(cable);
+    const usage = colorsInUse.get(cable);
+    const name = entry
+      ? cableDisplayName(entry.name)
+      : cableDisplayName(names.get(cable) || "Color name not in the palette");
+    const storedHex = entry && /^#[\da-f]{6}$/i.test(entry.hex || "") ? entry.hex : "";
+    const needsColor = !entry || entry.flagged || storedHex.toLowerCase() === "#888888";
+    const agreement = needsColor ? "Need a color" : agreementFor(entry);
+    return { cable, entry, usage, name, storedHex, needsColor, agreement };
+  }).filter(card => card.usage);
+}
+
+function paletteCardVisible(card) {
   const term = state.paletteQuery.trim().toLowerCase();
-  const name = String(entry.name || "Unparsed color").trim();
-  if (term && !`${cable} ${name}`.toLowerCase().includes(term)) return "";
-  const valid = /^#[\da-f]{6}$/i.test(entry.hex || "");
-  const unresolved = !valid || entry.flagged || entry.hex.toLowerCase() === "#888888";
-  if (state.paletteFilter === "unresolved" && !unresolved) return "";
-  const hex = valid ? entry.hex : "Unresolved";
-  const displayColor = valid ? entry.hex : "#9aa4af";
-  const status = unresolved ? `<span class="status-pill warn">Unresolved candidate</span>` : `<span class="status-pill">Provisional candidate</span>`;
-  return `<tr>
-    <td data-label="Cable"><code>${escapeHtml(cable)}</code></td>
-    <td data-label="Draft swatch"><span class="palette-swatch" style="background:${displayColor}" aria-label="${escapeHtml(hex)}"></span></td>
-    <td class="palette-name" data-label="Color name">${escapeHtml(name)}</td>
-    <td data-label="Candidate">${escapeHtml(hex)}<br>${status}</td>
-    <td data-label="Recipe usage">${usage.records.size} ribbon specs · ${usage.rows} stripe rows</td>
-    <td data-label="Haskins evidence"><span class="ref-placeholder">Not linked to cable</span></td>
-    <td data-label="Wikimedia evidence"><span class="ref-placeholder">Not linked to cable</span></td>
-  </tr>`;
+  if (term && !`${card.cable} ${card.name}`.toLowerCase().includes(term)) return false;
+  const override = state.paletteOverrides[card.cable];
+  if (state.paletteFilter === "need") return card.agreement === "Need a color";
+  if (state.paletteFilter === "samples") return card.agreement === "Both samples";
+  if (state.paletteFilter === "differ") return card.agreement === "Sources differ";
+  if (state.paletteFilter === "guess") return card.agreement === "Named guess";
+  if (state.paletteFilter === "override") return Boolean(override);
+  return true;
+}
+
+function paletteCard(card) {
+  const override = state.paletteOverrides[card.cable];
+  const shown = /^#[\da-f]{6}$/i.test(override || "") ? override : (card.storedHex || "#888888");
+  const usage = card.usage
+    ? `${card.usage.records.size} ${card.usage.records.size === 1 ? "spec" : "specs"} · ${card.usage.rows} ${card.usage.rows === 1 ? "stripe" : "stripes"}`
+    : "Not used in a regular or miniature recipe";
+  const tone = card.agreement === "Need a color" ? " need" : card.agreement === "Sources differ" ? " differ" : "";
+  const sampleNote = card.entry && card.entry.derived
+    ? `${card.entry.observations} paired stripes · ΔE ${card.entry.wiki_haskins_delta_e}`
+    : "";
+  const aliasOf = CABLE_ALIASES[card.cable];
+  const aliasNote = aliasOf ? `Printed number. Drawn with cable ${aliasOf}.` : "";
+  const ink = cmykText(card.entry);
+  return `<article class="swatch-card${tone}">
+    <div class="swatch-chip" style="background-color:${escapeHtml(shown)}"></div>
+    <div class="swatch-meta">
+      <span class="${card.needsColor ? "need-mark" : "subtle"}">${escapeHtml(card.agreement)}</span>
+      <code>${escapeHtml(card.cable)}</code>
+      <strong>${escapeHtml(card.name)}</strong>
+      <span class="subtle">${escapeHtml(usage)}</span>
+      ${ink ? `<span class="subtle">${escapeHtml(ink)}</span>` : ""}
+      ${aliasNote ? `<span class="subtle">${escapeHtml(aliasNote)}</span>` : ""}
+      ${sampleNote ? `<span class="subtle">${escapeHtml(sampleNote)}</span>` : ""}
+      <div class="palette-editor">
+        <input type="color" data-palette-candidate="${escapeHtml(card.cable)}" value="${escapeHtml(shown)}" aria-label="Review color candidate for cable ${escapeHtml(card.cable)} ${escapeHtml(card.name)}">
+        <button type="button" class="palette-reset" data-palette-reset="${escapeHtml(card.cable)}" ${override ? "" : "disabled"}>Reset</button>
+        <code>${escapeHtml(override || card.storedHex || "no hex")}</code>
+      </div>
+    </div>
+  </article>`;
 }
 
 function renderPalette() {
-  const body = document.getElementById("palette-body");
-  const rows = Object.entries(palette).sort(([a], [b]) => Number(a) - Number(b))
-    .map(([cable, entry]) => paletteRow(cable, entry)).filter(Boolean).join("");
-  body.innerHTML = rows || `<tr><td class="empty-row" colspan="7">No cable entries match these filters.</td></tr>`;
-  const count = Object.keys(palette).filter(cable => colorsInUse.has(cable)).length;
-  document.getElementById("palette-count").textContent = `${count} cable values used by displayed ribbon variants`;
+  const board = document.getElementById("palette-board");
+  const cards = paletteCards().filter(paletteCardVisible);
+  const group = (title, items) => items.length
+    ? `<section class="swatch-group"><h3>${escapeHtml(title)} · ${items.length}</h3><div class="swatch-board">${items.map(paletteCard).join("")}</div></section>`
+    : "";
+  const order = ["Need a color", "Sources differ", "Both samples", "Named guess"];
+  board.innerHTML = order.map(label => group(label, cards.filter(card => card.agreement === label))).join("")
+    || `<p class="empty-row">No cable entries match these filters.</p>`;
+  const all = paletteCards();
+  const count = label => all.filter(card => card.agreement === label).length;
+  document.getElementById("palette-count").textContent =
+    `${count("Need a color")} need a color · ${count("Both samples")} from both samples · ${count("Sources differ")} where the samples disagree · ${count("Named guess")} named guesses`;
+}
+
+function awardChip(award) {
+  return `<button type="button" class="problem-chip" data-show-award="${escapeHtml(award.abbr)}">#${award.precedence} ${escapeHtml(award.abbr)}</button>`;
+}
+
+function showAward(abbr) {
+  const award = awards.find(item => item.abbr === abbr);
+  if (!award) return;
+  state.query = award.abbr;
+  state.branch = "all";
+  state.awardFilter = "all";
+  document.getElementById("award-search").value = award.abbr;
+  document.getElementById("branch-filter").value = "all";
+  document.getElementById("award-filter").value = "all";
+  setPanel("awards");
+  renderAwards();
+}
+
+function renderProblems() {
+  const names = cableColorNames();
+  const linked = new Set(Object.values(state.mappings));
+  const rows = awards.map(award => {
+    const record = state.mappings[award.abbr]
+      ? documents.find(item => item.document_id === state.mappings[award.abbr]) || null
+      : null;
+    const draws = Boolean(record && documentHasSafePreview(record));
+    const cables = [];
+    if (record) {
+      for (const section of visibleVariants(record)) {
+        if (section.measurement_type === "warp_ends") continue;
+        for (const row of section.rows) {
+          if (row.type === "stripe" && parseWidth(row.width_raw) > 0) cables.push(String(row.cable_number || ""));
+        }
+      }
+    }
+    const uniqueCables = [...new Set(cables)];
+    const missingCable = uniqueCables.some(cable => {
+      const entry = paletteRecord(cable);
+      return !entry || entry.flagged || String(entry.hex || "").toLowerCase() === "#888888";
+    });
+    const unknownCable = uniqueCables.some(cable => !paletteRecord(cable));
+    const haskins = Boolean(record && haskinsPageMap[record.document_id]);
+    const wiki = Boolean(wikimedia[award.abbr]);
+    const classification = ribbonClassification(award);
+    return {
+      award,
+      record,
+      draws,
+      missingCable,
+      unknownCable,
+      haskins,
+      wiki,
+      source: auditRating(award, "source"),
+      geometry: auditRating(award, "geometry"),
+      colors: auditRating(award, "colors"),
+      classed: Boolean(classification && classification.symmetry),
+      issues: record ? record.recipe.issues.filter(issue => !/streamer|guidon/i.test(issue)) : []
+    };
+  });
+  const noSheet = rows.filter(row => !row.record);
+  const noSample = rows.filter(row => !row.wiki && !row.haskins);
+  const wikiOnlyGap = rows.filter(row => row.haskins && !row.wiki);
+  const sourceBad = rows.filter(row => row.source === "BAD");
+  const noDraw = rows.filter(row => row.record && !row.draws);
+  const parserFlagged = rows.filter(row => row.draws && row.record.recipe.parse_status === "needs_review");
+  const geometryBad = rows.filter(row => row.geometry === "BAD");
+  const geometryOpen = rows.filter(row => row.draws && (row.wiki || row.haskins) && !row.geometry);
+  const colorBadBlocked = rows.filter(row => row.colors === "BAD" && row.missingCable);
+  const colorBadNamed = rows.filter(row => row.colors === "BAD" && row.draws && !row.missingCable);
+  const colorOpen = rows.filter(row => row.draws && !row.colors);
+  const sourceOpen = rows.filter(row => row.draws && (row.wiki || row.haskins) && !row.source);
+  const classOpen = rows.filter(row => row.draws && !row.classed);
+  const unused = documents.filter(record => record.document_type !== "general_specification" && !linked.has(record.document_id));
+  const cards = paletteCards();
+  const needColors = cards.filter(card => card.needsColor);
+  const invalidCable = needColors.filter(card => !/^\d{5}$/.test(card.cable));
+  const item = row => `<li>#${row.award.precedence} ${escapeHtml(row.award.abbr)} — ${escapeHtml(row.award.name)}${row.record ? ` · ${escapeHtml(row.record.document_id)}` : ""}</li>`;
+  document.getElementById("problems-body").innerHTML = `
+    <section class="problem-block need">
+      <h3><span class="need-mark">Need from you</span> · ${noSheet.length} sheets are not linked</h3>
+      <p class="problem-lead">These awards have no recipe until a MIL-DTL-11589 sheet is in the folder. Nothing below assigns a sheet.</p>
+      <ul class="problem-list">${noSheet.map(item).join("")}</ul>
+      <p class="problem-lead">Sheets already in the folder and not linked to an award: ${unused.map(record => `${escapeHtml(record.document_id)} ${escapeHtml(record.official_title)}`).join("; ") || "none"}.</p>
+    </section>
+    <section class="problem-block need">
+      <h3><span class="need-mark">Need from you</span> · ${noSample.length} ${noSample.length === 1 ? "award has" : "awards have"} no sample</h3>
+      <p class="problem-lead">No Wikimedia file and no Haskins page, so the drawing cannot be compared.</p>
+      <ul class="problem-list">${noSample.map(item).join("") || "<li>None.</li>"}</ul>
+      ${wikiOnlyGap.length ? `<p class="problem-lead">Haskins crop is available and the Wikimedia file is still missing: ${wikiOnlyGap.map(row => `#${row.award.precedence} ${escapeHtml(row.award.abbr)}`).join(", ")}.</p>` : ""}
+    </section>
+    <section class="problem-block need">
+      <h3><span class="need-mark">Need from you</span> · ${needColors.length} cable colors</h3>
+      <p class="problem-lead">These cables did not appear on a ribbon with both a Wikimedia file and a Haskins crop, so they are still gray on the <a href="#palette">palette page</a>.</p>
+      <div class="problem-chips">${needColors.map(card => `<a class="problem-chip" href="#palette">${escapeHtml(card.cable)} ${escapeHtml(card.name)}</a>`).join("")}</div>
+      ${needColors.some(card => card.cable === "16717") ? `<p class="problem-lead">16717 is the number printed on one POW row for Old Glory Blue. It draws as cable 67178 and is not a separate palette entry.</p>` : ""}
+      ${invalidCable.length ? `<p class="problem-lead">Cable number ${invalidCable.map(card => `${escapeHtml(card.cable)} (${escapeHtml(names.get(card.cable) || card.name)})`).join(", ")} is not a five-digit cable.</p>` : ""}
+    </section>
+    <section class="problem-block need">
+      <h3><span class="need-mark">Need from you</span> · ${sourceBad.length} drawings do not match the sample</h3>
+      <p class="problem-lead">Source is marked bad. Say whether the stripe layout is wrong, or the color is the only problem.</p>
+      <ul class="problem-list">${sourceBad.map(item).join("") || "<li>None.</li>"}</ul>
+    </section>
+    <section class="problem-block">
+      <h3>${noDraw.length + parserFlagged.length} recipes the parser did not finish</h3>
+      <p class="problem-lead">${noDraw.length} linked sheets do not draw a regular or miniature bar. ${parserFlagged.length} draw and still carry a parser flag.</p>
+      <ul class="problem-list">${[...noDraw, ...parserFlagged].map(row => `<li>#${row.award.precedence} ${escapeHtml(row.award.abbr)} — ${escapeHtml(row.record.document_id)} · ${escapeHtml(row.issues.join(", ") || row.record.recipe.parse_status)}</li>`).join("")}</ul>
+    </section>
+    <section class="problem-block">
+      <h3>QC marks still open</h3>
+      <p class="problem-lead">Geometry bad (${geometryBad.length}). These were compared and the proportions failed.</p>
+      <div class="problem-chips">${geometryBad.map(row => awardChip(row.award)).join("")}</div>
+      <p class="problem-lead">Geometry still blank where a drawing and a sample both exist (${geometryOpen.length}).</p>
+      <div class="problem-chips">${geometryOpen.map(row => awardChip(row.award)).join("") || "<span class=\"subtle\">None.</span>"}</div>
+      <p class="problem-lead">Color bad on a recipe that still uses a gray or missing cable (${colorBadBlocked.length}). Judge these again after the palette has real hexes.</p>
+      <div class="problem-chips">${colorBadBlocked.map(row => awardChip(row.award)).join("")}</div>
+      <p class="problem-lead">Color bad, and every cable on that ribbon now has a hex (${colorBadNamed.length}). Compare the drawing with the sample. Sources differ on the palette where the two samples did not agree.</p>
+      <div class="problem-chips">${colorBadNamed.map(row => awardChip(row.award)).join("")}</div>
+      <p class="problem-lead">Color not rated (${colorOpen.length}).</p>
+      <div class="problem-chips">${colorOpen.map(row => awardChip(row.award)).join("") || "<span class=\"subtle\">None.</span>"}</div>
+      <p class="problem-lead">Source not rated where a drawing and a sample exist (${sourceOpen.length}).</p>
+      <div class="problem-chips">${sourceOpen.map(row => awardChip(row.award)).join("") || "<span class=\"subtle\">None.</span>"}</div>
+      <p class="problem-lead">Class not set on a drawing (${classOpen.length}).</p>
+      <div class="problem-chips">${classOpen.map(row => awardChip(row.award)).join("") || "<span class=\"subtle\">None.</span>"}</div>
+    </section>`;
 }
 
 function renderMetrics() {
@@ -1020,6 +1893,7 @@ function renderMetrics() {
 
 function render() {
   renderMetrics();
+  renderProblems();
   renderAwards();
   renderDocuments();
   renderPalette();
@@ -1033,8 +1907,9 @@ function populateBranchFilter() {
 }
 
 function setPanel(panel) {
+  if (!["problems", "awards", "documents", "palette"].includes(panel)) return;
   state.panel = panel;
-  for (const name of ["awards", "documents", "palette"]) {
+  for (const name of ["problems", "awards", "documents", "palette"]) {
     const active = name === panel;
     document.getElementById(`panel-${name}`).classList.toggle("hidden", !active);
     document.getElementById(`toolbar-${name}`).classList.toggle("hidden", !active);
@@ -1042,35 +1917,50 @@ function setPanel(panel) {
     tab.setAttribute("aria-selected", String(active));
     tab.tabIndex = active ? 0 : -1;
   }
+  if (location.hash !== `#${panel}`) history.replaceState(null, "", `#${panel}`);
 }
 
 function validateImport(parsed) {
   const clean = validateSavedPayload(parsed);
   const knownAbbr = new Set(awards.map(award => award.abbr));
   const knownDocs = new Set(documents.map(record => record.document_id));
+  const knownCables = new Set(Object.keys(palette));
   for (const [abbr, documentId] of Object.entries(clean.mappings)) {
     if (!knownAbbr.has(abbr) || typeof documentId !== "string" || !knownDocs.has(documentId)) {
       throw new Error(`Invalid source mapping for ${abbr}.`);
     }
   }
   for (const [abbr, tags] of Object.entries(clean.patterns)) {
-    if (!knownAbbr.has(abbr) || !Array.isArray(tags) || tags.some(tag => !(tag in PATTERN_LABELS))) {
+    if (!knownAbbr.has(abbr) || !Array.isArray(tags) || tags.some(tag => !Object.hasOwn(LEGACY_PATTERN_LABELS, tag))) {
       throw new Error(`Invalid pattern tags for ${abbr}.`);
     }
   }
+  for (const abbr of Object.keys(clean.ribbonClassifications)) {
+    if (!knownAbbr.has(abbr)) throw new Error(`Invalid ribbon classification for ${abbr}.`);
+  }
+  for (const cable of Object.keys(clean.paletteOverrides)) {
+    if (!knownCables.has(cable)) throw new Error(`Invalid palette candidate cable ${cable}.`);
+  }
+  const unique = uniqueSourceMappings(clean.mappings);
+  clean.mappings = unique.mappings;
+  clean.mappingConflicts = unique.conflicts;
   return clean;
 }
 
 function exportQc() {
   const payload = {
-    schema_version: 2,
+    schema_version: 4,
     exported_at: new Date().toISOString(),
+    qcSeedVersion,
     source_registry_records: documents.length,
     canonical_awards: awards.length,
     audit: state.audit,
     patterns: state.patterns,
     patternReviewed: state.patternReviewed,
-    mappings: state.mappings
+    ribbonClassifications: state.ribbonClassifications,
+    paletteOverrides: state.paletteOverrides,
+    mappings: state.mappings,
+    ribbonGroups: ribbonGroups.map(group => ({ heading: group.heading, awards: [...group.awards] }))
   };
   const blob = new Blob([JSON.stringify(payload, null, 2) + "\n"], { type: "application/json" });
   const url = URL.createObjectURL(blob);
@@ -1087,15 +1977,200 @@ async function importQc(file) {
   state.audit = clean.audit;
   state.patterns = clean.patterns;
   state.patternReviewed = clean.patternReviewed;
+  state.ribbonClassifications = clean.ribbonClassifications;
+  state.paletteOverrides = clean.paletteOverrides;
   state.mappings = clean.mappings;
-  saveState("QC data imported and saved.");
+  qcSeedVersion = 1;
+  const conflictNotice = clean.mappingConflicts.length
+    ? ` Duplicate assignments were removed: ${clean.mappingConflicts.map(({ abbr, documentId, kept }) => `${abbr} was unlinked from ${documentId}, kept by ${kept}`).join("; ")}.`
+    : "";
+  saveState(`QC data imported and saved.${conflictNotice}`);
   render();
+}
+
+function releaseLocalUrls(urls) {
+  for (const url of urls) {
+    if (url.startsWith("blob:")) URL.revokeObjectURL(url);
+  }
+}
+
+async function localFolderFiles(folderPath, extensionPattern) {
+  const response = await fetch(folderPath, { cache: "no-store" });
+  if (response.status === 404) return [];
+  if (!response.ok) throw new Error(`${folderPath}: HTTP ${response.status}`);
+  const baseUrl = new URL(folderPath, document.baseURI);
+  const listing = new DOMParser().parseFromString(await response.text(), "text/html");
+  return [...listing.querySelectorAll("a[href]")]
+    .map(anchor => {
+      try {
+        const url = new URL(anchor.getAttribute("href"), baseUrl);
+        const relative = url.pathname.startsWith(baseUrl.pathname)
+          ? url.pathname.slice(baseUrl.pathname.length)
+          : "";
+        if (url.origin !== baseUrl.origin || !relative || relative.includes("/")) return null;
+        const name = decodeURIComponent(relative);
+        return extensionPattern.test(name) ? { name, url: url.href } : null;
+      } catch {
+        return null;
+      }
+    })
+    .filter(Boolean);
+}
+
+async function loadLocalReferenceFiles(files, quiet = false) {
+  const knownAwards = new Map(awards.map(award => [award.abbr.toUpperCase(), award]));
+  const matchingFiles = new Map();
+  for (const file of files) {
+    if (!/\.(png|jpe?g|webp)$/i.test(file.name)) continue;
+    const abbr = file.name.replace(/\.(png|jpe?g|webp)$/i, "").toUpperCase();
+    if (!knownAwards.has(abbr)) continue;
+    if (matchingFiles.has(abbr)) throw new Error(`Duplicate local ribbon image for ${knownAwards.get(abbr).abbr}.`);
+    matchingFiles.set(abbr, file);
+  }
+  if (!matchingFiles.size) return 0;
+  if (!crypto.subtle) throw new Error("This browser cannot verify duplicate image files.");
+  const imageOwners = new Map();
+  for (const [abbr, file] of matchingFiles) {
+    const source = file.blob || file;
+    const digest = await crypto.subtle.digest("SHA-256", await source.arrayBuffer());
+    const fingerprint = [...new Uint8Array(digest)]
+      .map(byte => byte.toString(16).padStart(2, "0"))
+      .join("");
+    const owner = imageOwners.get(fingerprint);
+    if (owner) {
+      throw new Error(`The same image file is assigned to ${knownAwards.get(owner).abbr} and ${knownAwards.get(abbr).abbr}.`);
+    }
+    imageOwners.set(fingerprint, abbr);
+  }
+  const nextReferences = new Map();
+  try {
+    for (const [abbr, file] of matchingFiles) {
+      nextReferences.set(abbr, file.url || URL.createObjectURL(file.blob || file));
+    }
+  } catch (error) {
+    releaseLocalUrls(nextReferences.values());
+    throw error;
+  }
+  releaseLocalUrls(localReferenceUrls.values());
+  localReferenceUrls = nextReferences;
+  const fillsMissing = [...localReferenceUrls.keys()]
+    .filter(abbr => !wikimedia[knownAwards.get(abbr).abbr]).length;
+  document.getElementById("local-references-status").textContent =
+    `Loaded ${localReferenceUrls.size} local images · ${fillsMissing} fill missing Wikimedia refs`;
+  if (!quiet) {
+    showNotice("Local ribbon images loaded in this browser only; they are not uploaded or saved.");
+    renderAwards();
+  }
+  return nextReferences.size;
+}
+
+function loadHaskinsCropFiles(files, quiet = false) {
+  const numberedFiles = new Map();
+  for (const file of files) {
+    const match = file.name.match(/^(\d+)\.png$/i);
+    if (!match) continue;
+    const number = String(Number(match[1]));
+    if (numberedFiles.has(number)) throw new Error(`Duplicate crop for slash sheet /${number}.`);
+    numberedFiles.set(number, file);
+  }
+  if (!numberedFiles.size) return 0;
+  const nextCrops = new Map();
+  try {
+    for (const [number, file] of numberedFiles) {
+      nextCrops.set(number, file.url || URL.createObjectURL(file.blob || file));
+    }
+  } catch (error) {
+    releaseLocalUrls(nextCrops.values());
+    throw error;
+  }
+  releaseLocalUrls(haskinsCropUrls.values());
+  haskinsCropUrls = nextCrops;
+  document.getElementById("haskins-crops-status").textContent =
+    `Loaded ${nextCrops.size} local crops · not uploaded or saved`;
+  if (!quiet) {
+    if (document.getElementById("haskins-dialog").open) {
+      document.getElementById("haskins-dialog").close();
+    }
+    showNotice("Local Haskins crops loaded. Open a page reference to compare.");
+    renderAwards();
+  }
+  return nextCrops.size;
+}
+
+async function loadHaskinsPdfBlob(blob, fileName, quiet = false) {
+  const signature = new TextDecoder().decode(await blob.slice(0, 5).arrayBuffer());
+  if (signature !== "%PDF-") throw new Error("The selected local guide is not a PDF.");
+  const previousUrl = haskinsGuideUrl;
+  haskinsGuideUrl = URL.createObjectURL(blob);
+  if (previousUrl) releaseLocalUrls([previousUrl]);
+  document.getElementById("haskins-load-status").textContent =
+    `Loaded locally: ${fileName} · not uploaded or saved`;
+  if (!quiet) showNotice("Haskins PDF loaded in this browser. Select a page reference to compare.");
+}
+
+async function loadLocalAssetsAutomatically() {
+  const errors = [];
+  try {
+    const response = await fetch(LOCAL_ASSET_PATHS.haskinsPdf, { cache: "no-store" });
+    if (response.ok) {
+      await loadHaskinsPdfBlob(await response.blob(), "local guide.pdf", true);
+    } else if (response.status === 404) {
+      document.getElementById("haskins-load-status").textContent =
+        `Local guide not found at ${LOCAL_ASSET_PATHS.haskinsPdf} · load a PDF manually`;
+    } else {
+      throw new Error(`${LOCAL_ASSET_PATHS.haskinsPdf}: HTTP ${response.status}`);
+    }
+  } catch (error) {
+    errors.push(`Haskins PDF: ${error.message}`);
+    document.getElementById("haskins-load-status").textContent = "Automatic guide load failed";
+  }
+
+  try {
+    const files = await localFolderFiles(LOCAL_ASSET_PATHS.haskinsCrops, /^\d+\.png$/i);
+    const count = loadHaskinsCropFiles(files, true);
+    if (!count) {
+      document.getElementById("haskins-crops-status").textContent =
+        `No local crops found in ${LOCAL_ASSET_PATHS.haskinsCrops}`;
+    }
+  } catch (error) {
+    errors.push(`Haskins crops: ${error.message}`);
+    document.getElementById("haskins-crops-status").textContent = "Automatic crop load failed";
+  }
+
+  try {
+    const listedFiles = await localFolderFiles(
+      LOCAL_ASSET_PATHS.ribbonImages,
+      /\.(png|jpe?g|webp)$/i
+    );
+    const files = await Promise.all(listedFiles.map(async file => {
+      const response = await fetch(file.url, { cache: "no-store" });
+      if (!response.ok) throw new Error(`${file.name}: HTTP ${response.status}`);
+      return { ...file, blob: await response.blob() };
+    }));
+    const count = await loadLocalReferenceFiles(files, true);
+    if (!count) {
+      document.getElementById("local-references-status").textContent =
+        `No local reference images found in ${LOCAL_ASSET_PATHS.ribbonImages}`;
+    }
+  } catch (error) {
+    errors.push(`Missing ribbon images: ${error.message}`);
+    document.getElementById("local-references-status").textContent = "Automatic image load failed";
+  }
+
+  if (errors.length) {
+    showNotice(`Some local assets could not be loaded automatically: ${errors.join("; ")}`, "error");
+  }
+  renderAwards();
 }
 
 function bindEvents() {
   document.getElementById("theme-toggle").addEventListener("click", event => {
     const nextTheme = event.currentTarget.getAttribute("aria-pressed") === "true" ? "light" : "dark";
     setTheme(nextTheme, true);
+  });
+  window.addEventListener("hashchange", () => {
+    const requested = location.hash.replace("#", "");
+    if (["problems", "awards", "documents", "palette"].includes(requested)) setPanel(requested);
   });
   document.querySelector(".tabbar").addEventListener("click", event => {
     const tab = event.target.closest("[data-panel]");
@@ -1122,6 +2197,22 @@ function bindEvents() {
     state.awardFilter = event.target.value;
     renderAwards();
   });
+  document.getElementById("symmetry-filter").addEventListener("change", event => {
+    state.symmetryFilter = event.target.value;
+    renderAwards();
+  });
+  document.getElementById("orientation-filter").addEventListener("change", event => {
+    state.orientationFilter = event.target.value;
+    renderAwards();
+  });
+  document.getElementById("framed-filter").addEventListener("change", event => {
+    state.framedFilter = event.target.value;
+    renderAwards();
+  });
+  document.getElementById("rating-filter").addEventListener("change", event => {
+    state.ratingFilter = event.target.value;
+    renderAwards();
+  });
   document.getElementById("document-search").addEventListener("input", event => {
     state.documentQuery = event.target.value;
     renderDocuments();
@@ -1138,6 +2229,34 @@ function bindEvents() {
     state.paletteFilter = event.target.value;
     renderPalette();
   });
+  document.getElementById("problems-body").addEventListener("click", event => {
+    const chip = event.target.closest("[data-show-award]");
+    if (chip) showAward(chip.dataset.showAward);
+  });
+  document.getElementById("panel-palette").addEventListener("change", event => {
+    const colorInput = event.target.closest("[data-palette-candidate]");
+    if (!colorInput) return;
+    const cable = colorInput.dataset.paletteCandidate;
+    const officialHex = paletteRecord(cable)?.hex;
+    if (colorInput.value.toLowerCase() === String(officialHex || "").toLowerCase()) {
+      delete state.paletteOverrides[cable];
+    } else {
+      state.paletteOverrides[cable] = colorInput.value.toUpperCase();
+    }
+    saveState(`Local review candidate saved for cable ${cable}.`);
+    renderAwards();
+    renderPalette();
+    renderProblems();
+  });
+  document.getElementById("panel-palette").addEventListener("click", event => {
+    const reset = event.target.closest("[data-palette-reset]");
+    if (!reset) return;
+    delete state.paletteOverrides[reset.dataset.paletteReset];
+    saveState(`Palette candidate reset for cable ${reset.dataset.paletteReset}.`);
+    renderAwards();
+    renderPalette();
+    renderProblems();
+  });
   document.getElementById("toggle-outline").addEventListener("change", event => {
     state.outline = event.target.checked;
     renderAwards();
@@ -1147,8 +2266,37 @@ function bindEvents() {
     renderAwards();
   });
   document.getElementById("awards-body").addEventListener("change", event => {
+    const confirmation = event.target.closest("[data-source-confirm]");
+    if (confirmation) {
+      const abbr = confirmation.dataset.sourceConfirm;
+      const suggested = suggestions.get(abbr)?.[0]?.record;
+      const owner = suggested && Object.entries(state.mappings)
+        .find(([mappedAbbr, documentId]) => mappedAbbr !== abbr && documentId === suggested.document_id);
+      if (confirmation.checked && owner) {
+        const ownerName = awards.find(award => award.abbr === owner[0])?.name || owner[0];
+        showNotice(`That PDF is already linked to ${ownerName}. Choose an unassigned PDF.`, "error");
+        renderAwards();
+        return;
+      }
+      if (confirmation.checked && suggested) {
+        state.mappings[abbr] = suggested.document_id;
+      } else if (suggested && state.mappings[abbr] === suggested.document_id) {
+        delete state.mappings[abbr];
+      }
+      saveState("MIL-STD source confirmation updated.");
+      render();
+      return;
+    }
     const select = event.target.closest("[data-source-map]");
     if (select) {
+      const owner = Object.entries(state.mappings)
+        .find(([abbr, documentId]) => abbr !== select.dataset.sourceMap && documentId === select.value);
+      if (select.value && owner) {
+        const ownerName = awards.find(award => award.abbr === owner[0])?.name || owner[0];
+        showNotice(`That PDF is already linked to ${ownerName}. Choose an unassigned PDF.`, "error");
+        renderAwards();
+        return;
+      }
       if (select.value) state.mappings[select.dataset.sourceMap] = select.value;
       else delete state.mappings[select.dataset.sourceMap];
       saveState("Source mapping updated. Review the source before giving it a GOOD rating.");
@@ -1161,23 +2309,25 @@ function bindEvents() {
       renderAwards();
       return;
     }
-    const pattern = event.target.closest("[data-pattern-abbr]");
-    if (pattern) {
-      const abbr = pattern.dataset.patternAbbr;
-      const tags = patternTags(awards.find(award => award.abbr === abbr));
-      if (pattern.checked) tags.add(pattern.dataset.pattern);
-      else tags.delete(pattern.dataset.pattern);
-      state.patterns[abbr] = [...tags];
-      if (tags.size) state.patternReviewed[abbr] = true;
-      saveState();
+    const classification = event.target.closest("[data-ribbon-classification]");
+    if (classification) {
+      const abbr = classification.dataset.ribbonClassification;
+      const current = state.ribbonClassifications[abbr] || {
+        symmetry: "",
+        orientation: "",
+        framed: false
+      };
+      state.ribbonClassifications[abbr] = {
+        ...current,
+        [classification.dataset.classificationField]: classification.type === "checkbox"
+          ? classification.checked
+          : classification.value
+      };
+      delete state.patterns[abbr];
+      delete state.patternReviewed[abbr];
+      saveState("Ribbon classification saved.");
       renderAwards();
       return;
-    }
-    const reviewed = event.target.closest("[data-pattern-reviewed]");
-    if (reviewed) {
-      state.patternReviewed[reviewed.dataset.patternReviewed] = reviewed.checked;
-      saveState();
-      renderAwards();
     }
   });
   document.getElementById("awards-body").addEventListener("click", event => {
@@ -1199,6 +2349,18 @@ function bindEvents() {
   document.getElementById("awards-body").addEventListener("error", event => {
     const image = event.target.closest(".reference-image");
     if (image) {
+      const localFallback = image.dataset.localFallbackSrc;
+      if (localFallback && image.src !== localFallback) {
+        image.src = localFallback;
+        image.alt = image.alt.replace("Wikimedia", "Local");
+        const link = image.closest("[data-reference-link]");
+        if (link) {
+          link.href = localFallback;
+          link.removeAttribute("title");
+          link.querySelector("[data-reference-caption]").textContent = "Local reference · not uploaded";
+        }
+        return;
+      }
       image.classList.add("hidden");
       const fallback = image.closest("td")?.querySelector("[data-image-fallback]");
       if (fallback) fallback.classList.remove("hidden");
@@ -1216,18 +2378,43 @@ function bindEvents() {
   document.getElementById("load-haskins").addEventListener("click", () => {
     document.getElementById("haskins-file").click();
   });
+  document.getElementById("load-haskins-crops").addEventListener("click", () => {
+    document.getElementById("haskins-crops-file").click();
+  });
+  document.getElementById("load-local-references").addEventListener("click", () => {
+    document.getElementById("local-references-file").click();
+  });
+  document.getElementById("local-references-file").addEventListener("change", async event => {
+    const files = [...(event.target.files || [])];
+    if (!files.length) return;
+    try {
+      const count = await loadLocalReferenceFiles(files);
+      if (!count) {
+        showNotice("No matching image names found. Name files with the exact award abbreviation, such as MOH.png.", "error");
+      }
+    } catch (error) {
+      showNotice(`Could not load local ribbon images: ${error.message}`, "error");
+    } finally {
+      event.target.value = "";
+    }
+  });
+  document.getElementById("haskins-crops-file").addEventListener("change", event => {
+    const files = [...(event.target.files || [])];
+    if (!files.length) return;
+    try {
+      const count = loadHaskinsCropFiles(files);
+      if (!count) showNotice("No numeric slash-sheet PNG crops were found.", "error");
+    } catch (error) {
+      showNotice(`Could not load Haskins crops: ${error.message}`, "error");
+    } finally {
+      event.target.value = "";
+    }
+  });
   document.getElementById("haskins-file").addEventListener("change", async event => {
     const file = event.target.files && event.target.files[0];
     if (!file) return;
     try {
-      const signature = new TextDecoder().decode(await file.slice(0, 5).arrayBuffer());
-      if (signature !== "%PDF-") throw new Error("The selected file is not a PDF.");
-      const previousUrl = haskinsGuideUrl;
-      haskinsGuideUrl = URL.createObjectURL(file);
-      if (previousUrl) URL.revokeObjectURL(previousUrl);
-      document.getElementById("haskins-load-status").textContent =
-        `Loaded locally: ${file.name} · not uploaded or saved`;
-      showNotice("Haskins PDF loaded in this browser. Select a page reference to compare.", "");
+      await loadHaskinsPdfBlob(file, file.name);
     } catch (error) {
       showNotice(`Could not load Haskins PDF: ${error.message}`, "error");
     } finally {
@@ -1236,23 +2423,26 @@ function bindEvents() {
   });
   document.getElementById("close-haskins").addEventListener("click", () => document.getElementById("haskins-dialog").close());
   window.addEventListener("beforeunload", () => {
-    if (haskinsGuideUrl) URL.revokeObjectURL(haskinsGuideUrl);
+    releaseLocalUrls([haskinsGuideUrl, ...haskinsCropUrls.values(), ...localReferenceUrls.values()].filter(Boolean));
   });
 }
 
 async function loadData() {
-  const [registryData, recipesData, paletteData, indexData, haskinsData] = await Promise.all([
+  const seedPromise = fetchJson(DATA_PATHS.qcSeed);
+  const [registryData, recipesData, paletteData, indexData, haskinsData, qcSeed] = await Promise.all([
     fetchJson(DATA_PATHS.registry),
     fetchJson(DATA_PATHS.recipes),
     fetchJson(DATA_PATHS.palette),
     fetchJson(DATA_PATHS.index),
-    fetchJson(DATA_PATHS.haskins)
+    fetchJson(DATA_PATHS.haskins),
+    seedPromise
   ]);
   if (!Array.isArray(registryData.records) || !Array.isArray(recipesData.records) ||
       !paletteData.colors || !Array.isArray(indexData.awards) || !indexData.wikimedia ||
       !haskinsData.document_pages || !Array.isArray(haskinsData.unresolved_documents)) {
     throw new Error("One or more pipeline data files have an invalid shape.");
   }
+  const uniqueImages = uniqueImageMappings(indexData.wikimedia, indexData.awards);
   const recipeMap = new Map();
   for (const record of recipesData.records) {
     if (recipeMap.has(record.document_id)) throw new Error(`Duplicate recipe record for ${record.document_id}.`);
@@ -1270,14 +2460,69 @@ async function loadData() {
   if (recipeMap.size !== documents.length) throw new Error("Recipe draft and registry record counts do not match.");
   documents.sort((a, b) => Number(a.slash_sheet_number) - Number(b.slash_sheet_number));
   awards = indexData.awards.map((award, index) => ({ ...award, precedence: index + 1 }));
+  ribbonGroups = normalizeRibbonGroups(qcSeed);
   suggestions = new Map(awards.map(award => [award.abbr, sourceSuggestion(award)]));
   palette = paletteData.colors;
-  wikimedia = indexData.wikimedia;
+  wikimedia = uniqueImages.mappings;
   haskinsPageMap = haskinsData.document_pages;
+  if (qcSeed && qcSeedVersion < BAKED_QC_VERSION && !savedQcStateInvalid) {
+    try {
+      if (qcSeed.source_registry_records !== documents.length || qcSeed.canonical_awards !== awards.length) {
+        throw new Error("The bundled QC review does not match the current source registry and award index.");
+      }
+      const seed = validateImport(qcSeed);
+      state.audit = seed.audit;
+      state.patterns = seed.patterns;
+      state.patternReviewed = seed.patternReviewed;
+      state.ribbonClassifications = seed.ribbonClassifications;
+      state.paletteOverrides = seed.paletteOverrides;
+      state.mappings = seed.mappings;
+      qcSeedVersion = BAKED_QC_VERSION;
+      unpairRevision = UNPAIR_REVISION;
+      cgmSheetRevision = CGM_SHEET_REVISION;
+      assignedSheetsRevision = ASSIGNED_SHEET_REVISION;
+      const conflictNotice = seed.mappingConflicts.length
+        ? ` Duplicate assignments were removed: ${seed.mappingConflicts.map(({ abbr, documentId, kept }) => `${abbr} was unlinked from ${documentId}, kept by ${kept}`).join("; ")}.`
+        : "";
+      saveState(`Baked QC review loaded from awards-ribbon-qc.json.${conflictNotice}`);
+    } catch (error) {
+      showNotice(`Bundled QC review was not loaded: ${error.message}. The existing QC state was left unchanged.`, "error");
+    }
+  }
   for (const [abbr, id] of Object.entries(state.mappings)) {
     if (!awards.some(award => award.abbr === abbr) || !documents.some(doc => doc.document_id === id)) {
       delete state.mappings[abbr];
     }
+  }
+  let appliedUnpair = false;
+  const removedPairings = [];
+  if (unpairRevision < UNPAIR_REVISION) {
+    for (const award of awards) {
+      if (!isUnpairedAward(award) || !state.mappings[award.abbr]) continue;
+      removedPairings.push(`#${award.precedence} ${award.abbr} from ${state.mappings[award.abbr]}`);
+      delete state.mappings[award.abbr];
+    }
+    unpairRevision = UNPAIR_REVISION;
+    appliedUnpair = true;
+  }
+  applyCoastGuardMedalSheet();
+  const assignedSheetUpdate = applyAssignedSheets();
+  const uniqueMappings = uniqueSourceMappings(state.mappings);
+  state.mappings = uniqueMappings.mappings;
+  if (uniqueMappings.conflicts.length) {
+    const details = uniqueMappings.conflicts
+      .map(({ abbr, documentId, kept }) => `${abbr} was unlinked; ${documentId} remains linked to ${kept}`)
+      .join("; ");
+    saveState(`Removed duplicate source assignments: ${details}.`);
+  }
+  if (appliedUnpair && removedPairings.length) {
+    saveState(`Unpaired source PDFs. Removed ${removedPairings.join("; ")}.`);
+  }
+  if (assignedSheetUpdate) {
+    const parts = [];
+    if (assignedSheetUpdate.retired.length) parts.push(`Removed ${assignedSheetUpdate.retired.join(", ")}`);
+    if (assignedSheetUpdate.linked.length) parts.push(`Linked slash sheets: ${assignedSheetUpdate.linked.join("; ")}`);
+    saveState(parts.length ? `${parts.join(". ")}.` : "Updated the saved award list.");
   }
   buildPaletteUsage();
   populateBranchFilter();
@@ -1290,6 +2535,15 @@ async function loadData() {
   document.getElementById("data-status").textContent =
     `${documents.length} source PDFs · ${awards.length} precedence rows · ${haskinsMapped} Haskins page candidates · ${wikimediaMapped}/${awards.length} Wikimedia refs${wikimediaOrphans ? ` · ${wikimediaOrphans} stale keys` : ""}`;
   render();
+  const requestedPanel = location.hash.replace("#", "");
+  if (["problems", "awards", "documents", "palette"].includes(requestedPanel)) setPanel(requestedPanel);
+  if (uniqueImages.conflicts.length) {
+    const details = uniqueImages.conflicts
+      .map(({ abbr, filename, kept }) => `${filename} was unlinked from ${abbr}; kept by ${kept}`)
+      .join("; ");
+    showNotice(`Removed duplicate Wikimedia image assignments: ${details}.`);
+  }
+  await loadLocalAssetsAutomatically();
 }
 
 loadTheme();

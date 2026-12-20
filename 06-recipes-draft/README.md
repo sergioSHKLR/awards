@@ -9,7 +9,17 @@ After building `05-slash-sheets-organized/source-registry.json`, run:
 python3 06-recipes-draft/extract_pdf_recipe_drafts.py
 ```
 
-The script writes `pdf-recipe-drafts.json` with size variants (including
+The script writes `pdf-recipe-drafts.json`. Each recipe starts with `branches`
+before the stripe rows. The codes are `usa`, `usar`, `arng`, `usn`, `usnr`,
+`usaf`, `usafr`, `ussf`, `usmc`, `usmcr`, `uscg`, `uscgr`, `dod`, and `all`.
+They come from the sheet title, including a wrapped second line. Reserve and
+combined-service phrases win over the shorter service name. Army Reserve
+Components covers both `usar` and `arng`. Department of the Air Force covers
+both `usaf` and `ussf`. `dod` is used when the title says Joint or Department
+of Defense. `all` means the title names no service. The sentence that approves
+the sheet for every Department of Defense agency is boilerplate and is ignored.
+When the sheet title names no service, the general-specification index is used
+if that index names one. The rest of the record has size variants (including
 streamers), finish, stripe
 widths, function, color names, cable numbers, and source page/line evidence.
 Stars and other device rows are kept distinct from stripes. Unusual tables

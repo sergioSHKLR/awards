@@ -1,0 +1,51 @@
+                                                                                                   INCH-POUND
+
+                                                                                               MIL-DTL-11589/9K
+                                                                                               8 November 2021
+                                                                                               SUPERSEDING
+                                                                                               MIL-DTL-11589/9J
+                                                                                               5 January 2017
+
+
+                                    DETAIL SPECIFICATION SHEET
+
+                               RIBBON, AMERICAN CAMPAIGN MEDAL
+
+                            This specification is approved for use by all
+                      Departments and Agencies of the Department of Defense.
+
+   The requirements for acquiring the product described herein shall consist of this specification
+   sheet and the latest issue of MIL-DTL-11589.
+
+COLOR PATTERN: REGULAR SIZE                                                                   FINISH: MOIRÉ
+TOTAL        WIDTH OF STRIPES             FUNCTION                         COLOR & CABLE NUMBER
+WIDTH        INCHES & METRIC             OF STRIPES            STRIPES                      FILLING YARN
+              1/32     0.8mm             Edge & Binder         Oriental Blue     HBW 67172
+              5/32     4.0mm                Ground             Oriental Blue     HBW 67172
+              1/16     1.6mm                Ground             White             HA   67101
+              1/16     1.6mm                Ground             Black             HAN  67138
+              1/16     1.6mm                Ground             Scarlet           HL   67111
+              1/16     1.6mm                Ground             White             HA   67101
+              3/16     4.7mm                Ground             Oriental Blue     HBW 67172
+
+ 1-3/8”                                                        Old Glory Blue            HCC       67178       White
+              1/8*        3.2mm              Ground            White                     HA        67101
+(35.0mm)                                                       Scarlet                   HL        67111     HA 67101
+
+              3/16        4.7mm             Ground             Oriental Blue             HBW       67172
+              1/16        1.6mm             Ground             White                     HA        67101
+              1/16        1.6mm             Ground             Scarlet                   HL        67111
+              1/16        1.6mm             Ground             Black                     HAN       67138
+              1/16        1.6mm             Ground             White                     HA        67101
+              5/32        4.0mm             Ground             Oriental Blue             HBW       67172
+              1/32        0.8mm          Edge & Binder         Oriental Blue             HBW       67172
+   *NOTE: 1/8 inch (3.2mm) width Center Stripe shall be triparted.
+
+
+
+
+    AMSC N/A                                                                                               FSC 8455
+
+                           Source: https://assist.dla.mil -- Downloaded: 2026-12-18T00:57Z
+                         Check the source to verify that this is the current version before use.
+

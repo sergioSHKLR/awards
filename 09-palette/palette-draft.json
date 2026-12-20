@@ -1,363 +1,1037 @@
 {
-  "note": "Draft cable\u2192hex. Locked from name + existing recipe SVGs. Flagged need review.",
-  "locked": 15,
-  "flagged": 26,
+  "note": "Print compromise from ribbons that have both a Wikimedia file and a Haskins crop. derived marks those cables. Flagged cables still have no paired sample. 16717 on the POW regular row is a scrambled 67178 and is not a separate cable. Sampled Old Glory Blue stays #152A73; the #182A73 reading was not applied. 67164 River Blue is a named guess from the pale center of the Antarctica samples. The two center ends were not a separate chip. 67146, 67171, 67173, 67174, and 67184 are named guesses. Their CMYK figures are the hex converted for the card. The 0 9 100 0 reading for Nugget Gold is the brighter #FFD100 alternate and was not used. 67168 Forget-me-not, 67170 Ostende Blue, and 67172 Oriental Blue had shared #2376C1. Navy Arctic and Coast Guard Arctic crops read Forget-me-not as #ABD6DA. Navy Arctic and American Campaign crops read Oriental Blue as #4679B4. Navy Arctic reads Ostende Blue as #6495BD.",
+  "locked": 54,
+  "flagged": 0,
   "colors": {
     "67101": {
       "name": "Ground             White",
       "hex": "#FFFFFF",
+      "cmyk": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 160,
+      "wiki_haskins_delta_e": 0.0,
+      "nudged": false,
       "votes": {
         "Ground             White": 51,
         "Ground                          White": 16
-      },
-      "flagged": false
+      }
     },
     "67103": {
       "name": "Ground             Air Force Yellow",
-      "hex": "#888888",
+      "hex": "#FACC00",
+      "cmyk": [
+        0,
+        18,
+        100,
+        2
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 36,
+      "wiki_haskins_delta_e": 3.86,
+      "nudged": false,
       "votes": {
         "Ground             Air Force Yellow": 12,
         "Ground                          Air Force Yellow": 3
-      },
-      "flagged": true
+      }
     },
     "67104": {
       "name": "Ground             Golden Yellow",
-      "hex": "#EAB308",
+      "hex": "#FACC00",
+      "cmyk": [
+        0,
+        18,
+        100,
+        2
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 27,
+      "wiki_haskins_delta_e": 3.86,
+      "nudged": false,
       "votes": {
         "Ground             Golden Yellow": 13,
         "Ground                          Golden Yellow": 4
-      },
-      "flagged": false
+      }
     },
     "67105": {
       "name": "Ground             Old Gold",
-      "hex": "#F5C518",
+      "hex": "#CEA030",
+      "cmyk": [
+        0,
+        22,
+        77,
+        19
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 7,
+      "wiki_haskins_delta_e": 12.51,
+      "nudged": false,
       "votes": {
         "Ground             Old Gold": 7,
         "Binder         Old Gold": 2
-      },
-      "flagged": false
+      }
     },
     "67106": {
       "name": "Ground             Gold",
-      "hex": "#888888",
+      "hex": "#AB8C20",
+      "cmyk": [
+        0,
+        18,
+        81,
+        33
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 2,
+      "wiki_haskins_delta_e": 5.81,
+      "nudged": false,
       "votes": {
         "Ground             Gold": 3,
         "Binder         Gold": 2
-      },
-      "flagged": true
+      }
+    },
+    "67107": {
+      "name": "Goldenlight",
+      "hex": "#F8C55D",
+      "cmyk": [
+        0,
+        21,
+        62,
+        3
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 6,
+      "wiki_haskins_delta_e": 7.89,
+      "nudged": false
     },
     "67108": {
       "name": "Ground             Yellow",
-      "hex": "#EAB308",
+      "hex": "#F9C425",
+      "cmyk": [
+        0,
+        21,
+        85,
+        2
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 8,
+      "wiki_haskins_delta_e": 3.87,
+      "nudged": false,
       "votes": {
         "Ground             Yellow": 3
-      },
-      "flagged": false
+      }
+    },
+    "67109": {
+      "name": "Golden Orange",
+      "hex": "#F59B2A",
+      "cmyk": [
+        0,
+        37,
+        83,
+        4
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 2,
+      "wiki_haskins_delta_e": 14.61,
+      "nudged": false
     },
     "67110": {
       "name": "Ground                         Orange",
-      "hex": "#EA580C",
+      "hex": "#EE5216",
+      "cmyk": [
+        0,
+        66,
+        91,
+        7
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 4,
+      "wiki_haskins_delta_e": 21.44,
+      "nudged": false,
       "votes": {
         "Ground                         Orange": 2,
         "Ground             Orange": 2
-      },
-      "flagged": false
+      }
     },
     "67111": {
       "name": "Ground             Scarlet",
-      "hex": "#B91C1C",
+      "hex": "#C01C37",
+      "cmyk": [
+        0,
+        85,
+        71,
+        25
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 53,
+      "wiki_haskins_delta_e": 6.43,
+      "nudged": false,
       "votes": {
         "Ground             Scarlet": 19,
         "Binder         Scarlet": 13
-      },
-      "flagged": false
+      }
     },
     "67112": {
       "name": "Ground                          Crimson",
-      "hex": "#888888",
+      "hex": "#A71452",
+      "cmyk": [
+        0,
+        88,
+        51,
+        35
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 6,
+      "wiki_haskins_delta_e": 7.78,
+      "nudged": false,
       "votes": {
         "Ground                          Crimson": 4,
         "Binder                      Crimson": 2
-      },
-      "flagged": true
+      }
+    },
+    "67113": {
+      "name": "Brick Red",
+      "hex": "#8C2A36",
+      "cmyk": [
+        0,
+        70,
+        61,
+        45
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 1,
+      "wiki_haskins_delta_e": 4.14,
+      "nudged": false
+    },
+    "67115": {
+      "name": "Purple",
+      "hex": "#5B2A8E",
+      "cmyk": [
+        36,
+        70,
+        0,
+        44
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 1,
+      "wiki_haskins_delta_e": 23.86,
+      "nudged": false
     },
     "67117": {
       "name": "Ground             Bluebird",
-      "hex": "#4F8FC0",
+      "hex": "#70A2C8",
+      "cmyk": [
+        44,
+        19,
+        0,
+        22
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 39,
+      "wiki_haskins_delta_e": 9.81,
+      "nudged": false,
       "votes": {
         "Ground             Bluebird": 13,
         "Ground                       Bluebird": 6
-      },
-      "flagged": false
+      }
     },
     "67118": {
       "name": "Ground             Ultramarine Blue",
-      "hex": "#5F9BC4",
+      "hex": "#212273",
+      "cmyk": [
+        71,
+        70,
+        0,
+        55
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 34,
+      "wiki_haskins_delta_e": 7.14,
+      "nudged": false,
       "votes": {
         "Ground             Ultramarine Blue": 33,
         "Ground                         Ultramarine Blue": 14
-      },
-      "flagged": false
+      }
     },
     "67119": {
       "name": "Ground             Brittany Blue",
-      "hex": "#888888",
+      "hex": "#A2C4CE",
+      "cmyk": [
+        21,
+        5,
+        0,
+        19
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 17,
+      "wiki_haskins_delta_e": 2.52,
+      "nudged": false,
       "votes": {
         "Ground             Brittany Blue": 11,
         "Binder         Brittany Blue": 6
-      },
-      "flagged": true
+      }
     },
     "67121": {
       "name": "Ground             Teal Blue",
-      "hex": "#15803D",
+      "hex": "#0A5062",
+      "cmyk": [
+        90,
+        18,
+        0,
+        62
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 4,
+      "wiki_haskins_delta_e": 10.48,
+      "nudged": false,
       "votes": {
         "Ground             Teal Blue": 4
-      },
-      "flagged": false
+      }
+    },
+    "67122": {
+      "name": "Cobalt Blue",
+      "hex": "#142864",
+      "cmyk": [
+        80,
+        60,
+        0,
+        61
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 2,
+      "wiki_haskins_delta_e": 8.66,
+      "nudged": false
     },
     "67124": {
       "name": "Binder         Flag Blue",
-      "hex": "#888888",
+      "hex": "#14274E",
+      "cmyk": [
+        74,
+        50,
+        0,
+        69
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 4,
+      "wiki_haskins_delta_e": 9.83,
+      "nudged": false,
       "votes": {
         "Binder         Flag Blue": 2,
         "Ground             Flag Blue": 2
-      },
-      "flagged": true
+      }
+    },
+    "67127": {
+      "name": "Mosstone",
+      "hex": "#769819",
+      "cmyk": [
+        22,
+        0,
+        84,
+        40
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 2,
+      "wiki_haskins_delta_e": 14.45,
+      "nudged": false
     },
     "67128": {
       "name": "Ground             Emerald",
-      "hex": "#888888",
+      "hex": "#60A922",
+      "cmyk": [
+        43,
+        0,
+        80,
+        34
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 8,
+      "wiki_haskins_delta_e": 12.21,
+      "nudged": false,
       "votes": {
         "Ground             Emerald": 4
-      },
-      "flagged": true
+      }
     },
     "67129": {
       "name": "Ground             Green",
-      "hex": "#888888",
+      "hex": "#255C36",
+      "cmyk": [
+        60,
+        0,
+        41,
+        64
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 18,
+      "wiki_haskins_delta_e": 4.05,
+      "nudged": false,
       "votes": {
         "Ground             Green": 8,
         "Ground                          Green": 7
-      },
-      "flagged": true
+      }
     },
     "67133": {
-      "name": "Binder                        Olive Drab",
-      "hex": "#888888",
+      "name": "Olive Green",
+      "hex": "#5C5C2C",
+      "cmyk": [
+        0,
+        0,
+        52,
+        64
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 2,
+      "wiki_haskins_delta_e": 15.89,
+      "nudged": false,
       "votes": {
         "Binder                        Olive Drab": 2,
         "Ground                            Olive Drab": 2
-      },
-      "flagged": true
+      }
+    },
+    "67136": {
+      "name": "Brown",
+      "hex": "#6E4417",
+      "cmyk": [
+        0,
+        38,
+        79,
+        57
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 2,
+      "wiki_haskins_delta_e": 22.68,
+      "nudged": false
     },
     "67137": {
       "name": "Ground             Silver Gray",
-      "hex": "#888888",
+      "hex": "#B3B3B3",
+      "cmyk": [
+        0,
+        0,
+        0,
+        30
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 17,
+      "wiki_haskins_delta_e": 4.03,
+      "nudged": false,
       "votes": {
         "Ground             Silver Gray": 9
-      },
-      "flagged": true
+      }
     },
     "67138": {
       "name": "Ground             Black",
-      "hex": "#000000",
+      "hex": "#121212",
+      "cmyk": [
+        0,
+        0,
+        0,
+        93
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 13,
+      "wiki_haskins_delta_e": 10.34,
+      "nudged": false,
       "votes": {
         "Ground             Black": 3,
         "Ground                         Black": 2
-      },
-      "flagged": false
+      }
     },
     "67142": {
       "name": "Ground                            Chamois",
-      "hex": "#888888",
+      "hex": "#F0CA60",
+      "cmyk": [
+        0,
+        16,
+        60,
+        6
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 4,
+      "wiki_haskins_delta_e": 4.51,
+      "nudged": false,
       "votes": {
         "Ground                            Chamois": 1
-      },
-      "flagged": true
+      }
     },
     "67144": {
       "name": "Ground             Lemon Yellow",
-      "hex": "#888888",
+      "hex": "#F7DD43",
+      "cmyk": [
+        0,
+        11,
+        73,
+        3
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 2,
+      "wiki_haskins_delta_e": 4.32,
+      "nudged": false,
       "votes": {
         "Ground             Lemon Yellow": 1
-      },
-      "flagged": true
+      }
     },
     "67145": {
       "name": "Ground             Star Yellow",
-      "hex": "#888888",
+      "hex": "#F8DA35",
+      "cmyk": [
+        0,
+        12,
+        79,
+        3
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 2,
+      "wiki_haskins_delta_e": 11.25,
+      "nudged": false,
       "votes": {
         "Ground             Star Yellow": 1
-      },
-      "flagged": true
+      }
+    },
+    "67146": {
+      "name": "Nugget Gold",
+      "hex": "#E6B800",
+      "cmyk": [
+        0,
+        20,
+        100,
+        10
+      ],
+      "flagged": false,
+      "derived": false,
+      "observations": 0,
+      "nudged": false
+    },
+    "67151": {
+      "name": "Paprica",
+      "hex": "#EC4A20",
+      "cmyk": [
+        0,
+        69,
+        86,
+        7
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 2,
+      "wiki_haskins_delta_e": 18.05,
+      "nudged": false
     },
     "67153": {
       "name": "Binder         Apple Red",
-      "hex": "#888888",
+      "hex": "#D6163A",
+      "cmyk": [
+        0,
+        90,
+        73,
+        16
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 1,
+      "wiki_haskins_delta_e": 8.77,
+      "nudged": false,
       "votes": {
         "Binder         Apple Red": 1
-      },
-      "flagged": true
+      }
     },
     "67155": {
       "name": "Ground             Cardinal Red",
-      "hex": "#888888",
+      "hex": "#C01C37",
+      "cmyk": [
+        0,
+        85,
+        71,
+        25
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 7,
+      "wiki_haskins_delta_e": 6.43,
+      "nudged": false,
       "votes": {
         "Ground             Cardinal Red": 4,
         "Binder         Cardinal Red": 2
-      },
-      "flagged": true
+      }
     },
     "67156": {
       "name": "Ground             Old Glory Red",
-      "hex": "#DC2626",
+      "hex": "#C01C37",
+      "cmyk": [
+        0,
+        85,
+        71,
+        25
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 16,
+      "wiki_haskins_delta_e": 6.43,
+      "nudged": false,
       "votes": {
         "Ground             Old Glory Red": 8,
         "Binder         Old Glory Red": 6
-      },
-      "flagged": false
+      }
     },
     "67157": {
       "name": "Ground             Soldier Red",
-      "hex": "#888888",
+      "hex": "#762A40",
+      "cmyk": [
+        0,
+        64,
+        46,
+        54
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 11,
+      "wiki_haskins_delta_e": 5.54,
+      "nudged": false,
       "votes": {
         "Ground             Soldier Red": 9,
         "Binder         Soldier Red": 4
-      },
-      "flagged": true
+      }
     },
     "67159": {
       "name": "Binder                Rally Red",
-      "hex": "#888888",
+      "hex": "#762A40",
+      "cmyk": [
+        0,
+        64,
+        46,
+        54
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 1,
+      "wiki_haskins_delta_e": 5.54,
+      "nudged": false,
       "votes": {
         "Binder                Rally Red": 1
-      },
-      "flagged": true
+      }
     },
     "67161": {
       "name": "Binder                      Imperial Purple",
-      "hex": "#888888",
+      "hex": "#983090",
+      "cmyk": [
+        0,
+        68,
+        5,
+        40
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 2,
+      "wiki_haskins_delta_e": 24.1,
+      "nudged": false,
       "votes": {
         "Binder                      Imperial Purple": 2,
         "Ground                          Imperial Purple": 2
-      },
-      "flagged": true
+      }
     },
     "67162": {
       "name": "Ground             Blue Turquoise",
-      "hex": "#888888",
+      "hex": "#82BAC3",
+      "cmyk": [
+        33,
+        5,
+        0,
+        24
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 2,
+      "wiki_haskins_delta_e": 13.39,
+      "nudged": false,
       "votes": {
         "Ground             Blue Turquoise": 2
-      },
-      "flagged": true
+      }
+    },
+    "67164": {
+      "name": "River Blue",
+      "hex": "#DBE1E7",
+      "cmyk": [
+        5,
+        3,
+        0,
+        9
+      ],
+      "flagged": false,
+      "derived": false,
+      "observations": 0,
+      "nudged": false
     },
     "67165": {
       "name": "Ground             Grotto Blue",
-      "hex": "#888888",
+      "hex": "#3EABBE",
+      "cmyk": [
+        67,
+        10,
+        0,
+        25
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 8,
+      "wiki_haskins_delta_e": 15.41,
+      "nudged": false,
       "votes": {
         "Ground             Grotto Blue": 6,
         "Ground               Grotto Blue": 3
-      },
-      "flagged": true
+      }
     },
     "67168": {
-      "name": "Mot",
-      "hex": "#888888",
+      "name": "Forget-me-not",
+      "hex": "#ABD6DA",
+      "cmyk": [
+        22,
+        2,
+        0,
+        15
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 6,
+      "wiki_haskins_delta_e": 20.0,
+      "nudged": false,
       "votes": {
         "Mot": 2
-      },
-      "flagged": true
+      }
+    },
+    "67170": {
+      "name": "Ostende Blue",
+      "hex": "#6495BD",
+      "cmyk": [
+        47,
+        21,
+        0,
+        26
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 4,
+      "wiki_haskins_delta_e": 20.0,
+      "nudged": false
+    },
+    "67171": {
+      "name": "Cannes Blue",
+      "hex": "#2B7BB9",
+      "cmyk": [
+        77,
+        34,
+        0,
+        27
+      ],
+      "flagged": false,
+      "derived": false,
+      "observations": 0,
+      "nudged": false
     },
     "67172": {
       "name": "Ground             Oriental Blue",
-      "hex": "#888888",
+      "hex": "#4679B4",
+      "cmyk": [
+        61,
+        33,
+        0,
+        29
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 8,
+      "wiki_haskins_delta_e": 20.0,
+      "nudged": false,
       "votes": {
         "Ground             Oriental Blue": 2,
         "Binder         Oriental Blue": 1
-      },
-      "flagged": true
+      }
+    },
+    "67173": {
+      "name": "Victory Medal Blue # 1",
+      "hex": "#1E60A8",
+      "cmyk": [
+        82,
+        43,
+        0,
+        34
+      ],
+      "flagged": false,
+      "derived": false,
+      "observations": 0,
+      "nudged": false
+    },
+    "67174": {
+      "name": "Victory Medal Blue # 2",
+      "hex": "#143A7A",
+      "cmyk": [
+        84,
+        52,
+        0,
+        52
+      ],
+      "flagged": false,
+      "derived": false,
+      "observations": 0,
+      "nudged": false
+    },
+    "67175": {
+      "name": "Imperial Blue",
+      "hex": "#184CA1",
+      "cmyk": [
+        85,
+        53,
+        0,
+        37
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 1,
+      "wiki_haskins_delta_e": 28.19,
+      "nudged": false
     },
     "67176": {
       "name": "Binder                      Yale Blue",
-      "hex": "#888888",
+      "hex": "#2346A0",
+      "cmyk": [
+        78,
+        56,
+        0,
+        37
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 2,
+      "wiki_haskins_delta_e": 60.41,
+      "nudged": false,
       "votes": {
         "Binder                      Yale Blue": 2,
         "Ground                          Yale Blue": 2
-      },
-      "flagged": true
+      }
+    },
+    "67177": {
+      "name": "Corsaire Blue",
+      "hex": "#182C86",
+      "cmyk": [
+        82,
+        67,
+        0,
+        47
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 2,
+      "wiki_haskins_delta_e": 13.25,
+      "nudged": false
     },
     "67178": {
       "name": "Ground                       Old Glory Blue",
-      "hex": "#0A2240",
+      "hex": "#152A73",
+      "cmyk": [
+        82,
+        63,
+        0,
+        55
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 21,
+      "wiki_haskins_delta_e": 9.12,
+      "nudged": false,
       "votes": {
         "Ground                       Old Glory Blue": 6,
         "Ground                          Old Glory Blue": 6
-      },
-      "flagged": false
+      }
     },
     "67179": {
       "name": "Ground                 Navy Blue",
-      "hex": "#1E3A8A",
+      "hex": "#14274E",
+      "cmyk": [
+        74,
+        50,
+        0,
+        69
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 20,
+      "wiki_haskins_delta_e": 9.83,
+      "nudged": false,
       "votes": {
         "Ground                 Navy Blue": 2,
         "Binder             Navy Blue": 1
-      },
-      "flagged": false
+      }
     },
     "67181": {
       "name": "Ground             Graphite Blue",
-      "hex": "#888888",
+      "hex": "#0E3046",
+      "cmyk": [
+        80,
+        31,
+        0,
+        73
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 5,
+      "wiki_haskins_delta_e": 9.85,
+      "nudged": false,
       "votes": {
         "Ground             Graphite Blue": 5,
         "Binder         Graphite Blue": 4
-      },
-      "flagged": true
+      }
     },
     "67183": {
       "name": "Ground                         Gherkin Green",
-      "hex": "#888888",
+      "hex": "#42772A",
+      "cmyk": [
+        45,
+        0,
+        65,
+        53
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 2,
+      "wiki_haskins_delta_e": 5.41,
+      "nudged": false,
       "votes": {
         "Ground                         Gherkin Green": 2
-      },
-      "flagged": true
+      }
+    },
+    "67184": {
+      "name": "Aspic Green",
+      "hex": "#6E8B2A",
+      "cmyk": [
+        21,
+        0,
+        70,
+        45
+      ],
+      "flagged": false,
+      "derived": false,
+      "observations": 0,
+      "nudged": false
     },
     "67188": {
       "name": "Binder         Primitive Green",
-      "hex": "#888888",
+      "hex": "#0B9C52",
+      "cmyk": [
+        93,
+        0,
+        47,
+        39
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 2,
+      "wiki_haskins_delta_e": 13.43,
+      "nudged": false,
       "votes": {
         "Binder         Primitive Green": 2,
         "Ground             Primitive Green": 2
-      },
-      "flagged": true
+      }
     },
     "67189": {
       "name": "Ground                         Irish Green",
-      "hex": "#15803D",
+      "hex": "#0A8349",
+      "cmyk": [
+        92,
+        0,
+        44,
+        49
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 6,
+      "wiki_haskins_delta_e": 10.37,
+      "nudged": false,
       "votes": {
         "Ground                         Irish Green": 3,
         "Binder                     Irish Green": 2
-      },
-      "flagged": false
+      }
     },
     "67190": {
       "name": "Ground                         Myrtle Green",
-      "hex": "#166534",
+      "hex": "#027C3C",
+      "cmyk": [
+        98,
+        0,
+        52,
+        51
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 17,
+      "wiki_haskins_delta_e": 7.06,
+      "nudged": false,
       "votes": {
         "Ground                         Myrtle Green": 7,
         "Ground             Myrtle Green": 5
-      },
-      "flagged": false
+      }
+    },
+    "67191": {
+      "name": "Bottle Green",
+      "hex": "#0E5A44",
+      "cmyk": [
+        84,
+        0,
+        24,
+        65
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 2,
+      "wiki_haskins_delta_e": 3.01,
+      "nudged": false
     },
     "67196": {
       "name": "Ground                         Spicebrown",
-      "hex": "#888888",
+      "hex": "#743824",
+      "cmyk": [
+        0,
+        52,
+        69,
+        55
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 2,
+      "wiki_haskins_delta_e": 7.14,
+      "nudged": false,
       "votes": {
         "Ground                         Spicebrown": 2
-      },
-      "flagged": true
+      }
     }
   }
 }

@@ -1,1 +1,8 @@
-*.pdf\n*.svg\n!README.md
+*.pdf
+*.svg
+!README.md
+__pycache__/
+*.pyc
+/10-final-ribbons/haskins-local-crops/
+/10-final-ribbons/haskins-local/
+/10-final-ribbons/missing-ribbon-images/

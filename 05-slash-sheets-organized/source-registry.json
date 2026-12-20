@@ -5,14 +5,14 @@
   "records": [
     {
       "document_id": "MIL-DTL-11589/1",
-      "document_type": "general_specification",
+      "document_type": "award_specification",
       "slash_sheet_number": "1",
-      "designation": "MIL-DTL-11589/1",
-      "revision": null,
-      "supersedes": null,
-      "source_pdf": "Army Commendation Medal.pdf",
-      "official_title": "RIBBON, AWARDS, GENERAL SPECIFICATION FOR",
-      "sha256": "8e197d1711075c65f0f9af90674592b0239c98b4c993437b5bf072caa272642b"
+      "designation": "MIL-DTL-11589/1K",
+      "revision": "K",
+      "supersedes": "MIL-DTL-11589/1J",
+      "source_pdf": "Air and Space Commendation Medal Department of the.pdf",
+      "official_title": "RIBBON, AIR AND SPACE COMMENDATION MEDAL, DEPARMENT OF THE AIR FORCE",
+      "sha256": "4bef3bc159a9d8e462c6acb02a845ba28803749477ff0a89c27655829e30555d"
     },
     {
       "document_id": "MIL-DTL-11589/2",
@@ -134,6 +134,17 @@
       "source_pdf": "Armed Forces Expeditionary Medal-2.pdf",
       "official_title": "RIBBON, ARMED FORCES EXPEDITIONARY MEDAL",
       "sha256": "5723b4f457ac2cac7e4a210f7df54dfb5f438af19ce7582560df117bac180776"
+    },
+    {
+      "document_id": "MIL-DTL-11589/13",
+      "document_type": "award_specification",
+      "slash_sheet_number": "13",
+      "designation": "MIL-DTL-11589/13J",
+      "revision": "J",
+      "supersedes": "MIL-DTL-11589/13H",
+      "source_pdf": "Armed Forces Reserve Medal.pdf",
+      "official_title": "RIBBON, ARMED FORCES RESERVE MEDAL",
+      "sha256": "d66cb9ea6946894d7e9b9c195d1bc99a623da161a5ef207775ca2529d3931d83"
     },
     {
       "document_id": "MIL-DTL-11589/17",
@@ -518,7 +529,7 @@
       "supersedes": "MIL-DTL-11589/105G",
       "source_pdf": "Navy Expert Rifleman-2.pdf",
       "official_title": "RIBBON, EXPERT RIFLEMAN, U.S. NAVY",
-      "sha256": "e9de42a8ecbe60b0edf59826cb5909bb8b7df4364d069f1f4dc748d70d228b5f"
+      "sha256": "ca68f42efe1f83213048f2125e725b1360c7be85d9bb0ca7b5e3059c6c97c43e"
     },
     {
       "document_id": "MIL-DTL-11589/106",
@@ -563,6 +574,17 @@
       "source_pdf": "Marine Corps Selected Reserve Medal-2.pdf",
       "official_title": "RIBBON, SELECTED MARINE CORPS RESERVE MEDAL",
       "sha256": "46a4f270c421e11292d2577199674b9459456e0e351e2da193c938072a97d1d6"
+    },
+    {
+      "document_id": "MIL-DTL-11589/125",
+      "document_type": "award_specification",
+      "slash_sheet_number": "125",
+      "designation": "MIL-DTL-11589/125H",
+      "revision": "H",
+      "supersedes": "MIL-DTL-11589/125G",
+      "source_pdf": "Presidential Unit Citation U.S. Navy.pdf",
+      "official_title": "RIBBON, PRESIDENTIAL UNIT CITATION U. S. NAVY",
+      "sha256": "8e5e93efd5660e6adcd6626f4355ffa2660c0cf7e3d9399302f05f5fa0cfb94a"
     },
     {
       "document_id": "MIL-DTL-11589/126",

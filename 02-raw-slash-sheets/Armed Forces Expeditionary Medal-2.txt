@@ -1,0 +1,47 @@
+                                                                                              INCH-POUND
+
+                                                                                              MIL-DTL-11589/12J
+                                                                                              23 January 2019
+                                                                                              SUPERSEDING
+                                                                                              MIL-DTL-11589/12H
+                                                                                              23 January 2014
+
+
+                                    DETAIL SPECIFICATION SHEET
+
+                       RIBBON, ARMED FORCES EXPEDITIONARY MEDAL
+
+                            This specification is approved for use by all
+                      Departments and Agencies of the Department of Defense
+
+    The requirements for acquiring the product described herein shall consist of this specification
+    sheet and the latest issue of MIL-DTL-11589.
+
+  COLOR PATTERN: REGULAR SIZE                                                   FINISH: MOIRÉ
+ TOTAL    WIDTH OF STRIPES   FUNCTION                                   COLOR & CABLE NUMBER
+ WIDTH   INCHES & METRIC    OF STRIPES                        STRIPES                     FILLING YARN
+           1/32     0.8mm   Edge & Binder                     Green          HAD 67129
+           1/16     1.6mm      Ground                         Green          HAD 67129
+           3/32     2.4mm      Ground                         Golden Yellow  HD   67104
+           3/32     2.4mm      Ground                         Spicebrown     HCV 67196
+           3/32     2.4mm      Ground                         Black          HAN 67138
+           7/32     5.5mm      Ground                         Bluebird       HR   67117
+  1-3/8”   1/16     1.6mm      Ground                         Ultramarine    HS   67118        White
+(35.0mm)   1/16     1.6mm      Ground                         Blue
+                                                              White          HA   67101      HA 67101
+           1/16     1.6mm      Ground                         Scarlet        HL   67111
+           7/32     5.5mm      Ground                         Bluebird       HR   67117
+           3/32     2.4mm      Ground                         Black          HAN 67138
+           3/32     2.4mm      Ground                         Spicebrown     HCV 67196
+           3/32     2.4mm      Ground                         Golden Yellow  HD   67104
+           1/16     1.6mm      Ground                         Green          HAD 67129
+           1/32     0.8mm   Edge & Binder                     Green          HAD 67129
+
+
+
+
+    AMSC N/A                                                                                           FSC 8455
+
+                           Source: https://assist.dla.mil -- Downloaded: 2026-12-17T19:21Z
+                         Check the source to verify that this is the current version before use.
+

@@ -4,6 +4,10 @@ Pipeline that turns MIL-DTL-11589 slash sheets, Wikimedia SVGs, and the Haskins 
 
 Scope: ~125 awards a veteran up to roughly 100 years of age might have. Initially ribbons only; suspension ribbons and medal shapes come later.
 
+The current QC preview includes regular and miniature ribbon bars only.
+Neck ribbons, medal suspension drapes, and medal-blank geometry are outside
+this stage.
+
 ## Intentions
 
 - Prefer recipes over static SVGs. One palette of cable-to-hex values plus a stripe array builds every ribbon. Static SVGs from Wikimedia are inconsistent (different authors, different software, different patterns) and are used only as reference.
@@ -53,17 +57,21 @@ The root `index.html` is the source-driven QC page and GitHub Pages landing
 page. It preserves fixed U.S. precedence and shows generated ribbon previews,
 source-document evidence, and visual references.
 
-The QC page now includes a metadata-only Haskins page index for 124 source
-records; the general-specification `/1` is deliberately excluded because the
-guide uses `/1` for the U.S. Air Force Commendation Medal. The page reference
+The QC page now includes a metadata-only Haskins page index. Slash sheet `/1`
+is the Air and Space Commendation Medal. The general-specification supplement
+is kept beside the registry and is not indexed as a ribbon. The page reference
 follows each row's selected source record, so an unconfirmed source suggestion
 also means an unconfirmed Haskins page candidate. Load your copy of the August
 2024 PDF in the page to compare it locally; the guide itself is not included in
 this repository. These references are not verified until the source mapping
 and visual comparison are checked.
 
-Wikimedia filenames are mapped for 99 of the 122 precedence rows; 23 have no
-current mapping, and two stale keys do not match a current award abbreviation.
+Wikimedia filenames are mapped for all 120 precedence rows. The 1998–2001
+Coast Guard Medal row was removed. The current Coast Guard Medal remains `CGM`.
+The combined Air Force Overseas row was removed; the short-tour and long-tour
+files stay on `AFOSR-ST` and `AFOSR`. `DSSM` uses the Defense Superior Service Medal ribbon;
+the distinguished-service file belongs to `DDSM`. Stale keys `CAB` and `CGE`
+were removed because they do not match a current award.
 External previews may not load. Do not approve geometry or color without a
 usable comparison. Generated previews use provisional colors and normalized
 stripe widths, not print dimensions.
@@ -81,17 +89,55 @@ drafts. Serve the repository over HTTP to load local JSON files:
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000/`. Ratings and pattern tags are stored in the
-browser; use **Export QC** to back up or transfer them.
+Open `http://localhost:8000/`. The bundled review at
+`10-final-ribbons/awards-ribbon-qc.json` fills in review fields that are missing
+from this browser's saved QC state, once per browser profile; existing values
+take precedence. New ratings, source mappings, ribbon classifications, and
+local palette candidates are stored in the browser; use **Export QC** to back
+them up or transfer them.
+Each alternate MIL-STD dropdown lists only PDFs not linked to another award and
+shows the live count available for that award. A PDF or reference image cannot
+be assigned to multiple awards. Existing duplicate PDF links are reduced to
+one by fixed award precedence, with the duplicate called out in the QC notice;
+duplicate local image files are rejected.
 
-To compare Haskins pages, click **Load Haskins PDF** and choose the August 2024
-guide. The PDF is read as a local browser file and is neither uploaded nor
-saved by this page. The page index can be regenerated with Poppler's
+For automatic local loading, put your guide at
+`10-final-ribbons/haskins-local/guide.pdf`, generated Haskins crops in
+`10-final-ribbons/haskins-local-crops/`, and missing reference images in
+`10-final-ribbons/missing-ribbon-images/`. Serve the repository with the local
+HTTP server described above; the QC page discovers files in those folders at
+startup. The guide, crops, and missing images are git-ignored and stay on your
+machine. Automatic folder discovery requires a server that provides directory
+indexes; if it is unavailable, the page keeps the manual **Load Haskins PDF**,
+**Load Haskins crops**, and **Load missing ribbon images** controls as fallback.
+
+Name local PNG, JPEG, or WebP images with exact award abbreviations (for
+example `MOH.png`). They provide local-only references for unmapped or
+unavailable Wikimedia images and are neither uploaded nor persisted; load
+them again in a later browser session. In Cable palette, the color picker
+records a local review candidate and updates previews without changing the
+source palette JSON.
+
+To compare Haskins pages, place the August 2024 guide in the local path above,
+or click **Load Haskins PDF** and choose it manually. The PDF is read by the
+browser and is neither uploaded nor saved by this page. The page index can be regenerated with Poppler's
 `pdftotext` and `pdfinfo` tools:
 
 ```sh
 python3 10-final-ribbons/build_haskins_page_map.py --pdf /path/to/your-guide.pdf
 ```
+
+With permission for local-only reproduction, generate full-size ribbon crops
+from the guide. The QC page loads them automatically from the output folder;
+you can also select the folder manually with **Load Haskins crops**:
+
+```sh
+python3 10-final-ribbons/build_haskins_local_crops.py --pdf /path/to/your-guide.pdf
+```
+
+The generated `10-final-ribbons/haskins-local-crops/` directory is git-ignored;
+do not commit or redistribute its images. The crops show regular/full-size
+ribbon bars only, not neck ribbons or suspension drapes.
 
 ## Supplemental Awards and Future Medal Drapes
 
@@ -117,7 +163,6 @@ ribbon recipe and must not exclude an award because its name contains "medal".
 ## Future
 
 - Visually verify Haskins page candidates against the source-to-award mappings.
-- Fill the 23 missing Wikimedia references and remove the two stale keys.
 - Validate the supplemental foreign-award candidates.
 - Build medal suspension drapes from verified ribbon recipes and medal blanks.
 - Fold the finished ribbon set and builder into the memorial / Shadowbox repo.
