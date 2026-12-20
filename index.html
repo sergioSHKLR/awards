@@ -149,7 +149,7 @@ tr.grouped td.branch { padding-left: 18px; }
 .mapping-tools select { width: 100%; margin-top: 6px; font-size: 11px; }
 .suggestion { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 5px; color: var(--muted); font-size: 11px; }
 .preview-cell { width: 210px; }
-.ribbon-frame { width: 180px; max-width: 100%; aspect-ratio: 1024 / 280; overflow: hidden; background: var(--preview-bg); border: 1px solid var(--border-strong); border-radius: 3px; }
+.ribbon-frame { box-sizing: content-box; width: 178px; max-width: calc(100% - 2px); aspect-ratio: 1024 / 280; overflow: hidden; background: var(--preview-bg); border: 1px solid var(--border-strong); border-radius: 3px; }
 .ribbon-frame svg { display: block; width: 100%; height: 100%; }
 .preview-empty { display: grid; width: 180px; max-width: 100%; min-height: 50px; place-items: center; padding: 6px; color: var(--muted); background: var(--panel-soft); border: 1px dashed var(--border-strong); font-size: 11px; text-align: center; }
 .variant-select { display: block; width: 180px; max-width: 100%; min-height: 30px; margin-top: 5px; font-size: 11px; }
@@ -281,6 +281,7 @@ dialog::backdrop { background: var(--dialog-backdrop); }
         <p>Review source identity, extracted construction, generated preview, and reference evidence.</p>
       </div>
       <div class="masthead-tools">
+        <a href="qc-final.html">Final OK</a>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark theme" aria-pressed="false">Dark mode: off</button>
         <div class="data-status" id="data-status" role="status" aria-live="polite">Loading source data…</div>
       </div>
@@ -921,6 +922,16 @@ function stripePaint(row) {
   };
 }
 
+function fabricMarkup(turned) {
+  if (!state.fabric) return "";
+  // ribbon template.svg: 15 bars, 25% black. A turned bar (NPUC) runs the bars
+  // vertically and drops the criss-cross selvedge, which sits outside the visible weave.
+  const d = turned
+    ? "M4.826 0h9.449v280H4.826zM24.151 0h9.449v280H24.151zM43.476 0h9.449v280H43.476zM62.801 0h9.449v280H62.801zM82.126 0h9.449v280H82.126zM101.451 0h9.449v280H101.451zM120.776 0h9.449v280H120.776zM140.101 0h9.449v280H140.101zM159.426 0h9.449v280H159.426zM178.751 0h9.449v280H178.751zM198.076 0h9.449v280H198.076zM217.401 0h9.449v280H217.401zM236.726 0h9.449v280H236.726zM256.051 0h9.449v280H256.051zM275.376 0h9.449v280H275.376zM294.701 0h9.449v280H294.701zM314.026 0h9.449v280H314.026zM333.351 0h9.449v280H333.351zM352.675 0h9.449v280H352.675zM372.001 0h9.449v280H372.001zM391.326 0h9.449v280H391.326zM410.651 0h9.449v280H410.651zM429.976 0h9.449v280H429.976zM449.300 0h9.449v280H449.300zM468.625 0h9.449v280H468.625zM487.951 0h9.449v280H487.951zM507.276 0h9.449v280H507.276zM526.601 0h9.449v280H526.601zM545.926 0h9.449v280H545.926zM565.250 0h9.449v280H565.250zM584.576 0h9.449v280H584.576zM603.900 0h9.449v280H603.900zM623.226 0h9.449v280H623.226zM642.551 0h9.449v280H642.551zM661.875 0h9.449v280H661.875zM681.201 0h9.449v280H681.201zM700.525 0h9.449v280H700.525zM719.851 0h9.449v280H719.851zM739.176 0h9.449v280H739.176zM758.500 0h9.449v280H758.500zM777.826 0h9.449v280H777.826zM797.150 0h9.449v280H797.150zM816.476 0h9.449v280H816.476zM835.801 0h9.449v280H835.801zM855.125 0h9.449v280H855.125zM874.451 0h9.449v280H874.451zM893.775 0h9.449v280H893.775zM913.101 0h9.449v280H913.101zM932.425 0h9.449v280H932.425zM951.750 0h9.449v280H951.750zM971.076 0h9.449v280H971.076zM990.400 0h9.449v280H990.400zM1009.726 0h9.449v280H1009.726z"
+    : "M23.528 0h976.944v9.449H23.528zm0 19.325h976.944v9.449H23.528zm0 19.325h976.944v9.45H23.528zm0 19.325h976.944v9.45H23.528zm0 19.325h976.944v9.45H23.528zm0 19.325h976.944v9.45H23.528zm0 19.325h976.944v9.45H23.528zm0 19.326h976.944v9.448H23.528zm0 19.324h976.944v9.45H23.528zm0 19.326h976.944v9.449H23.528zm0 19.324h976.944v9.45H23.528zm0 19.326h976.944v9.449H23.528zm0 19.325h976.944v9.449H23.528zm0 19.325h976.944v9.449H23.528zm0 19.325h976.944V280H23.528zM0 9.449h23.528v9.449H0zm0 19.325h23.528v9.449H0zm0 19.325h23.528v9.449H0zm0 19.325h23.528v9.449H0zM0 86.75h23.528v9.448H0zm0 19.324h23.528v9.45H0zM0 125.4h23.528v9.448H0zm0 19.324h23.528v9.45H0zm0 19.326h23.528v9.448H0zm0 19.325h23.528v9.448H0zM0 202.7h23.528v9.448H0zm0 19.325h23.528v9.449H0zm0 19.325h23.528v9.449H0zm0 19.325h23.528v9.449H0zM1000.472 9.663H1024v9.449h-23.528zm0 19.325H1024v9.449h-23.528zm0 19.325H1024v9.449h-23.528zm0 19.325H1024v9.449h-23.528zm0 19.325H1024v9.449h-23.528zm0 19.325H1024v9.449h-23.528zm0 19.325H1024v9.45h-23.528zm0 19.325H1024v9.45h-23.528zm0 19.325H1024v9.45h-23.528zm0 19.325H1024v9.45h-23.528zm0 19.326H1024v9.448h-23.528zm0 19.325H1024v9.448h-23.528zm0 19.325H1024v9.449h-23.528zm0 19.325H1024v9.449h-23.528z";
+  return `<path fill="#000" fill-opacity=".25" fill-rule="evenodd" pointer-events="none" d="${d}"/>`;
+}
+
 function buildDiagonalRibbonSvg(record, section) {
   const layout = section.stripe_layout;
   const stripes = section.rows.filter(row => row.type === "stripe" && parseWidth(row.width_raw) > 0);
@@ -934,32 +945,42 @@ function buildDiagonalRibbonSvg(record, section) {
   const bandWidth = parseWidth(band.width_raw) * pxPerInch;
   const fieldWidth = parseWidth(field.width_raw) * pxPerInch;
   const period = bandWidth + fieldWidth;
-  if (!Number.isFinite(angle) || !Number.isFinite(inset) || inset < 0 || inset * 2 >= 280 || !(period > 0)) return "";
+  if (!Number.isFinite(angle) || !Number.isFinite(inset) || inset < 0 || inset * 2 >= 1024 || !(period > 0)) return "";
   const upperRight = String(layout.from || "").toLowerCase().includes("right");
   const sin = Math.sin(angle);
   const cos = Math.cos(angle);
   const nx = upperRight ? sin : -sin;
   const ny = cos;
   if (Math.abs(nx) < 1e-6) return "";
-  const top = inset;
-  const bottom = 280 - inset;
-  const ts = [0, 1024].flatMap(x => [top, bottom].map(y => x * nx + y * ny));
+  // The sheet's 1/32 inset is the selvedge, the left and right of the worn bar.
+  const left = inset;
+  const right = 1024 - inset;
+  const ts = [left, right].flatMap(x => [0, 280].map(y => x * nx + y * ny));
   const tMin = Math.min(...ts);
   const tMax = Math.max(...ts);
-  const tCenter = 512 * nx + ((top + bottom) / 2) * ny;
+  const tCenter = ((left + right) / 2) * nx + 140 * ny;
   const dx = upperRight ? -cos : cos;
   const dy = sin;
   const svgId = `r-${safeId(record.document_id)}-${safeId(section.variant)}`;
   const fieldPaint = stripePaint(field);
   const bandPaint = stripePaint(band);
   const lines = [];
-  const k0 = Math.floor((tMin - tCenter) / period) - 1;
-  const k1 = Math.ceil((tMax - tCenter) / period) + 1;
-  for (let k = k0; k <= k1; k += 1) {
-    const t = tCenter + k * period;
-    const midY = (top + bottom) / 2;
-    const midX = (t - midY * ny) / nx;
-    lines.push(`<line x1="${(midX - dx * 1600).toFixed(2)}" y1="${(midY - dy * 1600).toFixed(2)}" x2="${(midX + dx * 1600).toFixed(2)}" y2="${(midY + dy * 1600).toFixed(2)}" stroke="${bandPaint.fill}" stroke-width="${bandWidth.toFixed(2)}"/>`);
+  const bandCount = Number(layout.band_count);
+  const pushLine = midX => {
+    lines.push(`<line x1="${(midX - dx * 1600).toFixed(2)}" y1="${(140 - dy * 1600).toFixed(2)}" x2="${(midX + dx * 1600).toFixed(2)}" y2="${(140 + dy * 1600).toFixed(2)}" stroke="${bandPaint.fill}" stroke-width="${bandWidth.toFixed(2)}"/>`);
+  };
+  if (bandCount >= 2) {
+    // The sheet period also paints corner stubs. band_count is the worn drawing.
+    const margin = inset + bandWidth / 2;
+    const span = 1024 - margin * 2;
+    for (let i = 0; i < bandCount; i += 1) pushLine(margin + span * (i / (bandCount - 1)));
+  } else {
+    const k0 = Math.floor((tMin - tCenter) / period) - 1;
+    const k1 = Math.ceil((tMax - tCenter) / period) + 1;
+    for (let k = k0; k <= k1; k += 1) {
+      const t = tCenter + k * period;
+      pushLine((t - 140 * ny) / nx);
+    }
   }
   const draftPattern = `<pattern id="draft-${svgId}" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" stroke="#000" stroke-opacity=".35" stroke-width="2"/></pattern>`;
   const hatch = bandPaint.unresolved
@@ -968,36 +989,45 @@ function buildDiagonalRibbonSvg(record, section) {
   const fieldHatch = fieldPaint.unresolved
     ? `<rect width="1024" height="280" fill="url(#draft-${svgId})"/>`
     : "";
-  const fabric = state.fabric
-    ? `<pattern id="fabric-${svgId}" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M0 2H8M0 6H8" stroke="#fff" stroke-opacity=".1"/><path d="M2 0V8M6 0V8" stroke="#000" stroke-opacity=".12"/></pattern><rect width="1024" height="280" fill="url(#fabric-${svgId})" pointer-events="none"/>`
-    : "";
+  const fabric = fabricMarkup();
   const outline = state.outline
     ? `<rect x="2" y="2" width="1020" height="276" fill="none" stroke="#000" stroke-width="4"/>`
     : "";
   const title = `${record.document_id} ${section.variant} diagonal ribbon preview`;
-  return `<svg viewBox="0 0 1024 280" role="img" aria-label="${escapeHtml(title)}"><defs>${draftPattern}<clipPath id="clip-${svgId}"><rect x="0" y="${top.toFixed(2)}" width="1024" height="${(bottom - top).toFixed(2)}"/></clipPath></defs><rect width="1024" height="280" fill="${fieldPaint.fill}"/>${fieldHatch}<g clip-path="url(#clip-${svgId})">${lines.join("")}${hatch}</g>${fabric}${outline}</svg>`;
+  return `<svg viewBox="0 0 1024 280" role="img" aria-label="${escapeHtml(title)}"><defs>${draftPattern}<clipPath id="clip-${svgId}"><rect x="${left.toFixed(2)}" y="0" width="${(right - left).toFixed(2)}" height="280"/></clipPath></defs><rect width="1024" height="280" fill="${fieldPaint.fill}"/>${fieldHatch}<g clip-path="url(#clip-${svgId})">${lines.join("")}${hatch}</g>${fabric}${outline}</svg>`;
 }
 
 function buildHorizontalRibbonSvg(record, section) {
   const stripes = section.rows.filter(row => row.type === "stripe" && parseWidth(row.width_raw) > 0);
   const total = stripes.reduce((sum, row) => sum + parseWidth(row.width_raw), 0);
   if (!stripes.length || !Number.isFinite(total) || total <= 0) return "";
+  // The woven width is turned so the named stripe runs horizontal. A service bar
+  // is 3/8 in tall, so a wider weave shows its center 3/8 in. Streamers keep the full width.
+  const onBar = RIBBON_VARIANTS.has(String(section.variant).toLowerCase());
+  const barHeight = 3 / 8;
+  const pxPerInch = onBar ? 280 / barHeight : 280 / total;
+  const crop = onBar ? Math.max(0, (total - barHeight) / 2) : 0;
   const svgId = `r-${safeId(record.document_id)}-${safeId(section.variant)}`;
-  let y = 0;
+  let yIn = 0;
   const stripeMarkup = stripes.map(row => {
-    const height = parseWidth(row.width_raw) / total * 280;
+    const widthIn = parseWidth(row.width_raw);
+    const top = yIn;
+    const bottom = yIn + widthIn;
+    yIn = bottom;
+    const visTop = Math.max(top, crop);
+    const visBottom = Math.min(bottom, crop + (onBar ? barHeight : total));
+    if (visBottom <= visTop) return "";
+    const y = (visTop - crop) * pxPerInch;
+    const height = (visBottom - visTop) * pxPerInch;
     const paint = stripePaint(row);
     const rect = `<rect x="0" y="${y.toFixed(2)}" width="1024" height="${(height + .25).toFixed(2)}" fill="${paint.fill}"/>`;
     const hatch = paint.unresolved
       ? `<rect x="0" y="${y.toFixed(2)}" width="1024" height="${(height + .25).toFixed(2)}" fill="url(#draft-${svgId})"/>`
       : "";
-    y += height;
     return rect + hatch;
   }).join("");
   const draftPattern = `<pattern id="draft-${svgId}" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" stroke="#000" stroke-opacity=".35" stroke-width="2"/></pattern>`;
-  const fabric = state.fabric
-    ? `<pattern id="fabric-${svgId}" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M0 2H8M0 6H8" stroke="#fff" stroke-opacity=".1"/><path d="M2 0V8M6 0V8" stroke="#000" stroke-opacity=".12"/></pattern><rect width="1024" height="280" fill="url(#fabric-${svgId})" pointer-events="none"/>`
-    : "";
+  const fabric = fabricMarkup(onBar);
   const outline = state.outline
     ? `<rect x="2" y="2" width="1020" height="276" fill="none" stroke="#000" stroke-width="4"/>`
     : "";
@@ -1030,9 +1060,7 @@ function buildRibbonSvg(record, section) {
   }).join("");
   const dots = ribbonSkipMarkup(stripes, total, svgId);
   const draftPattern = `<pattern id="draft-${svgId}" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" stroke="#000" stroke-opacity=".35" stroke-width="2"/></pattern>`;
-  const fabric = state.fabric
-    ? `<pattern id="fabric-${svgId}" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M0 2H8M0 6H8" stroke="#fff" stroke-opacity=".1"/><path d="M2 0V8M6 0V8" stroke="#000" stroke-opacity=".12"/></pattern><rect width="1024" height="280" fill="url(#fabric-${svgId})" pointer-events="none"/>`
-    : "";
+  const fabric = fabricMarkup();
   const stars = ribbonStarMarkup(section, total);
   const outline = state.outline
     ? `<rect x="2" y="2" width="1020" height="276" fill="none" stroke="#000" stroke-width="4"/>`
@@ -1052,16 +1080,16 @@ function ribbonSkipMarkup(stripes, total, svgId) {
     if (columns > 0 && rows > 0) {
       const paint = stripePaint({ cable_number: skip.cable_number });
       const columnGap = width / (columns + 1);
-      const rowGap = 280 / (rows + 1);
-      const dotWidth = Math.min(columnGap * 0.34, 28);
-      const dotHeight = Math.min(rowGap * 0.42, 36);
+      const pitch = 280 / rows;
+      const dashWidth = Math.min((0.025 / total) * 1024, columnGap * 0.45);
+      const dashHeight = pitch * 0.5;
       for (let column = 1; column <= columns; column += 1) {
-        for (let line = 1; line <= rows; line += 1) {
-          const cx = x + columnGap * column;
-          const cy = rowGap * line;
-          const mark = `<rect x="${(cx - dotWidth / 2).toFixed(2)}" y="${(cy - dotHeight / 2).toFixed(2)}" width="${dotWidth.toFixed(2)}" height="${dotHeight.toFixed(2)}" fill="${paint.fill}"/>`;
+        const cx = x + columnGap * column;
+        for (let line = 0; line < rows; line += 1) {
+          const y = line * pitch;
+          const mark = `<rect x="${(cx - dashWidth / 2).toFixed(2)}" y="${y.toFixed(2)}" width="${dashWidth.toFixed(2)}" height="${dashHeight.toFixed(2)}" fill="${paint.fill}"/>`;
           const hatch = paint.unresolved
-            ? `<rect x="${(cx - dotWidth / 2).toFixed(2)}" y="${(cy - dotHeight / 2).toFixed(2)}" width="${dotWidth.toFixed(2)}" height="${dotHeight.toFixed(2)}" fill="url(#draft-${svgId})"/>`
+            ? `<rect x="${(cx - dashWidth / 2).toFixed(2)}" y="${y.toFixed(2)}" width="${dashWidth.toFixed(2)}" height="${dashHeight.toFixed(2)}" fill="url(#draft-${svgId})"/>`
             : "";
           marks.push(mark + hatch);
         }
@@ -1384,11 +1412,11 @@ function recipeRowsTable(record, section) {
   const layoutKind = section.stripe_layout && section.stripe_layout.kind;
   const skip = (section.rows || []).find(row => row.skip_ends);
   const layout = layoutKind === "diagonal"
-    ? `<p class="subtle">Diagonal repeat at ${escapeHtml(section.stripe_layout.angle_degrees)}° from horizontal, ${escapeHtml(section.stripe_layout.from)} to ${escapeHtml(section.stripe_layout.to)}. Widths are perpendicular to the stripes. Cable ${escapeHtml(section.stripe_layout.band_cable)} stops ${escapeHtml(section.stripe_layout.edge_inset_raw)} inch from the top and bottom edges.</p>`
+    ? `<p class="subtle">Diagonal repeat at ${escapeHtml(section.stripe_layout.angle_degrees)}° from horizontal, ${escapeHtml(section.stripe_layout.from)} to ${escapeHtml(section.stripe_layout.to)}. Widths are perpendicular to the stripes. Cable ${escapeHtml(section.stripe_layout.band_cable)} stops ${escapeHtml(section.stripe_layout.edge_inset_raw)} inch from the top and bottom edges.${section.stripe_layout.band_count ? ` The drawing shows ${escapeHtml(section.stripe_layout.band_count)} bands across the bar.` : ""}</p>`
     : layoutKind === "horizontal"
-      ? `<p class="subtle">Mounted on the ribbon bar with the ${escapeHtml(section.stripe_layout.named_stripe)} stripe horizontal. Widths are band heights from top to bottom.</p>`
+      ? `<p class="subtle">Mounted on the ribbon bar with the ${escapeHtml(section.stripe_layout.named_stripe)} stripe horizontal. The bar shows the center 3/8 inch of the woven width.</p>`
       : skip
-        ? `<p class="subtle">${escapeHtml(skip.skip_ends.count)} skip ends, cable ${escapeHtml(skip.skip_ends.cable_number)}, sit inside the ${escapeHtml(skip.width_raw)} inch stripe between ${escapeHtml(skip.skip_ends.band_width_raw)} inch bands. The bar shows ${escapeHtml(skip.skip_ends.bar_rows)} centered floats on each.</p>`
+        ? `<p class="subtle">${escapeHtml(skip.skip_ends.count)} skip ends, cable ${escapeHtml(skip.skip_ends.cable_number)}, sit inside the ${escapeHtml(skip.width_raw)} inch stripe between ${escapeHtml(skip.skip_ends.band_width_raw)} inch bands. The bar shows ${escapeHtml(skip.skip_ends.bar_rows)} white floats down each.</p>`
         : "";
   return `<details class="recipe-details"><summary>${escapeHtml(section.variant)} recipe · ${section.rows.length} extracted rows · ${escapeHtml(section.finish || "finish not parsed")}</summary>
     ${layout}<table class="recipe-table"><thead><tr><th>Row</th><th>Width / measure</th><th>Function</th><th>PDF color and cable</th><th>Source evidence</th></tr></thead><tbody>${rows}</tbody></table>

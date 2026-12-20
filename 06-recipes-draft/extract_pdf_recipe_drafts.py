@@ -1194,14 +1194,57 @@ def _stripe_from_end(item: dict, key: str, width: Fraction, total: int, band: st
     }
 
 
-def expand_rainbow_bands(sections: list[dict], table: dict) -> bool:
-    """Replace each see-table rainbow band with end-count stripes that sum to that band."""
+# One named cable from the Victory Medal sheet for each word of the simplified rainbow.
+# The end-count table is not the drawing: its printed totals and counted cells disagree.
+RAINBOW_SEQUENCE = (
+    ("Purple", "67115"),
+    ("Imperial Blue", "67175"),
+    ("Emerald", "67128"),
+    ("Yellow", "67108"),
+    ("Old Glory Red", "67156"),
+    ("Yellow", "67108"),
+    ("Emerald", "67128"),
+    ("Imperial Blue", "67175"),
+    ("Purple", "67115"),
+)
+
+
+def _simplified_rainbow_stripe(source: dict, index: int, piece: Fraction, band: str) -> dict:
+    color_name, cable = RAINBOW_SEQUENCE[index]
+    outer_edge = (band == "forward" and index == 0) or (
+        band == "reverse" and index == len(RAINBOW_SEQUENCE) - 1
+    )
+    function = "Edge & Binder" if outer_edge else "Ground"
+    note = ""
+    if index == 0:
+        note = (
+            " (purple, blue, green, yellow, red, and reverse up to the white stripe; "
+            "Purple 67115, Imperial Blue 67175, Emerald 67128, Yellow 67108, Old Glory Red 67156)"
+        )
+    return {
+        "type": "stripe",
+        "width_raw": format_width(piece),
+        "width_mm": None,
+        "measurement_type": "stripe_width",
+        "measurements_raw": None,
+        "function": function,
+        "color_name": color_name,
+        "cable_number": cable,
+        "trailing_text": None,
+        "source_page": source.get("source_page"),
+        "source_line": source.get("source_line"),
+        "source_text": f"{format_width(piece)} {function} {color_name} {cable}{note}",
+    }
+
+
+def expand_rainbow_bands(sections: list[dict], table: dict | None = None) -> bool:
+    """Replace each rainbow band with nine equal stripes: five colors and their reverse.
+
+    The end-count table is ignored. A later rebuild must not put that table back.
+    """
+    del table
     expanded = False
     for section in sections:
-        key = section.get("variant")
-        total = table["totals"].get(key) if key else None
-        if not total:
-            continue
         rebuilt = []
         for row in section["rows"]:
             band = row.get("rainbow_band")
@@ -1211,19 +1254,13 @@ def expand_rainbow_bands(sections: list[dict], table: dict) -> bool:
             band_width = parse_width_fraction(row.get("width_raw"))
             if band_width is None or band_width <= 0:
                 return False
-            sequence = table["rows"] if band == "forward" else list(reversed(table["rows"]))
-            for item in sequence:
-                if item["counts"][key] <= 0:
-                    continue
-                rebuilt.append(_stripe_from_end(item, key, band_width, total, band, row))
+            piece = band_width / len(RAINBOW_SEQUENCE)
+            for index in range(len(RAINBOW_SEQUENCE)):
+                rebuilt.append(_simplified_rainbow_stripe(row, index, piece, band))
             expanded = True
         section["rows"] = rebuilt
         if any(row.get("width_raw") for row in rebuilt):
             section["measurement_type"] = "stripe_width"
-        if table.get("total_mismatch") and any(row.get("source_text", "").endswith("rainbow)") for row in rebuilt):
-            section.setdefault("parser_issues", []).append(
-                "rainbow_printed_total_differs_from_end_counts"
-            )
     if not expanded:
         return False
     sections[:] = [section for section in sections if section.get("measurement_type") != "warp_ends"]
@@ -1403,20 +1440,211 @@ def replace_split_warp_table(pdf_path: Path, sections: list[dict]) -> bool:
     return True
 
 
+# uscg-antarctic.svg band widths, in 128ths of an inch, normalized onto 1-3/8.
+# Fills are the SVG paints; cables are the nearest palette entries.
+# A 6px #bcccd4 overlap inside the center band is not a stripe.
+ANTARCTICA_SVG_BANDS = (
+    (20, "Edge & Binder", "Black", "67138", "#2b2b2b"),
+    (19, "Ground", "Blue Turquoise", "67162", "#87c8e8"),
+    (18, "Ground", "Brittany Blue", "67119", "#a0d1e1"),
+    (12, "Ground", "Forget-me-not", "67168", "#b5d5cf"),
+    (12, "Ground", "River Blue", "67164", "#bcccd4"),
+    (14, "Ground", "White", "67101", "#eeedef"),
+    (12, "Ground", "River Blue", "67164", "#bcccd4"),
+    (12, "Ground", "Forget-me-not", "67168", "#b5d5cf"),
+    (18, "Ground", "Brittany Blue", "67119", "#a0d1e1"),
+    (19, "Ground", "Blue Turquoise", "67162", "#87c8e8"),
+    (20, "Edge & Binder", "Black", "67138", "#2b2b2b"),
+)
+
+
+def _antarctica_stripe(numer: int, den: int, function: str, color_name: str, cable: str, fill: str, center: bool) -> dict:
+    width = format_width(Fraction(numer, den))
+    note = f" ({fill} in 01-raw-svgs/uscg-antarctic.svg)"
+    if center:
+        note += "; a 6px overlap of the neighboring fill inside this band is not a separate stripe"
+    return {
+        "type": "stripe",
+        "width_raw": width,
+        "width_mm": None,
+        "measurement_type": "stripe_width",
+        "measurements_raw": None,
+        "function": function,
+        "color_name": color_name,
+        "cable_number": cable,
+        "trailing_text": None,
+        "source_page": 1,
+        "source_line": None,
+        "source_text": f"{width} {function} {color_name} {cable}{note}",
+    }
+
+
+def antarctica_svg_sections(finish: str | None) -> list[dict]:
+    """The regular bar follows uscg-antarctic.svg. Miniature is the same bar at half scale."""
+    sections = []
+    for variant, label, den in (("regular", "REGULAR", 128), ("miniature", "MINIATURE", 256)):
+        rows = []
+        for index, band in enumerate(ANTARCTICA_SVG_BANDS):
+            numer, function, color_name, cable, fill = band
+            rows.append(
+                _antarctica_stripe(numer, den, function, color_name, cable, fill, center=index == 5)
+            )
+        sections.append(
+            {
+                "variant": variant,
+                "variant_label": label,
+                "finish": finish,
+                "measurement_type": "stripe_width",
+                "source_page": 1,
+                "source_line": None,
+                "rows": rows,
+            }
+        )
+    return sections
+
+
+# Regular POW cables are split across lines. Layout text prints the first blue
+# cable as 16717 by placing the previous row's trailing 1 beside 6717.
+POW_REGULAR_BANDS = (
+    ("1/32", "0.8", "Edge & Binder", "Old Glory Red", "67156", "6715", "6", ""),
+    ("1/32", "0.8", "Ground", "Old Glory Red", "67156", "6715", "6", ""),
+    ("3/32", "2.4", "Ground", "White", "67101", "6710", "1", ""),
+    ("1/16", "1.6", "Ground", "Old Glory Blue", "67178", "6717", "8", "16717"),
+    ("1/8", "3.2", "Ground", "White", "67101", "6710", "1", "filling White"),
+    ("11/16", "17.4", "Ground", "Black", "67138", "6713", "8", "filling HA 67101"),
+    ("1/8", "3.2", "Ground", "White", "67101", "6710", "1", ""),
+    ("1/16", "1.6", "Ground", "Old Glory Blue", "67178", "6717", "8", ""),
+    ("3/32", "2.4", "Ground", "White", "67101", "6710", "1", ""),
+    ("1/32", "0.8", "Ground", "Old Glory Red", "67156", "6715", "6", ""),
+    ("1/32", "0.8", "Edge & Binder", "Old Glory Red", "67156", "6715", "6", ""),
+)
+
+
+def _pow_regular_stripe(band: tuple) -> dict:
+    width, mm, function, color_name, cable, left, right, extra = band
+    note = f" (cable digits {left} and {right} were on separate lines)"
+    if extra == "16717":
+        note += "; a layout reading of 16717 is the previous row's trailing 1 beside 6717"
+    elif extra:
+        note += f"; {extra}"
+    return {
+        "type": "stripe",
+        "width_raw": width,
+        "width_mm": mm,
+        "measurement_type": "stripe_width",
+        "measurements_raw": None,
+        "function": function,
+        "color_name": color_name,
+        "cable_number": cable,
+        "trailing_text": None,
+        "source_page": 1,
+        "source_line": None,
+        "source_text": f"{width} {mm} mm {function} {color_name} {cable}{note}",
+    }
+
+
+def apply_pow_regular(sections: list[dict]) -> list[dict]:
+    """The regular table's wrapped cables otherwise collapse to one blue row."""
+    for section in sections:
+        if section.get("variant") != "regular":
+            continue
+        section["measurement_type"] = "stripe_width"
+        section["rows"] = [_pow_regular_stripe(band) for band in POW_REGULAR_BANDS]
+    return sections
+
+
+# U.S._Coast_Guard_Good_Conduct_Medal_ribbon.svg on a 1024-wide, 1-3/8 in bar.
+# White runs x=444.70857..585.14286 (0.1886 in, nearest 3/16). Field #6f263d
+# is nearest cable 67157 (#762A40). Equal sides of the remainder are 19/32.
+# The drawing's center sits about 3px right of 512. It has no separate edge color.
+# MIL-DTL-11589/91 prints the Reserve ribbon, which is a different award.
+CG_GOOD_CONDUCT_BANDS = (
+    (Fraction(19, 32), "Ground", "Soldier Red", "67157", "#6f263d"),
+    (Fraction(3, 16), "Ground", "White", "67101", "#ffffff"),
+    (Fraction(19, 32), "Ground", "Soldier Red", "67157", "#6f263d"),
+)
+
+
+def _cg_good_conduct_stripe(width: Fraction, function: str, color_name: str, cable: str, fill: str) -> dict:
+    label = format_width(width)
+    return {
+        "type": "stripe",
+        "width_raw": label,
+        "width_mm": None,
+        "measurement_type": "stripe_width",
+        "measurements_raw": None,
+        "function": function,
+        "color_name": color_name,
+        "cable_number": cable,
+        "trailing_text": None,
+        "source_page": 1,
+        "source_line": None,
+        "source_text": (
+            f"{label} {function} {color_name} {cable} ({fill} in "
+            "U.S._Coast_Guard_Good_Conduct_Medal_ribbon.svg); "
+            "MIL-DTL-11589/91 prints the Reserve ribbon"
+        ),
+    }
+
+
+def coast_guard_good_conduct_sections(finish: str | None) -> list[dict]:
+    """Regular medal from the SVG. Miniature is the same bar at half scale."""
+    sections = []
+    for variant, label, scale in (("regular", "REGULAR", 1), ("miniature", "MINIATURE", 2)):
+        rows = [
+            _cg_good_conduct_stripe(width / scale, function, color_name, cable, fill)
+            for width, function, color_name, cable, fill in CG_GOOD_CONDUCT_BANDS
+        ]
+        sections.append(
+            {
+                "variant": variant,
+                "variant_label": label,
+                "finish": finish,
+                "measurement_type": "stripe_width",
+                "source_page": 1,
+                "source_line": None,
+                "rows": rows,
+            }
+        )
+    return sections
+
+
+def apply_drawing_overrides(document_id: str, sections: list[dict]) -> None:
+    """Drawings that the printed period does not reproduce by itself."""
+    if document_id == "MIL-DTL-11589/278":
+        for section in sections:
+            for row in section.get("rows") or []:
+                skip = row.get("skip_ends")
+                if skip and skip.get("count") == 3 and skip.get("cable_number") == "67101":
+                    # Air_and_Space_OS_Short_Tour_Ribbon.svg stacks four white floats on each skip.
+                    skip["bar_rows"] = 4
+    if document_id == "MIL-DTL-11589/617":
+        for section in sections:
+            layout = section.get("stripe_layout")
+            if layout and layout.get("kind") == "diagonal":
+                # Air_Force_Combat_Action_ribbon.svg shows five yellow bands.
+                # The 1/8 + 1/16 period at 50° also paints corner stubs.
+                layout["band_count"] = 5
+
+
+def apply_sheet_interpretations(document_id: str, sections: list[dict]) -> list[dict]:
+    """Keep adopted ribbon readings across a later rebuild."""
+    if document_id == "MIL-DTL-11589/11":
+        finish = next((section.get("finish") for section in sections if section.get("finish")), "Plain")
+        return antarctica_svg_sections(finish)
+    if document_id == "MIL-DTL-11589/91":
+        finish = next((section.get("finish") for section in sections if section.get("finish")), "PLAIN")
+        return coast_guard_good_conduct_sections(finish)
+    if document_id == "MIL-DTL-11589/319":
+        return apply_pow_regular(sections)
+    return sections
+
+
 def apply_pdf_geometry(pdf_path: Path, text: str, sections: list[dict]) -> list[dict]:
     """Use positioned text where wrapped columns hid a stripe or rainbow table."""
-    if re.search(r"\brainbow\b", text, re.IGNORECASE) and re.search(r"TOTAL\s+ENDS", text, re.IGNORECASE):
-        table = read_rainbow_end_table(pdf_path)
-        printed = re.search(
-            r"TOTAL\s+ENDS:\s*(?P<regular>\d+)\s+(?P<miniature>\d+)\s+(?P<streamer>\d+)",
-            text,
-            re.IGNORECASE,
-        )
-        if table and printed:
-            printed_totals = {key: int(printed.group(key)) for key in ("regular", "miniature", "streamer")}
-            if printed_totals != table["totals"]:
-                table["total_mismatch"] = True
-        if table and expand_rainbow_bands(sections, table):
+    has_rainbow = any(row.get("rainbow_band") for section in sections for row in section.get("rows", []))
+    if has_rainbow:
+        if expand_rainbow_bands(sections):
             return sections
         sections = strip_rainbow_placeholders(sections)
     else:
@@ -1487,10 +1715,12 @@ def build_recipe_drafts(registry_path: Path, source_dir: Path) -> dict:
         sections = extract_recipe_sections(text)
         pdf_path = source_dir / source_record["source_pdf"]
         sections = apply_pdf_geometry(pdf_path, text, sections)
+        sections = apply_sheet_interpretations(source_record["document_id"], sections)
         attach_star_layout(sections, text)
         attach_diagonal_layout(sections, text)
         attach_horizontal_layout(sections, text)
         attach_skip_end_layout(sections, text)
+        apply_drawing_overrides(source_record["document_id"], sections)
         title = sheet_title(text) or source_record["official_title"]
         branches, branch_source = resolve_branches(
             title,

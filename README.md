@@ -156,9 +156,15 @@ ribbon recipe and must not exclude an award because its name contains "medal".
 
 ## Sources
 
-- MIL-DTL-11589 slash sheets: primary recipe source.
+- MIL-DTL-11589 slash sheets, from Defense Logistics Agency ASSIST: primary recipe source.
 - Haskins 2024 Illustrated Guide: preferred visual reference.
 - Wikimedia Commons SVGs: secondary visual reference.
+
+## Acknowledgments
+
+Wikimedia Commons, the Haskins 2024 Illustrated Guide, and the Defense Logistics Agency supplied the drawings, the visual check, and the specification sheets this pipeline is built from. The guide and the slash-sheet PDFs stay out of the repository.
+
+CoPilot, Grok, and Gemini assisted with the pipeline, the recipe extraction, the palette, and the QC pages.
 
 ## Future
 

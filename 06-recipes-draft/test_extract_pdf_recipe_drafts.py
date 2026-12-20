@@ -1,12 +1,17 @@
 import unittest
+from fractions import Fraction
 
 from extract_pdf_recipe_drafts import (
     PATTERN_CATEGORIES,
+    apply_drawing_overrides,
+    apply_sheet_interpretations,
     attach_diagonal_layout,
     attach_horizontal_layout,
     attach_skip_end_layout,
     attach_star_layout,
+    expand_rainbow_bands,
     extract_recipe_sections,
+    parse_width_fraction,
     resolve_branches,
     sheet_title,
 )
@@ -509,6 +514,165 @@ COLOR PATTERN: SIZE: Regular FINISH: Moiré
 """
         rows = extract_recipe_sections(text)[0]["rows"]
         self.assertEqual([row["width_raw"] for row in rows], ["1/32", "1/2", "7/16", "1/4", "5/32"])
+
+    def test_rainbow_bands_use_five_colors_and_reverse_until_the_white_stripe(self):
+        text = """
+COLOR PATTERN: REGULAR SIZE FINISH: MOIRÉ
+TOTAL WIDTH WIDTH OF STRIPES FUNCTION COLOR & CABLE NUMBER
+3/8 9.5mm Rainbow Pattern
+1/32 0.8mm Ground White HA 67101
+9/16 14.3mm Ground Old Glory Red HBF 67156
+1/32 0.8mm Ground White HA 67101
+3/8 9.5mm reverse rainbow
+"""
+        sections = extract_recipe_sections(text)
+        self.assertTrue(expand_rainbow_bands(sections))
+        rows = sections[0]["rows"]
+        sequence = [
+            "Purple",
+            "Imperial Blue",
+            "Emerald",
+            "Yellow",
+            "Old Glory Red",
+            "Yellow",
+            "Emerald",
+            "Imperial Blue",
+            "Purple",
+        ]
+        self.assertEqual([row["color_name"] for row in rows[:9]], sequence)
+        self.assertEqual([row["color_name"] for row in rows[-9:]], sequence)
+        self.assertEqual(rows[0]["function"], "Edge & Binder")
+        self.assertEqual(rows[8]["function"], "Ground")
+        self.assertEqual(rows[9]["cable_number"], "67101")
+        self.assertEqual(rows[10]["width_raw"], "9/16")
+        self.assertEqual(rows[10]["cable_number"], "67156")
+        self.assertEqual(rows[-1]["function"], "Edge & Binder")
+        self.assertEqual(rows[0]["width_raw"], "1/24")
+        self.assertEqual(
+            sum(parse_width_fraction(row["width_raw"]) for row in rows),
+            Fraction(11, 8),
+        )
+        self.assertFalse(any("ends of the" in (row.get("source_text") or "") for row in rows))
+
+    def test_antarctica_svg_interpretation_replaces_warp_ends(self):
+        sections = apply_sheet_interpretations(
+            "MIL-DTL-11589/11",
+            [{"variant": "regular", "finish": "Plain", "measurement_type": "warp_ends", "rows": []}],
+        )
+        self.assertEqual([section["variant"] for section in sections], ["regular", "miniature"])
+        regular = sections[0]["rows"]
+        cables = [row["cable_number"] for row in regular]
+        self.assertEqual(
+            cables,
+            [
+                "67138",
+                "67162",
+                "67119",
+                "67168",
+                "67164",
+                "67101",
+                "67164",
+                "67168",
+                "67119",
+                "67162",
+                "67138",
+            ],
+        )
+        self.assertEqual(cables, list(reversed(cables)))
+        self.assertEqual(sum(parse_width_fraction(row["width_raw"]) for row in regular), Fraction(11, 8))
+        self.assertEqual(regular[0]["width_raw"], "5/32")
+        self.assertEqual(regular[5]["color_name"], "White")
+        miniature = sections[1]["rows"]
+        self.assertEqual(sum(parse_width_fraction(row["width_raw"]) for row in miniature), Fraction(11, 16))
+        self.assertEqual(miniature[0]["width_raw"], "5/64")
+        other = [{"variant": "regular", "rows": [{"width_raw": "1/32"}]}]
+        self.assertIs(apply_sheet_interpretations("MIL-DTL-11589/324", other), other)
+
+    def test_pow_regular_joins_split_cables_and_keeps_the_miniature(self):
+        sections = [
+            {
+                "variant": "regular",
+                "measurement_type": "stripe_width",
+                "rows": [{"cable_number": "16717", "width_raw": "1/16", "color_name": "Old Glory Blue"}],
+            },
+            {
+                "variant": "miniature",
+                "rows": [{"cable_number": "67178", "width_raw": "1/32"}],
+            },
+        ]
+        result = apply_sheet_interpretations("MIL-DTL-11589/319", sections)
+        regular = result[0]["rows"]
+        self.assertEqual(
+            [row["cable_number"] for row in regular],
+            ["67156", "67156", "67101", "67178", "67101", "67138", "67101", "67178", "67101", "67156", "67156"],
+        )
+        self.assertEqual(
+            [row["width_raw"] for row in regular],
+            ["1/32", "1/32", "3/32", "1/16", "1/8", "11/16", "1/8", "1/16", "3/32", "1/32", "1/32"],
+        )
+        self.assertEqual(sum(parse_width_fraction(row["width_raw"]) for row in regular), Fraction(11, 8))
+        self.assertEqual(regular[0]["function"], "Edge & Binder")
+        self.assertEqual(regular[5]["color_name"], "Black")
+        self.assertIn("16717", regular[3]["source_text"])
+        self.assertNotIn("16717", regular[7]["source_text"])
+        self.assertEqual(result[1]["rows"][0]["cable_number"], "67178")
+        self.assertEqual(result[1]["rows"][0]["width_raw"], "1/32")
+
+    def test_coast_guard_good_conduct_uses_the_regular_medal_svg(self):
+        sections = apply_sheet_interpretations(
+            "MIL-DTL-11589/91",
+            [{
+                "variant": "regular",
+                "finish": "PLAIN",
+                "rows": [{"cable_number": "67118", "width_raw": "15/32", "color_name": "Scarlet"}],
+            }],
+        )
+        self.assertEqual([section["variant"] for section in sections], ["regular", "miniature"])
+        regular = sections[0]["rows"]
+        self.assertEqual([row["cable_number"] for row in regular], ["67157", "67101", "67157"])
+        self.assertEqual([row["width_raw"] for row in regular], ["19/32", "3/16", "19/32"])
+        self.assertEqual([row["color_name"] for row in regular], ["Soldier Red", "White", "Soldier Red"])
+        self.assertEqual(sum(parse_width_fraction(row["width_raw"]) for row in regular), Fraction(11, 8))
+        self.assertIn("#6f263d", regular[0]["source_text"])
+        self.assertIn("Reserve", regular[0]["source_text"])
+        self.assertEqual(sections[0]["finish"], "PLAIN")
+        miniature = sections[1]["rows"]
+        self.assertEqual([row["width_raw"] for row in miniature], ["19/64", "3/32", "19/64"])
+        self.assertEqual(sum(parse_width_fraction(row["width_raw"]) for row in miniature), Fraction(11, 16))
+
+    def test_short_tour_drawing_stacks_four_white_floats(self):
+        sections = [{
+            "rows": [{
+                "type": "stripe",
+                "width_raw": "7/16",
+                "cable_number": "67118",
+                "skip_ends": {
+                    "count": 3,
+                    "cable_number": "67101",
+                    "over_picks": 4,
+                    "under_picks": 4,
+                    "band_width_raw": "7/64",
+                    "bar_rows": 3,
+                },
+            }]
+        }]
+        apply_drawing_overrides("MIL-DTL-11589/278", sections)
+        self.assertEqual(sections[0]["rows"][0]["skip_ends"]["bar_rows"], 4)
+        self.assertEqual(sections[0]["rows"][0]["skip_ends"]["count"], 3)
+
+    def test_air_force_combat_action_drawing_uses_five_bands(self):
+        sections = [{
+            "variant": "regular",
+            "stripe_layout": {
+                "kind": "diagonal",
+                "angle_degrees": 50,
+                "band_cable": "67103",
+                "edge_inset_raw": "1/32",
+            },
+        }]
+        apply_drawing_overrides("MIL-DTL-11589/617", sections)
+        self.assertEqual(sections[0]["stripe_layout"]["band_count"], 5)
+        self.assertEqual(sections[0]["stripe_layout"]["angle_degrees"], 50)
 
 
 if __name__ == "__main__":

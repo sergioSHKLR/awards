@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ribbon final OK</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f6f8fa;
+  --panel: #fff;
+  --border: #d0d7de;
+  --ink: #1f2328;
+  --muted: #59636e;
+  --blue: #0969da;
+  --blue-soft: #ddf4ff;
+  --green: #1a7f37;
+  --preview-bg: #eef2f6;
+  --focus-ring: #54aeff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0d1117;
+    --panel: #151b23;
+    --border: #3d444d;
+    --ink: #e6edf3;
+    --muted: #9198a1;
+    --blue: #4493f8;
+    --blue-soft: #121d2f;
+    --green: #3fb950;
+    --preview-bg: #0d1117;
+    --focus-ring: #1f6feb;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.45 system-ui, sans-serif; }
+a { color: var(--blue); }
+.shell { width: min(1280px, calc(100% - 28px)); margin: 0 auto; }
+header { position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--page) 92%, transparent); border-bottom: 1px solid var(--border); backdrop-filter: blur(8px); }
+.bar { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; padding: 12px 0; }
+h1 { margin: 0; font-size: 18px; }
+.counts { color: var(--muted); font-size: 13px; }
+.filter { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.filter button { border: 0; background: var(--panel); color: var(--ink); padding: 7px 14px; font: inherit; cursor: pointer; }
+.filter button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+.search { min-width: min(280px, 100%); padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); color: var(--ink); font: inherit; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+main { padding: 16px 0 40px; }
+.card { margin: 0 0 22px; padding: 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
+.card header { position: static; display: flex; justify-content: space-between; gap: 12px; align-items: center; background: transparent; border: 0; backdrop-filter: none; }
+.card h2 { margin: 0; font-size: 16px; }
+.num { color: var(--muted); font-variant-numeric: tabular-nums; }
+.ok { display: flex; gap: 8px; align-items: center; font-weight: 650; color: var(--green); }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+.compare h3 { margin: 0 0 6px; color: var(--muted); font-size: 12px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; }
+.frame { display: grid; place-items: center; box-sizing: content-box; width: calc(100% - 2px); aspect-ratio: 1024 / 280; background: var(--preview-bg); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.frame svg, .frame img { width: 100%; height: 100%; display: block; }
+button.frame { padding: 0; color: inherit; font: inherit; cursor: zoom-in; }
+.switch { display: flex; gap: 8px; align-items: center; }
+#recipe-modal { width: max-content; max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); padding: 0; overflow: auto; color: var(--ink); background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
+#recipe-modal::backdrop { background: rgb(0 0 0 / 55%); }
+.modal-bar { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 12px 14px; position: sticky; top: 0; background: var(--panel); }
+.modal-bar h2 { margin: 0; font-size: 16px; }
+.modal-bar button { border: 1px solid var(--border); background: var(--panel); color: var(--ink); border-radius: 8px; padding: 6px 12px; font: inherit; cursor: pointer; }
+.modal-preview { padding: 0 14px 14px; }
+.modal-preview svg { display: block; width: var(--modal-ribbon); height: auto; aspect-ratio: 1024 / 280; }
+.empty { padding: 12px; color: var(--muted); text-align: center; }
+.notice { margin: 12px 0; color: var(--muted); }
+@media (max-width: 800px) {
+  .compare { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="shell bar">
+    <h1>Final ribbon check</h1>
+    <a href="index.html">Full QC</a>
+    <div class="filter" role="radiogroup" aria-label="Show ribbons by final OK">
+      <button type="button" id="show-open" aria-pressed="true">Not OK</button>
+      <button type="button" id="show-ok" aria-pressed="false">OK</button>
+    </div>
+    <label class="switch"><input id="toggle-fabric" type="checkbox" checked> Faux fabric</label>
+    <input class="search" id="search" type="search" placeholder="Search number or name" aria-label="Search number or name">
+    <div class="counts" id="counts" role="status">Loading…</div>
+  </div>
+</header>
+<main class="shell">
+  <p class="notice" id="notice"></p>
+  <div id="list"></div>
+</main>
+<dialog id="recipe-modal" aria-labelledby="recipe-modal-title">
+  <div class="modal-bar">
+    <h2 id="recipe-modal-title"></h2>
+    <form method="dialog"><button value="close">Close</button></form>
+  </div>
+  <div class="modal-preview" id="recipe-modal-preview"></div>
+</dialog>
+<script>
+const OK_KEY = "awards-ribbon-final-ok-v1";
+const QC_KEY = "awards-ribbon-qc-v2";
+const RIBBON_VARIANTS = new Set(["regular", "miniature"]);
+const CABLE_ALIASES = { "16717": "67178" };
+
+let awards = [];
+let documents = new Map();
+let mappings = {};
+let wikimedia = {};
+let palette = {};
+let paletteOverrides = {};
+let okSet = new Set();
+let showOk = false;
+let query = "";
+let fabricOn = true;
+let modalAbbr = null;
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+  }[char]));
+}
+
+function safeId(value) {
+  return String(value ?? "").replace(/[^a-zA-Z0-9_-]/g, "-");
+}
+
+function parseWidth(raw) {
+  if (typeof raw !== "string") return null;
+  const value = raw.trim().replace(/[”"′']/g, "");
+  const match = value.match(/^(\d+)(?:-(\d+)\/(\d+)|\/(\d+))?$/);
+  if (!match) return null;
+  const whole = Number(match[1]);
+  if (match[2] !== undefined) return whole + Number(match[2]) / Number(match[3]);
+  if (match[4] !== undefined) return whole / Number(match[4]);
+  return whole;
+}
+
+function readJsonStorage(key) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return null;
+    const data = JSON.parse(raw);
+    return data && typeof data === "object" ? data : null;
+  } catch {
+    return null;
+  }
+}
+
+function loadOkSet() {
+  const saved = readJsonStorage(OK_KEY);
+  const marks = saved && saved.ok && typeof saved.ok === "object" ? saved.ok : {};
+  okSet = new Set(Object.keys(marks).filter(abbr => marks[abbr] === true));
+  if (saved && typeof saved.fabric === "boolean") fabricOn = saved.fabric;
+}
+
+function saveOkSet() {
+  const ok = {};
+  okSet.forEach(abbr => { ok[abbr] = true; });
+  localStorage.setItem(OK_KEY, JSON.stringify({ saved_at: new Date().toISOString(), ok, fabric: fabricOn }));
+}
+
+function fabricMarkup(turned) {
+  if (!fabricOn) return "";
+  // ribbon template.svg: 15 bars, 25% black. A turned bar (NPUC) runs the bars
+  // vertically and drops the criss-cross selvedge, which sits outside the visible weave.
+  const d = turned
+    ? "M4.826 0h9.449v280H4.826zM24.151 0h9.449v280H24.151zM43.476 0h9.449v280H43.476zM62.801 0h9.449v280H62.801zM82.126 0h9.449v280H82.126zM101.451 0h9.449v280H101.451zM120.776 0h9.449v280H120.776zM140.101 0h9.449v280H140.101zM159.426 0h9.449v280H159.426zM178.751 0h9.449v280H178.751zM198.076 0h9.449v280H198.076zM217.401 0h9.449v280H217.401zM236.726 0h9.449v280H236.726zM256.051 0h9.449v280H256.051zM275.376 0h9.449v280H275.376zM294.701 0h9.449v280H294.701zM314.026 0h9.449v280H314.026zM333.351 0h9.449v280H333.351zM352.675 0h9.449v280H352.675zM372.001 0h9.449v280H372.001zM391.326 0h9.449v280H391.326zM410.651 0h9.449v280H410.651zM429.976 0h9.449v280H429.976zM449.300 0h9.449v280H449.300zM468.625 0h9.449v280H468.625zM487.951 0h9.449v280H487.951zM507.276 0h9.449v280H507.276zM526.601 0h9.449v280H526.601zM545.926 0h9.449v280H545.926zM565.250 0h9.449v280H565.250zM584.576 0h9.449v280H584.576zM603.900 0h9.449v280H603.900zM623.226 0h9.449v280H623.226zM642.551 0h9.449v280H642.551zM661.875 0h9.449v280H661.875zM681.201 0h9.449v280H681.201zM700.525 0h9.449v280H700.525zM719.851 0h9.449v280H719.851zM739.176 0h9.449v280H739.176zM758.500 0h9.449v280H758.500zM777.826 0h9.449v280H777.826zM797.150 0h9.449v280H797.150zM816.476 0h9.449v280H816.476zM835.801 0h9.449v280H835.801zM855.125 0h9.449v280H855.125zM874.451 0h9.449v280H874.451zM893.775 0h9.449v280H893.775zM913.101 0h9.449v280H913.101zM932.425 0h9.449v280H932.425zM951.750 0h9.449v280H951.750zM971.076 0h9.449v280H971.076zM990.400 0h9.449v280H990.400zM1009.726 0h9.449v280H1009.726z"
+    : "M23.528 0h976.944v9.449H23.528zm0 19.325h976.944v9.449H23.528zm0 19.325h976.944v9.45H23.528zm0 19.325h976.944v9.45H23.528zm0 19.325h976.944v9.45H23.528zm0 19.325h976.944v9.45H23.528zm0 19.325h976.944v9.45H23.528zm0 19.326h976.944v9.448H23.528zm0 19.324h976.944v9.45H23.528zm0 19.326h976.944v9.449H23.528zm0 19.324h976.944v9.45H23.528zm0 19.326h976.944v9.449H23.528zm0 19.325h976.944v9.449H23.528zm0 19.325h976.944v9.449H23.528zm0 19.325h976.944V280H23.528zM0 9.449h23.528v9.449H0zm0 19.325h23.528v9.449H0zm0 19.325h23.528v9.449H0zm0 19.325h23.528v9.449H0zM0 86.75h23.528v9.448H0zm0 19.324h23.528v9.45H0zM0 125.4h23.528v9.448H0zm0 19.324h23.528v9.45H0zm0 19.326h23.528v9.448H0zm0 19.325h23.528v9.448H0zM0 202.7h23.528v9.448H0zm0 19.325h23.528v9.449H0zm0 19.325h23.528v9.449H0zm0 19.325h23.528v9.449H0zM1000.472 9.663H1024v9.449h-23.528zm0 19.325H1024v9.449h-23.528zm0 19.325H1024v9.449h-23.528zm0 19.325H1024v9.449h-23.528zm0 19.325H1024v9.449h-23.528zm0 19.325H1024v9.449h-23.528zm0 19.325H1024v9.45h-23.528zm0 19.325H1024v9.45h-23.528zm0 19.325H1024v9.45h-23.528zm0 19.325H1024v9.45h-23.528zm0 19.326H1024v9.448h-23.528zm0 19.325H1024v9.448h-23.528zm0 19.325H1024v9.449h-23.528zm0 19.325H1024v9.449h-23.528z";
+  return `<path fill="#000" fill-opacity=".25" fill-rule="evenodd" pointer-events="none" d="${d}"/>`;
+}
+
+function paletteEntry(cable) {
+  const key = CABLE_ALIASES[String(cable || "")] || String(cable || "");
+  const entry = key ? palette[key] : null;
+  if (!entry) return null;
+  return paletteOverrides[key] ? { ...entry, hex: paletteOverrides[key] } : entry;
+}
+
+function stripePaint(row) {
+  const colorRecord = paletteEntry(row.cable_number);
+  const validColor = colorRecord && /^#[\da-f]{6}$/i.test(colorRecord.hex);
+  return { fill: validColor ? colorRecord.hex : "#9aa4af", unresolved: !validColor || colorRecord.flagged };
+}
+
+function buildDiagonalRibbonSvg(record, section) {
+  const layout = section.stripe_layout;
+  const stripes = section.rows.filter(row => row.type === "stripe" && parseWidth(row.width_raw) > 0);
+  const band = stripes.find(row => String(row.cable_number) === String(layout.band_cable));
+  const field = stripes.find(row => row !== band);
+  if (!band || !field) return "";
+  const bar = String(section.variant).toLowerCase() === "miniature" ? 11 / 16 : 11 / 8;
+  const pxPerInch = 1024 / bar;
+  const angle = Number(layout.angle_degrees) * Math.PI / 180;
+  const inset = parseWidth(layout.edge_inset_raw) * pxPerInch;
+  const bandWidth = parseWidth(band.width_raw) * pxPerInch;
+  const fieldWidth = parseWidth(field.width_raw) * pxPerInch;
+  const period = bandWidth + fieldWidth;
+  if (!Number.isFinite(angle) || !Number.isFinite(inset) || inset < 0 || inset * 2 >= 1024 || !(period > 0)) return "";
+  const upperRight = String(layout.from || "").toLowerCase().includes("right");
+  const sin = Math.sin(angle);
+  const cos = Math.cos(angle);
+  const nx = upperRight ? sin : -sin;
+  const ny = cos;
+  if (Math.abs(nx) < 1e-6) return "";
+  const left = inset;
+  const right = 1024 - inset;
+  const ts = [left, right].flatMap(x => [0, 280].map(y => x * nx + y * ny));
+  const tMin = Math.min(...ts);
+  const tMax = Math.max(...ts);
+  const tCenter = ((left + right) / 2) * nx + 140 * ny;
+  const dx = upperRight ? -cos : cos;
+  const dy = sin;
+  const svgId = `r-${safeId(record.document_id)}-${safeId(section.variant)}`;
+  const fieldPaint = stripePaint(field);
+  const bandPaint = stripePaint(band);
+  const lines = [];
+  const bandCount = Number(layout.band_count);
+  const pushLine = midX => {
+    lines.push(`<line x1="${(midX - dx * 1600).toFixed(2)}" y1="${(140 - dy * 1600).toFixed(2)}" x2="${(midX + dx * 1600).toFixed(2)}" y2="${(140 + dy * 1600).toFixed(2)}" stroke="${bandPaint.fill}" stroke-width="${bandWidth.toFixed(2)}"/>`);
+  };
+  if (bandCount >= 2) {
+    // The sheet period also paints corner stubs. band_count is the worn drawing.
+    const margin = inset + bandWidth / 2;
+    const span = 1024 - margin * 2;
+    for (let i = 0; i < bandCount; i += 1) pushLine(margin + span * (i / (bandCount - 1)));
+  } else {
+    const k0 = Math.floor((tMin - tCenter) / period) - 1;
+    const k1 = Math.ceil((tMax - tCenter) / period) + 1;
+    for (let k = k0; k <= k1; k += 1) {
+      const t = tCenter + k * period;
+      pushLine((t - 140 * ny) / nx);
+    }
+  }
+  const hatch = bandPaint.unresolved
+    ? lines.map(line => line.replace(`stroke="${bandPaint.fill}"`, `stroke="url(#draft-${svgId})"`)).join("")
+    : "";
+  const fieldHatch = fieldPaint.unresolved ? `<rect width="1024" height="280" fill="url(#draft-${svgId})"/>` : "";
+  const draftPattern = `<pattern id="draft-${svgId}" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" stroke="#000" stroke-opacity=".35" stroke-width="2"/></pattern>`;
+  return `<svg viewBox="0 0 1024 280" role="img" aria-label="${escapeHtml(record.document_id)}"><defs>${draftPattern}<clipPath id="clip-${svgId}"><rect x="${left.toFixed(2)}" y="0" width="${(right - left).toFixed(2)}" height="280"/></clipPath></defs><rect width="1024" height="280" fill="${fieldPaint.fill}"/>${fieldHatch}<g clip-path="url(#clip-${svgId})">${lines.join("")}${hatch}</g>${fabricMarkup()}</svg>`;
+}
+
+function buildHorizontalRibbonSvg(record, section) {
+  const stripes = section.rows.filter(row => row.type === "stripe" && parseWidth(row.width_raw) > 0);
+  const total = stripes.reduce((sum, row) => sum + parseWidth(row.width_raw), 0);
+  if (!stripes.length || !Number.isFinite(total) || total <= 0) return "";
+  // The woven width is turned so the named stripe runs horizontal. A service bar
+  // is 3/8 in tall, so a wider weave shows its center 3/8 in. Streamers keep the full width.
+  const onBar = RIBBON_VARIANTS.has(String(section.variant).toLowerCase());
+  const barHeight = 3 / 8;
+  const pxPerInch = onBar ? 280 / barHeight : 280 / total;
+  const crop = onBar ? Math.max(0, (total - barHeight) / 2) : 0;
+  const svgId = `r-${safeId(record.document_id)}-${safeId(section.variant)}`;
+  let yIn = 0;
+  const stripeMarkup = stripes.map(row => {
+    const widthIn = parseWidth(row.width_raw);
+    const top = yIn;
+    const bottom = yIn + widthIn;
+    yIn = bottom;
+    const visTop = Math.max(top, crop);
+    const visBottom = Math.min(bottom, crop + (onBar ? barHeight : total));
+    if (visBottom <= visTop) return "";
+    const y = (visTop - crop) * pxPerInch;
+    const height = (visBottom - visTop) * pxPerInch;
+    const paint = stripePaint(row);
+    const rect = `<rect x="0" y="${y.toFixed(2)}" width="1024" height="${(height + .25).toFixed(2)}" fill="${paint.fill}"/>`;
+    const hatch = paint.unresolved ? `<rect x="0" y="${y.toFixed(2)}" width="1024" height="${(height + .25).toFixed(2)}" fill="url(#draft-${svgId})"/>` : "";
+    return rect + hatch;
+  }).join("");
+  const draftPattern = `<pattern id="draft-${svgId}" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" stroke="#000" stroke-opacity=".35" stroke-width="2"/></pattern>`;
+  return `<svg viewBox="0 0 1024 280" role="img" aria-label="${escapeHtml(record.document_id)}"><defs>${draftPattern}</defs>${stripeMarkup}${fabricMarkup(onBar)}</svg>`;
+}
+
+function starPoints(cx, cy, outerRadius) {
+  const innerRadius = outerRadius * 0.382;
+  const points = [];
+  for (let i = 0; i < 10; i += 1) {
+    const radius = i % 2 === 0 ? outerRadius : innerRadius;
+    const angle = -Math.PI / 2 + (i * Math.PI) / 5;
+    points.push(`${(cx + Math.cos(angle) * radius).toFixed(2)},${(cy + Math.sin(angle) * radius).toFixed(2)}`);
+  }
+  return points.join(" ");
+}
+
+function ribbonStarMarkup(section, total) {
+  if (!section || String(section.variant).toLowerCase() !== "regular") return "";
+  if (Math.abs(total - 11 / 8) > 0.02) return "";
+  const device = (section.rows || []).find(row =>
+    row.type === "device" && row.device_layout && row.device_layout.kind === "star" &&
+    row.device_layout.arrangement === "m" && Number(row.device_layout.count) === 5 &&
+    row.device_layout.point === "up" && !row.width_raw
+  );
+  if (!device) return "";
+  const bar = 11 / 8;
+  const radius = ((7 / 64) / 2 / bar) * 1024;
+  const inset = 9 / 64;
+  const gap = (bar - 2 * inset) / 4;
+  const xs = [0, 1, 2, 3, 4].map(step => ((inset + gap * step) / bar) * 1024);
+  const ys = [0.58, 0.36, 0.5, 0.36, 0.58].map(fraction => fraction * 280);
+  const color = paletteEntry(device.cable_number || "67101");
+  const fill = color && /^#[\da-f]{6}$/i.test(color.hex) ? color.hex : "#ffffff";
+  return xs.map((x, index) => `<polygon points="${starPoints(x, ys[index], radius)}" fill="${fill}"/>`).join("");
+}
+
+function ribbonSkipMarkup(stripes, total, svgId) {
+  let x = 0;
+  const marks = [];
+  stripes.forEach(row => {
+    const width = parseWidth(row.width_raw) / total * 1024;
+    const skip = row.skip_ends;
+    const columns = skip ? Number(skip.count) : 0;
+    const rows = skip ? Number(skip.bar_rows) : 0;
+    if (columns > 0 && rows > 0) {
+      const paint = stripePaint({ cable_number: skip.cable_number });
+      const columnGap = width / (columns + 1);
+      const pitch = 280 / rows;
+      const dashWidth = Math.min((0.025 / total) * 1024, columnGap * 0.45);
+      const dashHeight = pitch * 0.5;
+      for (let column = 1; column <= columns; column += 1) {
+        const cx = x + columnGap * column;
+        for (let line = 0; line < rows; line += 1) {
+          const y = line * pitch;
+          marks.push(`<rect x="${(cx - dashWidth / 2).toFixed(2)}" y="${y.toFixed(2)}" width="${dashWidth.toFixed(2)}" height="${dashHeight.toFixed(2)}" fill="${paint.fill}"/>`);
+          if (paint.unresolved) {
+            marks.push(`<rect x="${(cx - dashWidth / 2).toFixed(2)}" y="${y.toFixed(2)}" width="${dashWidth.toFixed(2)}" height="${dashHeight.toFixed(2)}" fill="url(#draft-${svgId})"/>`);
+          }
+        }
+      }
+    }
+    x += width;
+  });
+  return marks.join("");
+}
+
+function buildRibbonSvg(record, section) {
+  if (!section || section.measurement_type === "warp_ends") return "";
+  if (section.stripe_layout && section.stripe_layout.kind === "diagonal") return buildDiagonalRibbonSvg(record, section);
+  if (section.stripe_layout && section.stripe_layout.kind === "horizontal") return buildHorizontalRibbonSvg(record, section);
+  const stripes = section.rows.filter(row => row.type === "stripe" && parseWidth(row.width_raw) > 0);
+  const total = stripes.reduce((sum, row) => sum + parseWidth(row.width_raw), 0);
+  if (!stripes.length || !Number.isFinite(total) || total <= 0) return "";
+  const svgId = `r-${safeId(record.document_id)}-${safeId(section.variant)}`;
+  let x = 0;
+  const stripeMarkup = stripes.map(row => {
+    const width = parseWidth(row.width_raw) / total * 1024;
+    const paint = stripePaint(row);
+    const rect = `<rect x="${x.toFixed(2)}" y="0" width="${(width + .25).toFixed(2)}" height="280" fill="${paint.fill}"/>`;
+    const hatch = paint.unresolved ? `<rect x="${x.toFixed(2)}" y="0" width="${(width + .25).toFixed(2)}" height="280" fill="url(#draft-${svgId})"/>` : "";
+    x += width;
+    return rect + hatch;
+  }).join("");
+  const draftPattern = `<pattern id="draft-${svgId}" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" stroke="#000" stroke-opacity=".35" stroke-width="2"/></pattern>`;
+  return `<svg viewBox="0 0 1024 280" role="img" aria-label="${escapeHtml(record.document_id)}"><defs>${draftPattern}</defs>${stripeMarkup}${ribbonSkipMarkup(stripes, total, svgId)}${fabricMarkup()}${ribbonStarMarkup(section, total)}</svg>`;
+}
+
+function reviewSection(record) {
+  const variants = (record.recipe.variants || []).filter(section =>
+    RIBBON_VARIANTS.has(String(section.variant).toLowerCase())
+  );
+  return variants.find(section => String(section.variant).toLowerCase() === "regular") || variants[0] || null;
+}
+
+function wikiUrl(filename) {
+  let decoded = filename;
+  try { decoded = decodeURIComponent(filename); } catch { /* keep the stored name */ }
+  return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(decoded)}`;
+}
+
+function firstOwnerMappings(pairs, orderedAbbrs) {
+  const owners = new Map();
+  const cleaned = {};
+  for (const abbr of orderedAbbrs) {
+    const value = pairs[abbr];
+    if (!value) continue;
+    if (owners.has(value)) continue;
+    owners.set(value, abbr);
+    cleaned[abbr] = value;
+  }
+  return cleaned;
+}
+
+function visibleAwards() {
+  const needle = query.trim().toLowerCase();
+  return awards.filter(award => {
+    const marked = okSet.has(award.abbr);
+    if (marked !== showOk) return false;
+    if (!needle) return true;
+    return `${award.precedence} ${award.abbr} ${award.name}`.toLowerCase().includes(needle);
+  });
+}
+
+function render() {
+  const shown = visibleAwards();
+  const okCount = awards.filter(award => okSet.has(award.abbr)).length;
+  document.getElementById("counts").textContent = `${okCount} OK · ${awards.length - okCount} not OK · showing ${shown.length}`;
+  document.getElementById("show-ok").setAttribute("aria-pressed", String(showOk));
+  document.getElementById("show-open").setAttribute("aria-pressed", String(!showOk));
+  document.getElementById("list").innerHTML = shown.map(award => {
+    const record = documents.get(mappings[award.abbr]) || null;
+    const section = record ? reviewSection(record) : null;
+    const svg = record && section ? buildRibbonSvg(record, section) : "";
+    const file = wikimedia[award.abbr];
+    const recipe = svg
+      ? `<button type="button" class="frame recipe" data-abbr="${escapeHtml(award.abbr)}" aria-label="Enlarge recipe for ${escapeHtml(award.name)}">${svg}</button>`
+      : `<div class="frame"><p class="empty">No recipe</p></div>`;
+    const wiki = file
+      ? `<div class="frame"><img alt="${escapeHtml(award.name)} on Wikimedia" src="${escapeHtml(wikiUrl(file))}"></div>`
+      : `<div class="frame"><p class="empty">No Wikimedia file</p></div>`;
+    return `<article class="card">
+      <header>
+        <h2><span class="num">#${award.precedence}</span> ${escapeHtml(award.abbr)} · ${escapeHtml(award.name)}</h2>
+        <label class="ok"><input type="checkbox" data-abbr="${escapeHtml(award.abbr)}" ${okSet.has(award.abbr) ? "checked" : ""}> Final OK</label>
+      </header>
+      <div class="compare">
+        <section><h3>Recipe</h3>${recipe}</section>
+        <section><h3>Wikimedia</h3>${wiki}</section>
+      </div>
+    </article>`;
+  }).join("") || `<p class="empty">Nothing in this list.</p>`;
+}
+
+async function fetchJson(path) {
+  const response = await fetch(path);
+  if (!response.ok) throw new Error(`${path} returned ${response.status}`);
+  return response.json();
+}
+
+async function load() {
+  loadOkSet();
+  const [registryData, recipesData, paletteData, indexData, qcSeed] = await Promise.all([
+    fetchJson("05-slash-sheets-organized/source-registry.json"),
+    fetchJson("06-recipes-draft/pdf-recipe-drafts.json"),
+    fetchJson("09-palette/palette-draft.json"),
+    fetchJson("03-classify/combined-index.json"),
+    fetchJson("awards-ribbon-qc.json")
+  ]);
+  const recipeMap = new Map(recipesData.records.map(record => [record.document_id, record]));
+  documents = new Map();
+  for (const source of registryData.records) {
+    const recipe = recipeMap.get(source.document_id);
+    if (!recipe || recipe.source_sha256 !== source.sha256) continue;
+    documents.set(source.document_id, { ...source, recipe });
+  }
+  awards = indexData.awards.map((award, index) => ({ ...award, precedence: index + 1 }));
+  const browserQc = readJsonStorage(QC_KEY) || {};
+  const seedMappings = qcSeed.mappings && typeof qcSeed.mappings === "object" ? qcSeed.mappings : {};
+  const browserMappings = browserQc.mappings && typeof browserQc.mappings === "object" ? browserQc.mappings : {};
+  const merged = { ...seedMappings, ...browserMappings };
+  mappings = firstOwnerMappings(merged, awards.map(award => award.abbr));
+  const imageNames = {};
+  for (const award of awards) {
+    const filename = indexData.wikimedia[award.abbr];
+    if (!filename) continue;
+    let canonical = filename;
+    try { canonical = decodeURIComponent(filename); } catch { /* keep stored name */ }
+    canonical = canonical.normalize("NFC").replace(/ /g, "_").toLowerCase();
+    imageNames[award.abbr] = canonical;
+  }
+  const imageOwners = firstOwnerMappings(imageNames, awards.map(award => award.abbr));
+  wikimedia = {};
+  for (const award of awards) {
+    if (imageOwners[award.abbr]) wikimedia[award.abbr] = indexData.wikimedia[award.abbr];
+  }
+  palette = paletteData.colors || {};
+  paletteOverrides = browserQc.paletteOverrides && typeof browserQc.paletteOverrides === "object"
+    ? browserQc.paletteOverrides
+    : {};
+  document.getElementById("toggle-fabric").checked = fabricOn;
+  render();
+}
+
+function fillRecipeModal(abbr) {
+  const award = awards.find(item => item.abbr === abbr);
+  const dialog = document.getElementById("recipe-modal");
+  const preview = document.getElementById("recipe-modal-preview");
+  if (!award) {
+    dialog.close();
+    return;
+  }
+  const record = documents.get(mappings[award.abbr]) || null;
+  const section = record ? reviewSection(record) : null;
+  const svg = record && section ? buildRibbonSvg(record, section) : "";
+  const card = document.querySelector(`.frame.recipe[data-abbr="${CSS.escape(abbr)}"]`);
+  const base = card ? card.clientWidth : Math.round(window.innerWidth / 2);
+  document.getElementById("recipe-modal-title").textContent = `#${award.precedence} ${award.abbr} · ${award.name}`;
+  preview.style.setProperty("--modal-ribbon", `${Math.ceil(base * 2)}px`);
+  preview.innerHTML = svg || `<p class="empty">No recipe</p>`;
+  modalAbbr = abbr;
+  if (!dialog.open) dialog.showModal();
+}
+
+document.getElementById("show-open").addEventListener("click", () => { showOk = false; render(); });
+document.getElementById("show-ok").addEventListener("click", () => { showOk = true; render(); });
+document.getElementById("search").addEventListener("input", event => { query = event.target.value; render(); });
+document.getElementById("toggle-fabric").addEventListener("change", event => {
+  fabricOn = event.target.checked;
+  saveOkSet();
+  const reopen = document.getElementById("recipe-modal").open ? modalAbbr : null;
+  render();
+  if (reopen) fillRecipeModal(reopen);
+});
+document.getElementById("list").addEventListener("click", event => {
+  const frame = event.target.closest(".frame.recipe");
+  if (!frame) return;
+  fillRecipeModal(frame.getAttribute("data-abbr"));
+});
+document.getElementById("recipe-modal").addEventListener("click", event => {
+  if (event.target === event.currentTarget) event.currentTarget.close();
+});
+document.getElementById("recipe-modal").addEventListener("close", () => { modalAbbr = null; });
+document.getElementById("list").addEventListener("change", event => {
+  const box = event.target;
+  if (!box.matches("input[type=checkbox][data-abbr]")) return;
+  const abbr = box.getAttribute("data-abbr");
+  if (box.checked) okSet.add(abbr);
+  else okSet.delete(abbr);
+  saveOkSet();
+  render();
+});
+
+load().catch(error => {
+  document.getElementById("counts").textContent = "Could not load";
+  document.getElementById("notice").textContent = error.message;
+});
+</script>
+</body>
+</html>
