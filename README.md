@@ -55,9 +55,9 @@ Follow the numbered folders in order; each folder has its own instructions.
 
 ## QC Gate
 
-The root `index.html` is the source-driven QC page and GitHub Pages landing
-page. It preserves fixed U.S. precedence and shows generated ribbon previews,
-source-document evidence, and visual references.
+The root `index.html` is the reviewed 123-award precedence chart (GitHub Pages
+landing page). The source-driven QC page lives at `qc.html` and shows generated
+ribbon previews, source-document evidence, and visual references.
 
 The QC page now includes a metadata-only Haskins page index. Slash sheet `/1`
 is the Air and Space Commendation Medal. The general-specification supplement
