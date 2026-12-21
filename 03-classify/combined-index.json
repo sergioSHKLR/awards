@@ -980,6 +980,76 @@
       "type": "R",
       "category": "Sea / Overseas / Training",
       "branch": "uscg"
+    },
+    {
+      "abbr": "RVNGC",
+      "name": "Republic of Vietnam Gallantry Cross Unit Citation",
+      "type": "R",
+      "category": "Foreign",
+      "branch": "foreign"
+    },
+    {
+      "abbr": "RVNCAM",
+      "name": "Republic of Vietnam Civil Actions Medal Unit Citation",
+      "type": "R",
+      "category": "Foreign",
+      "branch": "foreign"
+    },
+    {
+      "abbr": "KPUC",
+      "name": "Republic of Korea Presidential Unit Citation",
+      "type": "R",
+      "category": "Foreign",
+      "branch": "foreign"
+    },
+    {
+      "abbr": "UNKSM",
+      "name": "United Nations Service Medal (Korea)",
+      "type": "M",
+      "category": "Foreign",
+      "branch": "foreign"
+    },
+    {
+      "abbr": "RVNCM",
+      "name": "Republic of Vietnam Campaign Medal",
+      "type": "M",
+      "category": "Foreign",
+      "branch": "foreign"
+    },
+    {
+      "abbr": "KLMSA",
+      "name": "Kuwait Liberation Medal (Saudi Arabia)",
+      "type": "M",
+      "category": "Foreign",
+      "branch": "foreign"
+    },
+    {
+      "abbr": "KLMK",
+      "name": "Kuwait Liberation Medal (Kuwait)",
+      "type": "M",
+      "category": "Foreign",
+      "branch": "foreign"
+    },
+    {
+      "abbr": "UNM",
+      "name": "United Nations Medal",
+      "type": "M",
+      "category": "Foreign",
+      "branch": "foreign"
+    },
+    {
+      "abbr": "NATO",
+      "name": "NATO Medal",
+      "type": "M",
+      "category": "Foreign",
+      "branch": "foreign"
+    },
+    {
+      "abbr": "MFO",
+      "name": "Multinational Force and Observers Medal",
+      "type": "M",
+      "category": "Foreign",
+      "branch": "foreign"
     }
   ],
   "wikimedia": {
@@ -1122,7 +1192,17 @@
     "CGASM": "Coast_Guard_Arctic_Service_ribbon.svg",
     "CGSOSR": "U.S._Coast_Guard_Special_Operations_Service_Ribbon.svg",
     "CGRDR": "Restricted_Duty_Ribbon.svg",
-    "CGRSR": "Coast_Guard_Recruiting_Service_Ribbon.svg"
+    "CGRSR": "Coast_Guard_Recruiting_Service_Ribbon.svg",
+    "RVNGC": null,
+    "RVNCAM": null,
+    "KPUC": null,
+    "UNKSM": null,
+    "RVNCM": null,
+    "KLMSA": null,
+    "KLMK": null,
+    "UNM": null,
+    "NATO": null,
+    "MFO": null
   },
-  "classification_count": 140
+  "classification_count": 150
 }

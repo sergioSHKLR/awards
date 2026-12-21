@@ -288,7 +288,7 @@ dialog::backdrop { background: var(--dialog-backdrop); }
         <p>Review source identity, extracted construction, generated preview, and reference evidence. Use <strong>Phase 2 / Unverified</strong> for the new chart placeholders (PDF, geo, colors, classify, wiki, Haskins).</p>
       </div>
       <div class="masthead-tools">
-        <a href="qc.html?filter=phase2#awards">Phase 2 QC</a>
+        <a href="qc.html?filter=phase2#awards">Phase 2 QC</a> · <a href="qc.html?filter=phase3#awards">Phase 3 QC</a>
         <a href="qc-final.html">Final OK</a>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark theme" aria-pressed="false">Dark mode: off</button>
         <div class="data-status" id="data-status" role="status" aria-live="polite">Loading source data…</div>
@@ -317,6 +317,7 @@ dialog::backdrop { background: var(--dialog-backdrop); }
     <select id="award-filter" aria-label="Filter awards">
       <option value="all">All awards</option>
       <option value="phase2">Phase 2 / Unverified (17)</option>
+      <option value="phase3">Phase 3 / Foreign (10)</option>
       <option value="unmapped">Source mapping not confirmed</option>
       <option value="confirmed">MIL-STD source confirmed</option>
       <option value="parser">Parser needs review</option>
@@ -420,7 +421,7 @@ dialog::backdrop { background: var(--dialog-backdrop); }
         <tbody id="awards-body"></tbody>
       </table>
     </div>
-    <p class="footnote">Haskins references are guide-page candidates keyed by the selected source's printed slash-sheet number. Suggested source links are unverified. Load your copy of the August 2024 guide above to compare pages; the PDF is read locally and is not included in this repository. Wikimedia references are external and should be checked against the PDF. Phase 2 / Unverified scopes the new chart placeholders; shared sheets (NATSR/NRTR → /509, NPMR/NEPSR → /104, NRMR/NERMR → /105) may share one PDF. APUC is the single Army/Air Force Presidential Unit Citation row for /54.</p>
+    <p class="footnote">Haskins references are guide-page candidates keyed by the selected source's printed slash-sheet number. Suggested source links are unverified. Load your copy of the August 2024 guide above to compare pages; the PDF is read locally and is not included in this repository. Wikimedia references are external and should be checked against the PDF. Phase 2 / Unverified scopes the U.S. gap placeholders; Phase 3 / Foreign scopes the ten international awards; shared sheets (NATSR/NRTR → /509, NPMR/NEPSR → /104, NRMR/NERMR → /105) may share one PDF. APUC is the single Army/Air Force Presidential Unit Citation row for /54.</p>
   </section>
 
   <section id="panel-documents" class="hidden" role="tabpanel" aria-labelledby="tab-documents">
@@ -485,6 +486,9 @@ const PHASE2_DOCUMENT_IDS = new Set([
   "MIL-DTL-11589/221", "MIL-DTL-11589/509", "MIL-DTL-11589/663", "MIL-DTL-11589/301",
   "MIL-DTL-11589/723", "MIL-DTL-11589/104", "MIL-DTL-11589/105", "MIL-DTL-11589/29",
   "MIL-DTL-11589/30"
+]);
+const PHASE3_ABBRS = new Set([
+  "RVNGC", "RVNCAM", "KPUC", "UNKSM", "RVNCM", "KLMSA", "KLMK", "UNM", "NATO", "MFO"
 ]);
 const CGM_SHEET_REVISION = 1;
 const RETIRED_AWARDS = ["CGM (98-01)"];
@@ -1348,6 +1352,7 @@ function rowSearchText(award) {
 function passesAwardFilter(award) {
   const record = sourceForAward(award);
   if (state.awardFilter === "phase2" && !PHASE2_ABBRS.has(award.abbr)) return false;
+  if (state.awardFilter === "phase3" && !PHASE3_ABBRS.has(award.abbr)) return false;
   if (state.awardFilter === "unmapped" && isManualMapping(award)) return false;
   if (state.awardFilter === "confirmed" && !isManualMapping(award)) return false;
   if (state.awardFilter === "parser" && !(record && record.recipe.parse_status === "needs_review")) return false;
@@ -2576,6 +2581,10 @@ function applyFilterQuery() {
     const docSel = document.getElementById("document-filter");
     if (awardSel) awardSel.value = "phase2";
     if (docSel) docSel.value = "phase2";
+  } else if (filter === "phase3" || filter === "foreign") {
+    state.awardFilter = "phase3";
+    const awardSel = document.getElementById("award-filter");
+    if (awardSel) awardSel.value = "phase3";
   }
 }
 

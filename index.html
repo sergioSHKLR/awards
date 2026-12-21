@@ -205,7 +205,7 @@
 <body>
   <header class="app-header">
     <div class="corner-tools">
-      <div class="page-ver">v6k 12/26</div>
+      <div class="page-ver">v6l 12/26</div>
       <div class="svg-mode-toggle theme-icons" role="group" aria-label="Theme" id="theme-toggle">
         <button type="button" class="svg-mode-btn active" data-theme="system" aria-label="System theme" title="System">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
@@ -223,7 +223,7 @@
         <div>
           <div class="brand-eyebrow">U.S. Department of Defense &amp; DHS Uniform Reference</div>
           <h1>U.S. Armed Forces Awards &amp; Decorations Precedence Chart</h1>
-          <p class="header-subtitle">140 awards · Approved recipes where verified; PDFs linked for unverified sheets on the bar and, where a medal hangs, on the suspension drape.</p>
+          <p class="header-subtitle">150 awards · Approved recipes where verified; PDFs linked for unverified sheets on the bar and, where a medal hangs, on the suspension drape.</p>
         </div>
 
         <div class="header-controls">
@@ -306,6 +306,7 @@
         <span class="legend-item"><span class="verified-badge">&#10003; Verified</span> Approved ribbon recipe</span>
         <span class="legend-item"><span class="unverified-badge">&#10007; Unverified</span> No approved recipe yet</span>
         <span class="legend-item"><a href="qc.html?filter=phase2#awards" style="color:var(--accent-blue);font-weight:700;text-decoration:none">Phase 2 QC</a></span>
+        <span class="legend-item"><a href="qc.html?filter=phase3#awards" style="color:var(--accent-blue);font-weight:700;text-decoration:none">Phase 3 QC</a></span>
         <span id="branch-note">Ordered by DoD General precedence</span>
       </div>
     </div>
@@ -534,7 +535,7 @@
     // Gold frame is part of the award: Joint Meritorious Unit Award, Valorous Unit Award,
     // Gallant Unit Citation, Air Force Meritorious Unit Award, Army Meritorious Unit
     // Commendation, and Army Superior Unit Award.
-    const FRAMED = new Set(["JMUA", "VUA", "GUA", "MUA (AF)", "MUC (AR)", "ASUA", "APUC"]);
+    const FRAMED = new Set(["JMUA", "VUA", "GUA", "MUA (AF)", "MUC (AR)", "ASUA", "APUC", "RVNGC", "RVNCAM", "KPUC"]);
     const BATTLE_E = new Set(["NE", "CGE"]);
     const EXPERT_E = new Set(["NEPSR", "NERMR"]);
     const FRAME_ART = `<defs>
@@ -6685,7 +6686,17 @@
       ["CGASM","Coast Guard Arctic Service Medal","M","Sea / Overseas / Training","uscg"],
       ["CGSOSR","Coast Guard Special Operations Service Ribbon","R","Sea / Overseas / Training","uscg"],
       ["CGRDR","Coast Guard Restricted Duty Ribbon","R","Sea / Overseas / Training","uscg"],
-      ["CGRSR","Coast Guard Recruiting Service Ribbon","R","Sea / Overseas / Training","uscg"]
+      ["CGRSR","Coast Guard Recruiting Service Ribbon","R","Sea / Overseas / Training","uscg"],
+      ["RVNGC","Republic of Vietnam Gallantry Cross Unit Citation","R","Foreign","foreign"],
+      ["RVNCAM","Republic of Vietnam Civil Actions Medal Unit Citation","R","Foreign","foreign"],
+      ["KPUC","Republic of Korea Presidential Unit Citation","R","Foreign","foreign"],
+      ["UNKSM","United Nations Service Medal (Korea)","M","Foreign","foreign"],
+      ["RVNCM","Republic of Vietnam Campaign Medal","M","Foreign","foreign"],
+      ["KLMSA","Kuwait Liberation Medal (Saudi Arabia)","M","Foreign","foreign"],
+      ["KLMK","Kuwait Liberation Medal (Kuwait)","M","Foreign","foreign"],
+      ["UNM","United Nations Medal","M","Foreign","foreign"],
+      ["NATO","NATO Medal","M","Foreign","foreign"],
+      ["MFO","Multinational Force and Observers Medal","M","Foreign","foreign"]
     ];
 
     // Local MIL-DTL-11589 slash sheets for unverified (and shared-fabric) rows.
