@@ -285,9 +285,10 @@ dialog::backdrop { background: var(--dialog-backdrop); }
       <div>
         <div class="eyebrow">MIL-DTL-11589 · Ribbon recipe review</div>
         <h1>U.S. Awards Ribbon QC</h1>
-        <p>Review source identity, extracted construction, generated preview, and reference evidence.</p>
+        <p>Review source identity, extracted construction, generated preview, and reference evidence. Use <strong>Phase 2 / Unverified</strong> for the new chart placeholders (PDF, geo, colors, classify, wiki, Haskins).</p>
       </div>
       <div class="masthead-tools">
+        <a href="qc.html?filter=phase2#awards">Phase 2 QC</a>
         <a href="qc-final.html">Final OK</a>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark theme" aria-pressed="false">Dark mode: off</button>
         <div class="data-status" id="data-status" role="status" aria-live="polite">Loading source data…</div>
@@ -315,6 +316,7 @@ dialog::backdrop { background: var(--dialog-backdrop); }
     <select id="branch-filter" aria-label="Filter by branch"><option value="all">All branches</option></select>
     <select id="award-filter" aria-label="Filter awards">
       <option value="all">All awards</option>
+      <option value="phase2">Phase 2 / Unverified (17)</option>
       <option value="unmapped">Source mapping not confirmed</option>
       <option value="confirmed">MIL-STD source confirmed</option>
       <option value="parser">Parser needs review</option>
@@ -366,7 +368,8 @@ dialog::backdrop { background: var(--dialog-backdrop); }
   <div class="shell toolbar-inner">
     <input id="document-search" type="search" placeholder="Search ID, title, filename, cable…" aria-label="Search source PDFs">
     <select id="document-filter" aria-label="Filter source PDFs">
-      <option value="all">All 127 source PDFs</option>
+      <option value="all">All source PDFs</option>
+      <option value="phase2">Phase 2 linked sheets</option>
       <option value="review">Parser needs review</option>
       <option value="unpreviewable">No safe ribbon preview</option>
       <option value="general">General specification</option>
@@ -417,7 +420,7 @@ dialog::backdrop { background: var(--dialog-backdrop); }
         <tbody id="awards-body"></tbody>
       </table>
     </div>
-    <p class="footnote">Haskins references are guide-page candidates keyed by the selected source's printed slash-sheet number. Suggested source links are unverified. Load your copy of the August 2024 guide above to compare pages; the PDF is read locally and is not included in this repository. Wikimedia references are external and should be checked against the PDF.</p>
+    <p class="footnote">Haskins references are guide-page candidates keyed by the selected source's printed slash-sheet number. Suggested source links are unverified. Load your copy of the August 2024 guide above to compare pages; the PDF is read locally and is not included in this repository. Wikimedia references are external and should be checked against the PDF. Phase 2 / Unverified scopes the new chart placeholders; shared sheets (NATSR/NRTR → /509, NPMR/NEPSR → /104, NRMR/NERMR → /105) may share one PDF. APUC is the single Army/Air Force Presidential Unit Citation row for /54.</p>
   </section>
 
   <section id="panel-documents" class="hidden" role="tabpanel" aria-labelledby="tab-documents">
@@ -469,8 +472,20 @@ dialog::backdrop { background: var(--dialog-backdrop); }
 const STORAGE_KEY = "awards-ribbon-qc-v2";
 // Precedence rows whose automatic or seeded PDF link was rejected.
 const UNPAIRED_PRECEDENCE = new Set([]);
-const UNPAIR_REVISION = 1;
+const UNPAIR_REVISION = 5;
 const BAKED_QC_VERSION = 2;
+// Chart Phase-2 U.S. gap rows (placeholders without approved RECIPES on the chart).
+const PHASE2_ABBRS = new Set([
+  "CGC", "APUC", "NUC", "ADSM", "IRCM", "CRM", "SSDR", "CGOSR",
+  "AFBMTHG", "NATSR", "NBMTHG", "CGBTHG", "ARR", "NPMR", "NRMR", "CGRMR", "CGPMR"
+]);
+const PHASE2_DOCUMENT_IDS = new Set([
+  "MIL-DTL-11589/641", "MIL-DTL-11589/54", "MIL-DTL-11589/107", "MIL-DTL-11589/10",
+  "MIL-DTL-11589/674", "MIL-DTL-11589/34", "MIL-DTL-11589/273", "MIL-DTL-11589/626",
+  "MIL-DTL-11589/221", "MIL-DTL-11589/509", "MIL-DTL-11589/663", "MIL-DTL-11589/301",
+  "MIL-DTL-11589/723", "MIL-DTL-11589/104", "MIL-DTL-11589/105", "MIL-DTL-11589/29",
+  "MIL-DTL-11589/30"
+]);
 const CGM_SHEET_REVISION = 1;
 const RETIRED_AWARDS = ["CGM (98-01)"];
 // Slash sheets the reviewer assigned after the unpair pass. One sheet, one award.
@@ -484,10 +499,23 @@ const ASSIGNED_SHEETS = [
   ["ARCAM", "MIL-DTL-11589/196"],
   ["AFNCOA", "MIL-DTL-11589/109"],
   ["NRTR", "MIL-DTL-11589/509"],
+  ["NATSR", "MIL-DTL-11589/509"],
   ["NERMR", "MIL-DTL-11589/105"],
-  ["MCCIR", "MIL-DTL-11589/658"]
+  ["MCCIR", "MIL-DTL-11589/658"],
+  // Confirmed Phase-2 / shared-sheet owners (one fabric, one slash sheet).
+  ["APUC", "MIL-DTL-11589/54"],
+  ["NPMR", "MIL-DTL-11589/104"],
+  ["NEPSR", "MIL-DTL-11589/104"],
+  ["NRMR", "MIL-DTL-11589/105"],
+  ["CGRMR", "MIL-DTL-11589/30"]
 ];
-const ASSIGNED_SHEET_REVISION = 4;
+const ASSIGNED_SHEET_REVISION = 7;
+// Slash sheets that may be linked to more than one chart row (same woven ribbon).
+const SHARED_SHEET_OWNERS = new Map([
+  ["MIL-DTL-11589/104", new Set(["NEPSR", "NPMR"])],
+  ["MIL-DTL-11589/105", new Set(["NERMR", "NRMR"])],
+  ["MIL-DTL-11589/509", new Set(["NRTR", "NATSR"])]
+]);
 // Move expert-ribbon QC keys from the old marksmanship abbreviations to the chart names.
 const EXPERT_RIBBON_RENAMES = [
   ["NPMR", "NEPSR"],
@@ -760,7 +788,9 @@ function applyAssignedSheets() {
     if (!award) continue;
     const previous = state.mappings[abbr];
     for (const [owner, current] of Object.entries(state.mappings)) {
-      if (current === documentId && owner !== abbr) delete state.mappings[owner];
+      if (current === documentId && owner !== abbr && !sharedSheetAllows(documentId, abbr, owner)) {
+        delete state.mappings[owner];
+      }
     }
     state.mappings[abbr] = documentId;
     if (previous !== documentId) linked.push(`#${award.precedence} ${abbr} to ${documentId}`);
@@ -771,6 +801,11 @@ function applyAssignedSheets() {
 
 function isUnpairedAward(award) {
   return UNPAIRED_PRECEDENCE.has(award.precedence);
+}
+
+function sharedSheetAllows(documentId, abbr, otherAbbr) {
+  const allowed = SHARED_SHEET_OWNERS.get(documentId);
+  return Boolean(allowed && allowed.has(abbr) && allowed.has(otherAbbr));
 }
 
 function uniqueSourceMappings(mappings) {
@@ -784,12 +819,13 @@ function uniqueSourceMappings(mappings) {
   for (const abbr of orderedAbbrs) {
     const documentId = mappings[abbr];
     if (!documentId) continue;
-    const owner = owners.get(documentId);
-    if (owner) {
-      conflicts.push({ abbr, documentId, kept: owner });
+    const ownerList = owners.get(documentId) || [];
+    if (ownerList.length && !ownerList.every(owner => sharedSheetAllows(documentId, abbr, owner))) {
+      conflicts.push({ abbr, documentId, kept: ownerList[0] });
       continue;
     }
-    owners.set(documentId, abbr);
+    ownerList.push(abbr);
+    owners.set(documentId, ownerList);
     cleaned[abbr] = documentId;
   }
   return { mappings: cleaned, conflicts };
@@ -1311,6 +1347,7 @@ function rowSearchText(award) {
 
 function passesAwardFilter(award) {
   const record = sourceForAward(award);
+  if (state.awardFilter === "phase2" && !PHASE2_ABBRS.has(award.abbr)) return false;
   if (state.awardFilter === "unmapped" && isManualMapping(award)) return false;
   if (state.awardFilter === "confirmed" && !isManualMapping(award)) return false;
   if (state.awardFilter === "parser" && !(record && record.recipe.parse_status === "needs_review")) return false;
@@ -1492,11 +1529,14 @@ function mappingControl(award) {
   const selected = currentId ? documents.find(doc => doc.document_id === currentId) : null;
   const ranked = suggestions.get(award.abbr) || [];
   const top = ranked[0];
-  const assignedElsewhere = new Map(
-    Object.entries(state.mappings)
-      .filter(([abbr]) => abbr !== award.abbr)
-      .map(([abbr, documentId]) => [documentId, awards.find(item => item.abbr === abbr)?.name || abbr])
-  );
+  const assignedElsewhere = new Map();
+  for (const [abbr, documentId] of Object.entries(state.mappings)) {
+    if (abbr === award.abbr) continue;
+    if (sharedSheetAllows(documentId, award.abbr, abbr)) continue;
+    if (!assignedElsewhere.has(documentId)) {
+      assignedElsewhere.set(documentId, awards.find(item => item.abbr === abbr)?.name || abbr);
+    }
+  }
   const confirmedSuggestion = Boolean(selected && top && selected.document_id === top.record.document_id);
   const otherId = selected && !confirmedSuggestion ? selected.document_id : "";
   const suggestedOwner = top && assignedElsewhere.get(top.record.document_id);
@@ -1642,6 +1682,7 @@ function documentRow(record) {
     ...variants.flatMap(section => section.rows.flatMap(row => [row.cable_number, row.color_name, row.source_text]))
   ].join(" ").toLowerCase();
   if (term && !rowText.includes(term)) return "";
+  if (state.documentFilter === "phase2" && !PHASE2_DOCUMENT_IDS.has(record.document_id)) return "";
   if (state.documentFilter === "review" && record.recipe.parse_status !== "needs_review") return "";
   if (state.documentFilter === "unpreviewable" && (record.document_type === "general_specification" || documentHasSafePreview(record))) return "";
   if (state.documentFilter === "general" && record.document_type !== "general_specification") return "";
@@ -1672,6 +1713,7 @@ function documentRowMatches(record) {
   const variants = visibleVariants(record);
   const rowText = [formatBranches(record.recipe), record.document_id, record.designation, record.revision, record.supersedes, record.official_title, record.source_pdf, record.recipe.issues.join(" "), ...variants.flatMap(section => section.rows.flatMap(row => [row.cable_number, row.color_name, row.source_text]))].join(" ").toLowerCase();
   if (term && !rowText.includes(term)) return false;
+  if (state.documentFilter === "phase2" && !PHASE2_DOCUMENT_IDS.has(record.document_id)) return false;
   if (state.documentFilter === "review" && record.recipe.parse_status !== "needs_review") return false;
   if (state.documentFilter === "unpreviewable" && (record.document_type === "general_specification" || documentHasSafePreview(record))) return false;
   if (state.documentFilter === "general" && record.document_type !== "general_specification") return false;
@@ -2271,6 +2313,19 @@ function bindEvents() {
   });
   document.getElementById("award-filter").addEventListener("change", event => {
     state.awardFilter = event.target.value;
+    if (state.awardFilter === "phase2") {
+      state.documentFilter = "phase2";
+      const docSel = document.getElementById("document-filter");
+      if (docSel) docSel.value = "phase2";
+      renderDocuments();
+      const url = new URL(location.href);
+      url.searchParams.set("filter", "phase2");
+      history.replaceState(null, "", url);
+    } else if (new URL(location.href).searchParams.get("filter") === "phase2") {
+      const url = new URL(location.href);
+      url.searchParams.delete("filter");
+      history.replaceState(null, "", url);
+    }
     renderAwards();
   });
   document.getElementById("symmetry-filter").addEventListener("change", event => {
@@ -2347,7 +2402,11 @@ function bindEvents() {
       const abbr = confirmation.dataset.sourceConfirm;
       const suggested = suggestions.get(abbr)?.[0]?.record;
       const owner = suggested && Object.entries(state.mappings)
-        .find(([mappedAbbr, documentId]) => mappedAbbr !== abbr && documentId === suggested.document_id);
+        .find(([mappedAbbr, documentId]) =>
+          mappedAbbr !== abbr &&
+          documentId === suggested.document_id &&
+          !sharedSheetAllows(documentId, abbr, mappedAbbr)
+        );
       if (confirmation.checked && owner) {
         const ownerName = awards.find(award => award.abbr === owner[0])?.name || owner[0];
         showNotice(`That PDF is already linked to ${ownerName}. Choose an unassigned PDF.`, "error");
@@ -2366,7 +2425,11 @@ function bindEvents() {
     const select = event.target.closest("[data-source-map]");
     if (select) {
       const owner = Object.entries(state.mappings)
-        .find(([abbr, documentId]) => abbr !== select.dataset.sourceMap && documentId === select.value);
+        .find(([abbr, documentId]) =>
+          abbr !== select.dataset.sourceMap &&
+          documentId === select.value &&
+          !sharedSheetAllows(select.value, select.dataset.sourceMap, abbr)
+        );
       if (select.value && owner) {
         const ownerName = awards.find(award => award.abbr === owner[0])?.name || owner[0];
         showNotice(`That PDF is already linked to ${ownerName}. Choose an unassigned PDF.`, "error");
@@ -2503,6 +2566,19 @@ function bindEvents() {
   });
 }
 
+function applyFilterQuery() {
+  const params = new URLSearchParams(location.search);
+  const filter = (params.get("filter") || "").toLowerCase();
+  if (filter === "phase2" || filter === "unverified") {
+    state.awardFilter = "phase2";
+    state.documentFilter = "phase2";
+    const awardSel = document.getElementById("award-filter");
+    const docSel = document.getElementById("document-filter");
+    if (awardSel) awardSel.value = "phase2";
+    if (docSel) docSel.value = "phase2";
+  }
+}
+
 async function loadData() {
   const seedPromise = fetchJson(DATA_PATHS.qcSeed);
   const [registryData, recipesData, paletteData, indexData, haskinsData, qcSeed] = await Promise.all([
@@ -2607,6 +2683,7 @@ async function loadData() {
   }
   buildPaletteUsage();
   populateBranchFilter();
+  applyFilterQuery();
   const wikimediaMapped = awards.filter(award => Boolean(wikimedia[award.abbr])).length;
   const haskinsMapped = awards.filter(award => {
     const source = sourceForAward(award);

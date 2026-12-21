@@ -40,6 +40,9 @@
       --verified-bg: rgba(34, 197, 94, 0.16);
       --verified-text: #4ade80;
       --verified-border: rgba(34, 197, 94, 0.45);
+      --unverified-bg: rgba(239, 68, 68, 0.16);
+      --unverified-text: #f87171;
+      --unverified-border: rgba(239, 68, 68, 0.45);
       --radius-sm: 6px;
       --radius-md: 10px;
       --radius-lg: 14px;
@@ -73,6 +76,9 @@
       --verified-bg: rgba(22, 163, 74, 0.12);
       --verified-text: #15803d;
       --verified-border: rgba(22, 163, 74, 0.35);
+      --unverified-bg: rgba(220, 38, 38, 0.12);
+      --unverified-text: #b91c1c;
+      --unverified-border: rgba(220, 38, 38, 0.35);
       --shadow-modal: 0 24px 64px rgba(15, 23, 42, 0.25);
     }
 
@@ -116,10 +122,12 @@
     .svg-mode-btn { background: transparent; border: 1px solid transparent; color: var(--text-secondary); font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 4px; cursor: pointer; white-space: nowrap; }
     .svg-mode-btn.active { background: var(--accent-blue-dim); border-color: var(--accent-blue); color: var(--accent-blue); }
 
-    .kind-tabs, .cat-tabs, .branch-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
-    .kind-tabs, .cat-tabs { margin-bottom: 10px; }
-    .branch-tab, .kind-tab, .cat-tab { background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: var(--radius-sm); padding: 7px 13px; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-    .branch-tab.active, .kind-tab.active, .cat-tab.active { background: var(--accent-gold-dim); border-color: var(--accent-gold); color: var(--accent-gold); }
+    .kind-tabs, .cat-tabs, .branch-tabs, .verify-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .kind-tabs, .cat-tabs, .verify-tabs { margin-bottom: 10px; }
+    .branch-tab, .kind-tab, .cat-tab, .verify-tab { background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: var(--radius-sm); padding: 7px 13px; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .branch-tab.active, .kind-tab.active, .cat-tab.active, .verify-tab.active { background: var(--accent-gold-dim); border-color: var(--accent-gold); color: var(--accent-gold); }
+    .verify-tab[data-verify="unverified"].active { background: var(--unverified-bg); border-color: var(--unverified-border); color: var(--unverified-text); }
+    .verify-tab[data-verify="verified"].active { background: var(--verified-bg); border-color: var(--verified-border); color: var(--verified-text); }
 
     .toolbar { padding: 11px 20px; border-bottom: 1px solid var(--border-subtle); background: var(--bg-surface); position: sticky; top: 0; z-index: 20; }
     .toolbar-grid { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
@@ -135,6 +143,7 @@
     .legend-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 12px; color: var(--text-secondary); }
     .legend-item { display: inline-flex; align-items: center; gap: 6px; }
     .verified-badge { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; letter-spacing: 0.04em; padding: 1px 6px; border-radius: 4px; background: var(--verified-bg); color: var(--verified-text); border: 1px solid var(--verified-border); }
+    .unverified-badge { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; letter-spacing: 0.04em; padding: 1px 6px; border-radius: 4px; background: var(--unverified-bg); color: var(--unverified-text); border: 1px solid var(--unverified-border); }
 
     .chart-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 10px; min-width: 0; }
     @media (max-width: 480px) { .chart-grid { grid-template-columns: 1fr; } }
@@ -180,6 +189,11 @@
     .modal-section { border-top: 1px solid var(--border-subtle); padding-top: 14px; margin-top: 14px; }
     .modal-section h3 { margin: 0 0 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-gold); }
     .modal-text { margin: 0; font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+    .source-link { color: var(--accent-blue); font-weight: 700; text-decoration: none; word-break: break-word; }
+    .source-link:hover { text-decoration: underline; }
+    .source-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; letter-spacing: 0.03em; padding: 1px 6px; border-radius: 4px; background: var(--accent-blue-dim); color: var(--accent-blue); border: 1px solid rgba(76, 139, 245, 0.45); text-decoration: none; }
+    .source-chip:hover { text-decoration: underline; }
+    :root[data-theme="lit"] .source-chip { border-color: rgba(29, 95, 214, 0.35); }
 
     .prec-matrix { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     .prec-matrix th, .prec-matrix td { padding: 7px 8px; border: 1px solid var(--border-subtle); text-align: center; }
@@ -191,7 +205,7 @@
 <body>
   <header class="app-header">
     <div class="corner-tools">
-      <div class="page-ver">v6a 12/26</div>
+      <div class="page-ver">v6k 12/26</div>
       <div class="svg-mode-toggle theme-icons" role="group" aria-label="Theme" id="theme-toggle">
         <button type="button" class="svg-mode-btn active" data-theme="system" aria-label="System theme" title="System">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
@@ -209,7 +223,7 @@
         <div>
           <div class="brand-eyebrow">U.S. Department of Defense &amp; DHS Uniform Reference</div>
           <h1>U.S. Armed Forces Awards &amp; Decorations Precedence Chart</h1>
-          <p class="header-subtitle">123 awards · Approved ribbon recipes on the bar and, where a medal hangs, on the suspension drape.</p>
+          <p class="header-subtitle">140 awards · Approved recipes where verified; PDFs linked for unverified sheets on the bar and, where a medal hangs, on the suspension drape.</p>
         </div>
 
         <div class="header-controls">
@@ -246,6 +260,11 @@
         <button type="button" class="kind-tab" data-kind="M">Medal</button>
         <button type="button" class="kind-tab" data-kind="R">Ribbon</button>
         <button type="button" class="kind-tab" data-kind="RM">Medal-Ribbon</button>
+      </nav>
+      <nav class="verify-tabs" aria-label="Recipe verification filter" id="verify-tabs">
+        <button type="button" class="verify-tab active" data-verify="">All</button>
+        <button type="button" class="verify-tab" data-verify="verified">Verified</button>
+        <button type="button" class="verify-tab" data-verify="unverified">Unverified</button>
       </nav>
       <nav class="cat-tabs" aria-label="Award category" id="cat-tabs">
         <button type="button" class="cat-tab active" data-category="">All</button>
@@ -285,6 +304,8 @@
       <span id="results-summary">Showing <strong>0</strong> awards</span>
       <div class="legend-bar" aria-label="Legend">
         <span class="legend-item"><span class="verified-badge">&#10003; Verified</span> Approved ribbon recipe</span>
+        <span class="legend-item"><span class="unverified-badge">&#10007; Unverified</span> No approved recipe yet</span>
+        <span class="legend-item"><a href="qc.html?filter=phase2#awards" style="color:var(--accent-blue);font-weight:700;text-decoration:none">Phase 2 QC</a></span>
         <span id="branch-note">Ordered by DoD General precedence</span>
       </div>
     </div>
@@ -311,6 +332,11 @@
       <div class="modal-section">
         <h3>Wear Format &amp; Eligibility Rules</h3>
         <p class="modal-text" id="modal-rules"></p>
+      </div>
+
+      <div class="modal-section" id="modal-source-section" hidden>
+        <h3>Source PDF</h3>
+        <p class="modal-text" id="modal-source"></p>
       </div>
 
       <div class="modal-section">
@@ -367,6 +393,7 @@
       fabric: true,
       view: "ribbon",
       kind: "",
+      verify: "",
       category: "",
       branch: "dod",
       query: "",
@@ -507,7 +534,7 @@
     // Gold frame is part of the award: Joint Meritorious Unit Award, Valorous Unit Award,
     // Gallant Unit Citation, Air Force Meritorious Unit Award, Army Meritorious Unit
     // Commendation, and Army Superior Unit Award.
-    const FRAMED = new Set(["JMUA", "VUA", "GUA", "MUA (AF)", "MUC (AR)", "ASUA"]);
+    const FRAMED = new Set(["JMUA", "VUA", "GUA", "MUA (AF)", "MUC (AR)", "ASUA", "APUC"]);
     const BATTLE_E = new Set(["NE", "CGE"]);
     const EXPERT_E = new Set(["NEPSR", "NERMR"]);
     const FRAME_ART = `<defs>
@@ -6262,6 +6289,259 @@
       [0.078125, "#212273"],
       [0.03125, "#212273"]
     ]
+  },
+  "APUC": {
+    "kind": "horizontal",
+    "fabricAxis": "vertical",
+    "stripes": [
+      [0.03125, "#212273"],
+      [1.3125, "#212273"],
+      [0.03125, "#212273"]
+    ]
+  },
+  "NUC": {
+    "kind": "vertical",
+    "stripes": [
+      [0.03125, "#212273"],
+      [0.09375, "#212273"],
+      [0.125, "#FACC00"],
+      [0.125, "#C01C37"],
+      [0.625, "#027C3C"],
+      [0.125, "#C01C37"],
+      [0.125, "#FACC00"],
+      [0.09375, "#212273"],
+      [0.03125, "#212273"]
+    ]
+  },
+  "ADSM": {
+    "kind": "vertical",
+    "stripes": [
+      [0.03125, "#FACC00"],
+      [0.15625, "#FACC00"],
+      [0.041666666666666664, "#152A73"],
+      [0.041666666666666664, "#FFFFFF"],
+      [0.041666666666666664, "#C01C37"],
+      [0.75, "#FACC00"],
+      [0.041666666666666664, "#C01C37"],
+      [0.041666666666666664, "#FFFFFF"],
+      [0.041666666666666664, "#152A73"],
+      [0.15625, "#FACC00"],
+      [0.03125, "#FACC00"]
+    ]
+  },
+  "SSDR": {
+    "kind": "vertical",
+    "stripes": [
+      [0.03125, "#14274E"],
+      [0.125, "#14274E"],
+      [0.15625, "#C01C37"],
+      [0.15625, "#CEA030"],
+      [0.09375, "#0A5062"],
+      [0.25, "#3EABBE"],
+      [0.09375, "#0A5062"],
+      [0.15625, "#CEA030"],
+      [0.15625, "#C01C37"],
+      [0.125, "#14274E"],
+      [0.03125, "#14274E"]
+    ]
+  },
+  "NATSR": {
+    "kind": "vertical",
+    "stripes": [
+      [0.03125, "#F8C55D"],
+      [0.09375, "#F8C55D"],
+      [0.375, "#14274E"],
+      [0.375, "#C01C37"],
+      [0.375, "#14274E"],
+      [0.09375, "#F8C55D"],
+      [0.03125, "#F8C55D"]
+    ]
+  },
+  "NBMTHG": {
+    "kind": "vertical",
+    "stripes": [
+      [0.03125, "#FACC00"],
+      [0.0625, "#FACC00"],
+      [0.09375, "#C01C37"],
+      [0.09375, "#B3B3B3"],
+      [0.8125, "#212273"],
+      [0.09375, "#B3B3B3"],
+      [0.09375, "#C01C37"],
+      [0.0625, "#FACC00"],
+      [0.03125, "#FACC00"]
+    ]
+  },
+  "NPMR": {
+    "kind": "vertical",
+    "stripes": [
+      [0.03125, "#0E3046"],
+      [0.125, "#0E3046"],
+      [0.03125, "#60A922"],
+      [1.0, "#0E3046"],
+      [0.03125, "#60A922"],
+      [0.125, "#0E3046"],
+      [0.03125, "#0E3046"]
+    ]
+  },
+  "NRMR": {
+    "kind": "vertical",
+    "stripes": [
+      [0.03125, "#0E3046"],
+      [0.125, "#0E3046"],
+      [0.03125, "#60A922"],
+      [0.484375, "#0E3046"],
+      [0.03125, "#60A922"],
+      [0.484375, "#0E3046"],
+      [0.03125, "#60A922"],
+      [0.125, "#0E3046"],
+      [0.03125, "#0E3046"]
+    ]
+  },
+  "CGRMR": {
+    "kind": "vertical",
+    "stripes": [
+      [0.03125, "#0E3046"],
+      [0.125, "#0E3046"],
+      [0.03125, "#FFFFFF"],
+      [0.40625, "#0E3046"],
+      [0.03125, "#FFFFFF"],
+      [0.125, "#0E3046"],
+      [0.03125, "#FFFFFF"],
+      [0.40625, "#0E3046"],
+      [0.03125, "#FFFFFF"],
+      [0.125, "#0E3046"],
+      [0.03125, "#0E3046"]
+    ]
+  },
+  "CGPMR": {
+    "kind": "vertical",
+    "stripes": [
+      [0.03125, "#0E3046"],
+      [0.125, "#0E3046"],
+      [0.03125, "#FFFFFF"],
+      [1.0, "#0E3046"],
+      [0.03125, "#FFFFFF"],
+      [0.125, "#0E3046"],
+      [0.03125, "#0E3046"]
+    ]
+  },
+  "CGC": {
+    "kind": "vertical",
+    "stripes": [
+      [0.03125, "#14274E"],
+      [0.453125, "#14274E"],
+      [0.03125, "#FFFFFF"],
+      [0.0625, "#212273"],
+      [0.03125, "#FFFFFF"],
+      [0.15625, "#C01C37"],
+      [0.03125, "#FFFFFF"],
+      [0.0625, "#212273"],
+      [0.03125, "#FFFFFF"],
+      [0.453125, "#14274E"],
+      [0.03125, "#14274E"]
+    ]
+  },
+  "CRM": {
+    "kind": "vertical",
+    "stripes": [
+      [0.03125, "#C01C37"],
+      [0.09375, "#C01C37"],
+      [0.125, "#A2C4CE"],
+      [0.0625, "#212273"],
+      [0.125, "#A2C4CE"],
+      [0.5, "#C01C37"],
+      [0.125, "#A2C4CE"],
+      [0.0625, "#212273"],
+      [0.125, "#A2C4CE"],
+      [0.09375, "#C01C37"],
+      [0.03125, "#C01C37"]
+    ]
+  },
+  "CGOSR": {
+    "kind": "vertical",
+    "stripes": [
+      [0.03125, "#3EABBE"],
+      [0.109375, "#3EABBE"],
+      [0.25, "#14274E"],
+      [0.0625, "#FACC00"],
+      [0.15625, "#C01C37"],
+      [0.0625, "#FFFFFF"],
+      [0.03125, "#14274E"],
+      [0.0625, "#FFFFFF"],
+      [0.15625, "#C01C37"],
+      [0.0625, "#FACC00"],
+      [0.25, "#14274E"],
+      [0.109375, "#3EABBE"],
+      [0.03125, "#3EABBE"]
+    ]
+  },
+  "AFBMTHG": {
+    "kind": "vertical",
+    "stripes": [
+      [0.03125, "#FFFFFF"],
+      [0.09375, "#FFFFFF"],
+      [0.1875, "#A2C4CE"],
+      [0.1875, "#FACC00"],
+      [0.375, "#212273"],
+      [0.1875, "#FACC00"],
+      [0.1875, "#A2C4CE"],
+      [0.09375, "#FFFFFF"],
+      [0.03125, "#FFFFFF"]
+    ]
+  },
+  "CGBTHG": {
+    "kind": "vertical",
+    "stripes": [
+      [0.03125, "#FFFFFF"],
+      [0.15625, "#FFFFFF"],
+      [0.125, "#14274E"],
+      [0.125, "#FFFFFF"],
+      [0.21875, "#C01C37"],
+      [0.0625, "#CEA030"],
+      [0.21875, "#C01C37"],
+      [0.125, "#FFFFFF"],
+      [0.125, "#14274E"],
+      [0.15625, "#FFFFFF"],
+      [0.03125, "#FFFFFF"]
+    ]
+  },
+  "IRCM": {
+    "kind": "vertical",
+    "stripes": [
+      [0.03125, "#184CA1"],
+      [0.21875, "#184CA1"],
+      [0.0625, "#82C9C9"],
+      [0.1875, "#ABA27F"],
+      [0.03125, "#82C9C9"],
+      [0.3125, "#F59B2A"],
+      [0.03125, "#82C9C9"],
+      [0.1875, "#ABA27F"],
+      [0.0625, "#82C9C9"],
+      [0.21875, "#184CA1"],
+      [0.03125, "#184CA1"]
+    ]
+  },
+  "ARR": {
+    "kind": "vertical",
+    "stripes": [
+      [0.03125, "#212273"],
+      [0.03125, "#212273"],
+      [0.03125, "#FFFFFF"],
+      [0.0625, "#212273"],
+      [0.03125, "#FFFFFF"],
+      [0.28125, "#212273"],
+      [0.03125, "#B41031"],
+      [0.0625, "#212273"],
+      [0.25, "#FFFFFF"],
+      [0.0625, "#212273"],
+      [0.03125, "#B41031"],
+      [0.28125, "#212273"],
+      [0.03125, "#FFFFFF"],
+      [0.0625, "#212273"],
+      [0.03125, "#FFFFFF"],
+      [0.03125, "#212273"],
+      [0.03125, "#212273"]
+    ]
   }
 };
 
@@ -6270,6 +6550,7 @@
       ["AFC","Air Force Cross","M","Personal Decorations","afsf"],
       ["NC","Navy Cross","M","Personal Decorations","navy"],
       ["DSC","Distinguished Service Cross","M","Personal Decorations","army"],
+      ["CGC","Coast Guard Cross","M","Personal Decorations","uscg"],
       ["DDSM","Defense Distinguished Service Medal","M","Personal Decorations","dod"],
       ["AFDSM","Air Force Distinguished Service Medal","M","Personal Decorations","afsf"],
       ["DSM","Distinguished Service Medal (Army)","M","Personal Decorations","army"],
@@ -6307,8 +6588,10 @@
       ["POWM","Prisoner of War Medal","M","Service / Campaign","dod"],
       ["NPUC","Presidential Unit Citation (Navy / USMC)","R","Unit Awards","navy"],
       ["CGPUC","Presidential Unit Citation (Coast Guard)","R","Unit Awards","uscg"],
+      ["APUC","Presidential Unit Citation (Army / Air Force)","R","Unit Awards","army"],
       ["JMUA","Joint Meritorious Unit Award","R","Unit Awards","dod"],
       ["VUA","Valorous Unit Award","R","Unit Awards","army"],
+      ["NUC","Navy Unit Commendation","R","Unit Awards","navy"],
       ["GUA","Gallant Unit Citation","R","Unit Awards","afsf"],
       ["MUA (AF)","Meritorious Unit Award (Air Force)","R","Unit Awards","afsf"],
       ["MUC (AR)","Meritorious Unit Commendation (Army)","R","Unit Awards","army"],
@@ -6320,6 +6603,7 @@
       ["CGBUC","Coast Guard Bicentennial Unit Commendation","R","Unit Awards","uscg"],
       ["NE","Navy \"E\" Ribbon","R","Unit Awards","navy"],
       ["CGE","Coast Guard \"E\" Ribbon","R","Unit Awards","uscg"],
+      ["ADSM","American Defense Service Medal","M","Service / Campaign","dod"],
       ["ACAM","American Campaign Medal","M","Service / Campaign","dod"],
       ["APCAM","Asiatic-Pacific Campaign Medal","M","Service / Campaign","dod"],
       ["EAMECAM","European-African-Middle Eastern Campaign Medal","M","Service / Campaign","dod"],
@@ -6338,6 +6622,7 @@
       ["KCM","Kosovo Campaign Medal","M","Service / Campaign","dod"],
       ["ACM","Afghanistan Campaign Medal","M","Service / Campaign","dod"],
       ["ICM","Iraq Campaign Medal","M","Service / Campaign","dod"],
+      ["IRCM","Inherent Resolve Campaign Medal","M","Service / Campaign","dod"],
       ["GWOTEM","Global War on Terrorism Expeditionary Medal","M","Service / Campaign","dod"],
       ["GWOTSM","Global War on Terrorism Service Medal","M","Service / Campaign","dod"],
       ["KDSM","Korean Defense Service Medal","M","Service / Campaign","dod"],
@@ -6359,7 +6644,9 @@
       ["MCRM","Marine Corps Reserve Ribbon","R","Good Conduct & Reserve","navy"],
       ["AFRMSM","Air Reserve Forces Meritorious Service Medal","M","Good Conduct & Reserve","afsf"],
       ["AFLSA","Air Force Longevity Service Award","R","Good Conduct & Reserve","afsf"],
+      ["CRM","Combat Readiness Medal","M","Good Conduct & Reserve","afsf"],
       ["AFTR","Air Force Training Ribbon","R","Sea / Overseas / Training","afsf"],
+      ["AFBMTHG","Air Force BMT Honor Graduate Ribbon","R","Sea / Overseas / Training","afsf"],
       ["AFOSR","Air Force Overseas Ribbon - Long Tour","R","Sea / Overseas / Training","afsf"],
       ["AFOSR-ST","Air Force Overseas Ribbon - Short Tour","R","Sea / Overseas / Training","afsf"],
       ["AFESR","Air Force Expeditionary Service Ribbon","R","Sea / Overseas / Training","afsf"],
@@ -6370,16 +6657,26 @@
       ["AOSR","Army Overseas Service Ribbon","R","Sea / Overseas / Training","army"],
       ["ANCOPDR","Army NCO Professional Development Ribbon","R","Sea / Overseas / Training","army"],
       ["ASDR","Army Sea Duty Ribbon","R","Sea / Overseas / Training","army"],
+      ["SSDR","Navy Sea Service Deployment Ribbon","R","Sea / Overseas / Training","navy"],
       ["ARCOTR","Army Reserve Components Overseas Training Ribbon","R","Sea / Overseas / Training","army"],
       ["FMFR","Fleet Marine Force Ribbon","R","Sea / Overseas / Training","navy"],
       ["NMOSR","Navy & Marine Corps Overseas Service Ribbon","R","Sea / Overseas / Training","navy"],
+      ["CGOSR","Coast Guard Overseas Service Ribbon","R","Sea / Overseas / Training","uscg"],
       ["NASR","Navy Arctic Service Ribbon","R","Sea / Overseas / Training","navy"],
       ["NRSSR","Navy Reserve Sea Service Ribbon","R","Sea / Overseas / Training","navy"],
+      ["ARR","Army Recruiting Ribbon","R","Sea / Overseas / Training","army"],
       ["NRSR","Navy Recruiting Service Ribbon","R","Sea / Overseas / Training","navy"],
       ["NRTR","Navy Recruit Training Service Ribbon","R","Sea / Overseas / Training","navy"],
+      ["NATSR","Navy Accession Training Service Ribbon","R","Sea / Overseas / Training","navy"],
+      ["NBMTHG","Navy Basic Military Training Honor Graduate Ribbon","R","Sea / Overseas / Training","navy"],
+      ["CGBTHG","Coast Guard Basic Training Honor Graduate Ribbon","R","Sea / Overseas / Training","uscg"],
       ["NCGR","Navy Ceremonial Guard Ribbon","R","Sea / Overseas / Training","navy"],
-      ["NEPSR","Navy Expert Pistol Shot Ribbon","RM","Marksmanship","navy"],
-      ["NERMR","Navy Expert Rifleman Ribbon","RM","Marksmanship","navy"],
+      ["NPMR","Navy Pistol Marksmanship Ribbon","R","Marksmanship","navy"],
+      ["NEPSR","Navy Expert Pistol Shot Ribbon","M","Marksmanship","navy"],
+      ["NRMR","Navy Rifle Marksmanship Ribbon","R","Marksmanship","navy"],
+      ["NERMR","Navy Expert Rifleman Ribbon","M","Marksmanship","navy"],
+      ["CGRMR","Coast Guard Rifle Marksmanship Ribbon","RM","Marksmanship","uscg"],
+      ["CGPMR","Coast Guard Pistol Marksmanship Ribbon","RM","Marksmanship","uscg"],
       ["MCRCR","Marine Corps Recruiting Ribbon","R","Sea / Overseas / Training","navy"],
       ["MCDISR","Marine Corps Drill Instructor Ribbon","R","Sea / Overseas / Training","navy"],
       ["MCSGR","Marine Corps Security Guard Ribbon","R","Sea / Overseas / Training","navy"],
@@ -6391,10 +6688,37 @@
       ["CGRSR","Coast Guard Recruiting Service Ribbon","R","Sea / Overseas / Training","uscg"]
     ];
 
+    // Local MIL-DTL-11589 slash sheets for unverified (and shared-fabric) rows.
+    // Paths are under 02-raw-slash-sheets/; served next to this page in local preview.
+    const SOURCE_PDFS = {
+      CGC: { documentId: "MIL-DTL-11589/641", file: "Coast Guard Cross.pdf" },
+      APUC: { documentId: "MIL-DTL-11589/54", file: "Presidential Unit Citation Army and Air Force.pdf" },
+      NUC: { documentId: "MIL-DTL-11589/107", file: "Navy Unit Commendation.pdf" },
+      ADSM: { documentId: "MIL-DTL-11589/10", file: "American Defense Service Medal-2.pdf" },
+      IRCM: { documentId: "MIL-DTL-11589/674", file: "Inherent Resolve Campaign.pdf" },
+      CRM: { documentId: "MIL-DTL-11589/34", file: "Combat Readiness Medal.pdf" },
+      SSDR: { documentId: "MIL-DTL-11589/273", file: "Navy and Marine Corps Sea Service Deployment.pdf" },
+      CGOSR: { documentId: "MIL-DTL-11589/626", file: "Coast Guard Overseas Service.pdf" },
+      AFBMTHG: { documentId: "MIL-DTL-11589/221", file: "Basic Military Training Honor Graduate.pdf" },
+      NATSR: { documentId: "MIL-DTL-11589/509", file: "Navy Recruiting Training.pdf" },
+      NBMTHG: { documentId: "MIL-DTL-11589/663", file: "Navy Honor Graduate.pdf" },
+      CGBTHG: { documentId: "MIL-DTL-11589/301", file: "Coast Guard Recruit Training Honor Graduate.pdf" },
+      ARR: { documentId: "MIL-DTL-11589/723", file: "Army Recruiting.pdf" },
+      NPMR: { documentId: "MIL-DTL-11589/104", file: "Navy Expert Pistol Shot-2.pdf" },
+      NRMR: { documentId: "MIL-DTL-11589/105", file: "Navy Expert Rifleman-2.pdf" },
+      CGPMR: { documentId: "MIL-DTL-11589/29", file: "Coast Guard Pistol Marksmanship.pdf" },
+      CGRMR: { documentId: "MIL-DTL-11589/30", file: "Coast Guard Rifleman Marksmanship.pdf" }
+    };
+
+    function sourceHref(file) {
+      return "02-raw-slash-sheets/" + encodeURIComponent(file);
+    }
+
     const AWARDS_DATA = RAW_LIST.map((row, idx) => {
       const [abbr, name, type, category, branchKey] = row;
       const rank = idx + 1;
       const recipe = RECIPES[abbr] || null;
+      const source = SOURCE_PDFS[abbr] || null;
       return {
         id: abbr.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
         abbr,
@@ -6403,6 +6727,7 @@
         category,
         verified: Boolean(recipe),
         recipe,
+        source,
         branches: {
           dod: rank,
           army: branchKey === "dod" || branchKey === "army" ? rank : null,
@@ -6453,6 +6778,8 @@
 
       const items = AWARDS_DATA.filter(item => {
         if (state.kind && item.type !== state.kind) return false;
+        if (state.verify === "verified" && !item.verified) return false;
+        if (state.verify === "unverified" && item.verified) return false;
         if (state.category && item.category !== state.category) return false;
         if (q) {
           const hay = `${item.name} ${item.abbr} ${item.category} ${item.rules}`.toLowerCase();
@@ -6482,7 +6809,12 @@
         const medal = showingMedal(item);
         const svg = artSVG(item, "card");
         const frameClass = medal ? "ribbon-frame is-medal" : "ribbon-frame";
-        const verifiedTag = item.verified ? `<span class="verified-badge">&#10003; Verified</span>` : "";
+        const verifiedTag = item.verified
+          ? `<span class="verified-badge">&#10003; Verified</span>`
+          : `<span class="unverified-badge">&#10007; Unverified</span>`;
+        const sourceChip = (!item.verified && item.source)
+          ? `<a class="source-chip" href="${sourceHref(item.source.file)}" target="_blank" rel="noopener noreferrer" data-source-link="1" title="${item.source.documentId}">PDF</a>`
+          : "";
         return `
           <button type="button" class="award-card ${state.branch !== "dod" && rank !== null ? "branch-specific" : ""}" data-id="${item.id}">
             <div class="rank-col">${rank !== null ? `#${rank}` : "—"}</div>
@@ -6493,6 +6825,7 @@
                 <span class="abbr-code">${item.abbr}</span>
                 <span class="type-badge type-${item.type}">${item.type}</span>
                 ${verifiedTag}
+                ${sourceChip}
                 <span class="cat-tag">${item.category}</span>
               </div>
             </div>
@@ -6500,7 +6833,10 @@
         `;
       }).join("");
 
-      chartGrid.querySelectorAll(".award-card").forEach(card => card.addEventListener("click", () => openModal(card.dataset.id)));
+      chartGrid.querySelectorAll(".award-card").forEach(card => card.addEventListener("click", e => {
+        if (e.target.closest("[data-source-link]")) { e.stopPropagation(); return; }
+        openModal(card.dataset.id);
+      }));
       if (state.activeModalId && modal.classList.contains("open")) renderModalContent(state.activeModalId);
     }
 
@@ -6518,7 +6854,9 @@
       });
       document.getElementById("btn-export-svg").textContent = medal ? "Export medal SVG" : "Export SVG (1024×280)";
       document.getElementById("modal-title").textContent = item.name;
-      const verifiedTag = item.verified ? `<span class="verified-badge">&#10003; Verified Recipe</span>` : `<span class="abbr-code">No Art / Blank</span>`;
+      const verifiedTag = item.verified
+        ? `<span class="verified-badge">&#10003; Verified Recipe</span>`
+        : `<span class="unverified-badge">&#10007; Unverified</span>`;
       document.getElementById("modal-badges").innerHTML = `
         <span class="abbr-code">${item.abbr}</span>
         <span class="type-badge type-${item.type}">${TYPE_LABELS[item.type]}</span>
@@ -6526,6 +6864,15 @@
         <span class="abbr-code">${item.category}</span>
       `;
       document.getElementById("modal-rules").textContent = item.rules;
+      const sourceSection = document.getElementById("modal-source-section");
+      const sourceEl = document.getElementById("modal-source");
+      if (item.source) {
+        sourceSection.hidden = false;
+        sourceEl.innerHTML = `<a class="source-link" href="${sourceHref(item.source.file)}" target="_blank" rel="noopener noreferrer">${item.source.documentId} · ${item.source.file}</a>`;
+      } else {
+        sourceSection.hidden = true;
+        sourceEl.textContent = "";
+      }
       const keys = ["dod", "army", "navy", "afsf", "uscg"];
       document.getElementById("modal-prec-body").innerHTML = `<tr>${keys.map(k => item.branches[k] !== null ? `<td>#${item.branches[k]}</td>` : `<td class="not-applicable">—</td>`).join("")}</tr>`;
     }
@@ -6657,6 +7004,15 @@
       document.querySelectorAll(".kind-tab").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       state.kind = btn.dataset.kind;
+      renderChart();
+    });
+
+    document.getElementById("verify-tabs").addEventListener("click", e => {
+      const btn = e.target.closest(".verify-tab");
+      if (!btn) return;
+      document.querySelectorAll(".verify-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.verify = btn.dataset.verify;
       renderChart();
     });
 

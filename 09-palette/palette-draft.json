@@ -1032,6 +1032,61 @@
       "votes": {
         "Ground                         Spicebrown": 2
       }
+    },
+    "67163": {
+      "name": "Ground             Parrot Blue",
+      "hex": "#82C9C9",
+      "cmyk": [
+        35,
+        0,
+        0,
+        21
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 2,
+      "wiki_haskins_delta_e": 15.26,
+      "nudged": false,
+      "votes": {
+        "Ground             Parrot Blue": 2
+      }
+    },
+    "67193": {
+      "name": "Ground             Khaki",
+      "hex": "#ABA27F",
+      "cmyk": [
+        0,
+        5,
+        26,
+        33
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 2,
+      "wiki_haskins_delta_e": 17.28,
+      "nudged": false,
+      "votes": {
+        "Ground             Khaki": 2
+      }
+    },
+    "67152": {
+      "name": "Ground             Scarlet",
+      "hex": "#B41031",
+      "cmyk": [
+        0,
+        91,
+        73,
+        29
+      ],
+      "flagged": false,
+      "derived": true,
+      "observations": 2,
+      "wiki_haskins_delta_e": 36.67,
+      "nudged": false,
+      "votes": {
+        "Ground             Scarlet": 2,
+        "Binder         Scarlet": 0
+      }
     }
   }
 }

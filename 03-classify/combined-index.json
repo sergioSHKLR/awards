@@ -30,6 +30,13 @@
       "branch": "army"
     },
     {
+      "abbr": "CGC",
+      "name": "Coast Guard Cross",
+      "type": "M",
+      "category": "Personal Decorations",
+      "branch": "uscg"
+    },
+    {
       "abbr": "DDSM",
       "name": "Defense Distinguished Service Medal",
       "type": "M",
@@ -289,6 +296,13 @@
       "branch": "uscg"
     },
     {
+      "abbr": "APUC",
+      "name": "Presidential Unit Citation (Army / Air Force)",
+      "type": "R",
+      "category": "Unit Awards",
+      "branch": "army"
+    },
+    {
       "abbr": "JMUA",
       "name": "Joint Meritorious Unit Award",
       "type": "R",
@@ -301,6 +315,13 @@
       "type": "R",
       "category": "Unit Awards",
       "branch": "army"
+    },
+    {
+      "abbr": "NUC",
+      "name": "Navy Unit Commendation",
+      "type": "R",
+      "category": "Unit Awards",
+      "branch": "navy"
     },
     {
       "abbr": "GUA",
@@ -378,6 +399,13 @@
       "type": "R",
       "category": "Unit Awards",
       "branch": "uscg"
+    },
+    {
+      "abbr": "ADSM",
+      "name": "American Defense Service Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "dod"
     },
     {
       "abbr": "ACAM",
@@ -501,6 +529,13 @@
     {
       "abbr": "ICM",
       "name": "Iraq Campaign Medal",
+      "type": "M",
+      "category": "Service / Campaign",
+      "branch": "dod"
+    },
+    {
+      "abbr": "IRCM",
+      "name": "Inherent Resolve Campaign Medal",
       "type": "M",
       "category": "Service / Campaign",
       "branch": "dod"
@@ -653,8 +688,22 @@
       "branch": "afsf"
     },
     {
+      "abbr": "CRM",
+      "name": "Combat Readiness Medal",
+      "type": "M",
+      "category": "Good Conduct & Reserve",
+      "branch": "afsf"
+    },
+    {
       "abbr": "AFTR",
       "name": "Air Force Training Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "afsf"
+    },
+    {
+      "abbr": "AFBMTHG",
+      "name": "Air Force BMT Honor Graduate Ribbon",
       "type": "R",
       "category": "Sea / Overseas / Training",
       "branch": "afsf"
@@ -730,6 +779,13 @@
       "branch": "army"
     },
     {
+      "abbr": "SSDR",
+      "name": "Navy Sea Service Deployment Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "navy"
+    },
+    {
       "abbr": "ARCOTR",
       "name": "Army Reserve Components Overseas Training Ribbon",
       "type": "R",
@@ -751,6 +807,13 @@
       "branch": "navy"
     },
     {
+      "abbr": "CGOSR",
+      "name": "Coast Guard Overseas Service Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "uscg"
+    },
+    {
       "abbr": "NASR",
       "name": "Navy Arctic Service Ribbon",
       "type": "R",
@@ -763,6 +826,13 @@
       "type": "R",
       "category": "Sea / Overseas / Training",
       "branch": "navy"
+    },
+    {
+      "abbr": "ARR",
+      "name": "Army Recruiting Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "army"
     },
     {
       "abbr": "NRSR",
@@ -779,6 +849,27 @@
       "branch": "navy"
     },
     {
+      "abbr": "NATSR",
+      "name": "Navy Accession Training Service Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "navy"
+    },
+    {
+      "abbr": "NBMTHG",
+      "name": "Navy Basic Military Training Honor Graduate Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "navy"
+    },
+    {
+      "abbr": "CGBTHG",
+      "name": "Coast Guard Basic Training Honor Graduate Ribbon",
+      "type": "R",
+      "category": "Sea / Overseas / Training",
+      "branch": "uscg"
+    },
+    {
       "abbr": "NCGR",
       "name": "Navy Ceremonial Guard Ribbon",
       "type": "R",
@@ -786,18 +877,46 @@
       "branch": "navy"
     },
     {
+      "abbr": "NPMR",
+      "name": "Navy Pistol Marksmanship Ribbon",
+      "type": "R",
+      "category": "Marksmanship",
+      "branch": "navy"
+    },
+    {
       "abbr": "NEPSR",
       "name": "Navy Expert Pistol Shot Ribbon",
-      "type": "RM",
+      "type": "M",
+      "category": "Marksmanship",
+      "branch": "navy"
+    },
+    {
+      "abbr": "NRMR",
+      "name": "Navy Rifle Marksmanship Ribbon",
+      "type": "R",
       "category": "Marksmanship",
       "branch": "navy"
     },
     {
       "abbr": "NERMR",
       "name": "Navy Expert Rifleman Ribbon",
-      "type": "RM",
+      "type": "M",
       "category": "Marksmanship",
       "branch": "navy"
+    },
+    {
+      "abbr": "CGRMR",
+      "name": "Coast Guard Rifle Marksmanship Ribbon",
+      "type": "RM",
+      "category": "Marksmanship",
+      "branch": "uscg"
+    },
+    {
+      "abbr": "CGPMR",
+      "name": "Coast Guard Pistol Marksmanship Ribbon",
+      "type": "RM",
+      "category": "Marksmanship",
+      "branch": "uscg"
     },
     {
       "abbr": "MCRCR",
@@ -864,42 +983,64 @@
     }
   ],
   "wikimedia": {
+    "MOH": "Medal_of_Honor_ribbon.svg",
+    "AFC": "Air_Force_Cross_ribbon.svg",
+    "NC": "Navy_Cross_ribbon.svg",
+    "DSC": "Distinguished_Service_Cross_ribbon.svg",
+    "CGC": "Coast_Guard_Cross_ribbon.svg",
+    "DDSM": "Defense_Distinguished_Service_Medal_ribbon.svg",
     "AFDSM": "Air_Force_Distinguished_Service_ribbon.svg",
     "DSM": "U.S._Army_Distinguished_Service_Medal_ribbon.svg",
     "NDSM": "Navy_Distinguished_Service_Medal_ribbon.svg",
     "CGDSM": "Coast_Guard_Distinguished_Service_ribbon.svg",
+    "SS": "Silver_Star_Medal_ribbon.svg",
     "DSSM": "Defense_Superior_Service_Medal_ribbon.svg",
+    "LOM": "Legion_of_Merit_ribbon.svg",
     "DFC": "Distinguished_Flying_Cross_ribbon.svg",
     "AmnM": "Airman%27s_Medal_ribbon.svg",
     "SM": "Soldier%27s_Medal_ribbon.svg",
     "NMCM": "Navy_and_Marine_Corps_Medal_ribbon.svg",
     "CGM": "Coast_Guard_Medal_ribbon.svg",
+    "BSM": "Bronze_Star_Medal_ribbon.svg",
+    "PH": "Purple_Heart_ribbon.svg",
     "DMSM": "Defense_Meritorious_Service_Medal_ribbon.svg",
+    "MSM": "Meritorious_Service_Medal_ribbon.svg",
     "AM": "Air_Medal_ribbon.svg",
     "AAM (AF)": "Aerial_Achievement_Medal_ribbon.svg",
+    "JSCM": "Joint_Service_Commendation_Medal_ribbon.svg",
     "AFCM": "Air_Force_Commendation_Medal_ribbon.svg",
     "ARCOM": "Army_Commendation_Medal_ribbon.svg",
+    "NCM": "Navy_and_Marine_Corps_Commendation_Medal_ribbon.svg",
     "CGCM": "U.S._Coast_Guard_Commendation_Medal_ribbon.svg",
     "JSAM": "Joint_Service_Achievement_Medal_ribbon.svg",
     "AFAM": "Air_Force_Achievement_Medal_ribbon.svg",
     "AAM": "Army_Achievement_Medal_ribbon.svg",
+    "NAM": "Navy_and_Marine_Corps_Achievement_Medal_ribbon.svg",
     "CGAM": "U.S._Coast_Guard_Achievement_Medal_ribbon.svg",
     "AFCA": "Air_Force_Combat_Action_ribbon.svg",
     "CGCA": "United_States_Coast_Guard_Combat_Action_Ribbon.svg",
+    "CAR": "Combat_Action_Ribbon.svg",
     "GLSM": "Gold_Lifesaving_Medal_ribbon.svg",
     "SLSM": "Silver_Lifesaving_Medal_ribbon.svg",
     "POWM": "Prisoner_of_War_Medal_ribbon.svg",
+    "NPUC": "United_States_Navy_Presidential_Unit_Citation_ribbon.svg",
     "CGPUC": "Coast_Guard_Presidential_Unit_Citation_ribbon.svg",
+    "APUC": "U.S._Army_and_U.S._Air_Force_Presidential_Unit_Citation_ribbon.svg",
     "JMUA": "Joint_Meritorious_Unit_Award_ribbon.svg",
     "VUA": "Valorous_Unit_Award_ribbon.svg",
+    "NUC": "U.S._Navy_Unit_Commendation_ribbon.svg",
     "GUA": "Gallant_Unit_Citation_ribbon.svg",
     "MUA (AF)": "Air_Force_Meritorious_Unit_ribbon.svg",
     "MUC (AR)": "Meritorious_Unit_Commendation_ribbon.svg",
+    "MUC (N)": "Navy_Meritorious_Unit_Commendation_ribbon.svg",
     "CGMUC": "Coast_Guard_Meritorious_Unit_Commendation_ribbon.svg",
     "ASUA": "Army_Superior_Unit_Award_ribbon.svg",
     "AFOCA": "Outstanding_Unit_ribbon.svg",
     "CGUC": "Coast_Guard_Unit_Commendation_ribbon.svg",
     "CGBUC": "Bicentennial_Unit_Commendation_ribbon.svg",
+    "NE": "Navy_E_Ribbon.svg",
+    "CGE": "Coast_Guard_E_Ribbon.svg",
+    "ADSM": "American_Defense_Service_Medal_ribbon.svg",
     "ACAM": "American_Campaign_Medal_ribbon.svg",
     "APCAM": "Asiatic-Pacific_Campaign_Medal_ribbon.svg",
     "EAMECAM": "European-African-Middle_Eastern_Campaign_ribbon.svg",
@@ -907,6 +1048,7 @@
     "AOM": "Army_of_Occupation_ribbon.svg",
     "NOSM": "Navy_Occupation_ribbon.svg",
     "MHA": "Medal_for_Humane_Action_ribbon.svg",
+    "NDSM-Def": "National_Defense_Service_Medal_ribbon.svg",
     "KSM": "Korean_Service_Medal_ribbon.svg",
     "ASM": "Antarctica_Service_Medal_ribbon.svg",
     "AFEM": "Armed_Forces_Expeditionary_Medal_ribbon.svg",
@@ -915,8 +1057,14 @@
     "VSM": "Vietnam_Service_Medal_ribbon.svg",
     "SWASM": "Southwest_Asia_Service_Medal_ribbon.svg",
     "KCM": "Kosovo_Campaign_Medal_ribbon.svg",
+    "ACM": "Afghanistan_Campaign_Medal_ribbon.svg",
+    "ICM": "Iraq_Campaign_Medal_ribbon.svg",
+    "IRCM": "Inherent_Resolve_Campaign_Medal_ribbon.svg",
+    "GWOTEM": "Global_War_on_Terrorism_Expeditionary_Medal_ribbon.svg",
+    "GWOTSM": "Global_War_on_Terrorism_Service_Medal_ribbon.svg",
     "KDSM": "Korea_Defense_Service_Medal_ribbon.svg",
     "AFSM": "Armed_Forces_Service_Medal_ribbon.svg",
+    "HSM": "Humanitarian_Service_Medal_ribbon.svg",
     "MOVSM": "Military_Outstanding_Volunteer_Service_Medal_ribbon.svg",
     "NDOSM": "Nuclear_Deterrence_Operations_Service_Medal_ribbon.svg",
     "ASCM": "Air_and_Space_Campaign_Medal_ribbon.svg",
@@ -925,6 +1073,7 @@
     "MCGCM": "U.S._Marine_Corps_Good_Conduct_Medal_ribbon.svg",
     "NGCM": "U.S._Navy_Good_Conduct_Medal_ribbon.svg",
     "CGRGCM": "U.S._Coast_Guard_Good_Conduct_Medal_ribbon.svg",
+    "AFRM": "Armed_Forces_Reserve_Medal_ribbon.svg",
     "ARCAM": "Army_Reserve_Components_Achievement_Medal_ribbon.svg",
     "NRM": "Naval_Reserve_Medal_ribbon.svg",
     "NRMSM": "Naval_Reserve_Meritorious_Service_Medal_ribbon.svg",
@@ -932,7 +1081,9 @@
     "MCRM": "Marine_Corps_Reserve_Ribbon.svg",
     "AFRMSM": "Air_Reserve_Forces_Meritorious_Service_Medal_ribbon.svg",
     "AFLSA": "Air_Force_Longevity_Service_ribbon.svg",
+    "CRM": "Combat_Readiness_Medal_ribbon.svg",
     "AFTR": "Air_Force_Training_Ribbon.svg",
+    "AFBMTHG": "USAF_Basic_Military_Training_Honor_Graduate_Ribbon.svg",
     "AFOSR": "Air_and_Space_Overseas_Long_Tour_Service_Ribbon.svg",
     "AFOSR-ST": "Air_and_Space_OS_Short_Tour_Ribbon.svg",
     "AFESR": "Air_Force_Expeditionary_Service_Ribbon.svg",
@@ -943,13 +1094,26 @@
     "AOSR": "Army_Overseas_Service_Ribbon.svg",
     "ANCOPDR": "Non-Commissioned_Officer_Professional_Development_Ribbon.svg",
     "ASDR": "U.S._Army_Sea_Duty_Ribbon.svg",
+    "SSDR": "Navy_and_Marine_Corps_Sea_Service_Deployment_Ribbon.svg",
+    "ARCOTR": "Army_Reserve_Components_Overseas_Training_Ribbon.svg",
     "FMFR": "Fleet_Marine_Force_Ribbon.svg",
     "NMOSR": "Navy_and_Marine_Corps_Overseas_Service_Ribbon.svg",
+    "CGOSR": "USCG_Overseas_Service_Ribbon.svg",
     "NASR": "Navy_Arctic_Service_Ribbon.svg",
     "NRSSR": "Naval_Reserve_Sea_Service_Ribbon.svg",
+    "ARR": "USA_Army_Recruiting_Ribbon.svg",
     "NRSR": "Navy_Recruiting_Service_Ribbon.svg",
     "NRTR": "Navy_Recruit_Training_Service_Ribbon.svg",
+    "NATSR": null,
+    "NBMTHG": "U.S._Navy_Basic_Military_Training_Honor_Graduate_Ribbon.svg",
+    "CGBTHG": "Coast_Guard_Honor_Graduate_Ribbon.svg",
     "NCGR": "Navy_Ceremonial_Guard_Ribbon.svg",
+    "NPMR": null,
+    "NEPSR": "U.S._Navy_Pistol_Marksmanship_Ribbon.svg",
+    "NRMR": null,
+    "NERMR": "U.S._Navy_Rifle_Marksmanship_Ribbon.svg",
+    "CGRMR": "Coast_Guard_Rifle_Marksmanship_Ribbon.svg",
+    "CGPMR": "Coast_Guard_Pistol_Marksmanship_Ribbon.svg",
     "MCRCR": "Marine_Corps_Recruiting_Ribbon.svg",
     "MCDISR": "Marine_Corps_Drill_Instructor_Ribbon.svg",
     "MCSGR": "Marine_Corps_Security_Guard_Ribbon.svg",
@@ -958,35 +1122,7 @@
     "CGASM": "Coast_Guard_Arctic_Service_ribbon.svg",
     "CGSOSR": "U.S._Coast_Guard_Special_Operations_Service_Ribbon.svg",
     "CGRDR": "Restricted_Duty_Ribbon.svg",
-    "CGRSR": "Coast_Guard_Recruiting_Service_Ribbon.svg",
-    "MOH": "Medal_of_Honor_ribbon.svg",
-    "AFC": "Air_Force_Cross_ribbon.svg",
-    "NC": "Navy_Cross_ribbon.svg",
-    "DSC": "Distinguished_Service_Cross_ribbon.svg",
-    "DDSM": "Defense_Distinguished_Service_Medal_ribbon.svg",
-    "SS": "Silver_Star_Medal_ribbon.svg",
-    "LOM": "Legion_of_Merit_ribbon.svg",
-    "BSM": "Bronze_Star_Medal_ribbon.svg",
-    "PH": "Purple_Heart_ribbon.svg",
-    "MSM": "Meritorious_Service_Medal_ribbon.svg",
-    "JSCM": "Joint_Service_Commendation_Medal_ribbon.svg",
-    "NCM": "Navy_and_Marine_Corps_Commendation_Medal_ribbon.svg",
-    "NAM": "Navy_and_Marine_Corps_Achievement_Medal_ribbon.svg",
-    "CAR": "Combat_Action_Ribbon.svg",
-    "NPUC": "United_States_Navy_Presidential_Unit_Citation_ribbon.svg",
-    "MUC (N)": "Navy_Meritorious_Unit_Commendation_ribbon.svg",
-    "NDSM-Def": "National_Defense_Service_Medal_ribbon.svg",
-    "ACM": "Afghanistan_Campaign_Medal_ribbon.svg",
-    "ICM": "Iraq_Campaign_Medal_ribbon.svg",
-    "GWOTEM": "Global_War_on_Terrorism_Expeditionary_Medal_ribbon.svg",
-    "GWOTSM": "Global_War_on_Terrorism_Service_Medal_ribbon.svg",
-    "HSM": "Humanitarian_Service_Medal_ribbon.svg",
-    "AFRM": "Armed_Forces_Reserve_Medal_ribbon.svg",
-    "NEPSR": "U.S._Navy_Pistol_Marksmanship_Ribbon.svg",
-    "NERMR": "U.S._Navy_Rifle_Marksmanship_Ribbon.svg",
-    "NE": "Navy_E_Ribbon.svg",
-    "CGE": "Coast_Guard_E_Ribbon.svg",
-    "ARCOTR": "Army_Reserve_Components_Overseas_Training_Ribbon.svg"
+    "CGRSR": "Coast_Guard_Recruiting_Service_Ribbon.svg"
   },
-  "classification_count": 125
+  "classification_count": 140
 }

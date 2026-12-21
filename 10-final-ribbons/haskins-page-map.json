@@ -6,6 +6,13 @@
   "runtime_note": "Load the user-provided guide PDF in the QC page to view these pages. The PDF is intentionally not copied into this repository.",
   "mapping_note": "Page links are matched by printed slash-sheet number. Title similarity is shown for review; candidates still need visual confirmation.",
   "document_pages": {
+    "MIL-DTL-11589/1": {
+      "page": 3,
+      "guide_title": "COMMENDATION MEDAL, U.S. AIR FORCE",
+      "title_similarity": 0.659,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
     "MIL-DTL-11589/2": {
       "page": 3,
       "guide_title": "AIR FORCE CROSS",
@@ -83,6 +90,13 @@
       "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
       "review_status": "page_link_candidate"
     },
+    "MIL-DTL-11589/13": {
+      "page": 3,
+      "guide_title": "ARMED FORCES RESERVE MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
     "MIL-DTL-11589/17": {
       "page": 3,
       "guide_title": "ASIATIC-PACIFIC CAMPAIGN MEDAL",
@@ -111,6 +125,20 @@
       "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
       "review_status": "page_link_candidate"
     },
+    "MIL-DTL-11589/29": {
+      "page": 4,
+      "guide_title": "COAST GUARD EXPERT PISTOL SHOT",
+      "title_similarity": 0.689,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/30": {
+      "page": 4,
+      "guide_title": "COAST GUARD EXPERT RIFLEMAN",
+      "title_similarity": 0.667,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
     "MIL-DTL-11589/32": {
       "page": 4,
       "guide_title": "COAST GUARD MEDAL (1998 to 2001)",
@@ -121,6 +149,13 @@
     "MIL-DTL-11589/33": {
       "page": 4,
       "guide_title": "COMBAT AND EXPERT INFANTRY",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/34": {
+      "page": 4,
+      "guide_title": "COMBAT READINESS MEDAL, U. S. AIR FORCE",
       "title_similarity": 1.0,
       "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
       "review_status": "page_link_candidate"
@@ -157,6 +192,13 @@
       "page": 5,
       "guide_title": "DISTINGUISHED SERVICE MEDAL, U. S. ARMY",
       "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/54": {
+      "page": 6,
+      "guide_title": "UNIT CITATION, U.S. ARMY AND U.S. AIR FORCE",
+      "title_similarity": 0.86,
       "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
       "review_status": "page_link_candidate"
     },
@@ -335,6 +377,13 @@
       "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
       "review_status": "page_link_candidate"
     },
+    "MIL-DTL-11589/107": {
+      "page": 9,
+      "guide_title": "UNIT COMMENDATION, U.S. NAVY",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
     "MIL-DTL-11589/109": {
       "page": 9,
       "guide_title": "NCO PROFESSIONAL MILITARY EDUCATION GRADUATE, U. S. AIR FORCE",
@@ -352,6 +401,13 @@
     "MIL-DTL-11589/113": {
       "page": 9,
       "guide_title": "SELECTED MARINE CORPS RESERVE MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/125": {
+      "page": 10,
+      "guide_title": "PRESIDENTIAL UNIT CITATION, U. S. NAVY",
       "title_similarity": 1.0,
       "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
       "review_status": "page_link_candidate"
@@ -475,6 +531,13 @@
       "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
       "review_status": "page_link_candidate"
     },
+    "MIL-DTL-11589/221": {
+      "page": 15,
+      "guide_title": "BASIC MILITARY TRAINING, HONOR GRADUATE, U.S. AIR FORCE",
+      "title_similarity": 0.847,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
     "MIL-DTL-11589/227": {
       "page": 15,
       "guide_title": "“E”, U.S. NAVY",
@@ -500,6 +563,13 @@
       "page": 16,
       "guide_title": "DEFENSE MERITORIOUS SERVICE MEDAL",
       "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/273": {
+      "page": 18,
+      "guide_title": "U. S. NAVY AND U. S. MARINE CORPS SEA SERVICE DEPLOYMENT",
+      "title_similarity": 0.917,
       "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
       "review_status": "page_link_candidate"
     },
@@ -604,6 +674,13 @@
     "MIL-DTL-11589/300": {
       "page": 19,
       "guide_title": "RESTRICTED DUTY, U.S. COAST GUARD",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/301": {
+      "page": 19,
+      "guide_title": "RECRUIT TRAINING, HONOR GRADUATE, U. S. COAST GUARD",
       "title_similarity": 1.0,
       "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
       "review_status": "page_link_candidate"
@@ -853,6 +930,20 @@
       "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
       "review_status": "page_link_candidate"
     },
+    "MIL-DTL-11589/626": {
+      "page": 38,
+      "guide_title": "OVERSEAS SERVICE, U.S. COAST GUARD",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/641": {
+      "page": 38,
+      "guide_title": "COAST GUARD CROSS) **RESTRICTED** Note 6",
+      "title_similarity": 0.654,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
     "MIL-DTL-11589/658": {
       "page": 39,
       "guide_title": "COMBAT INSTRUCTOR, U.S. MARINE CORPS",
@@ -873,13 +964,28 @@
       "title_similarity": 0.6,
       "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
       "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/663": {
+      "page": 40,
+      "guide_title": "HONOR GRADUATE, U.S. NAVY",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/674": {
+      "page": 40,
+      "guide_title": "INHERENT RESOLVE CAMPAIGN (DRAFT - NOT YET APPROVED)",
+      "title_similarity": 0.685,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/723": {
+      "page": 43,
+      "guide_title": "RIBBON, RECRUITING, U.S. ARMY",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
     }
   },
-  "unresolved_documents": [
-    {
-      "document_id": "MIL-DTL-11589/1",
-      "source_title": "RIBBON, AWARDS, GENERAL SPECIFICATION FOR",
-      "reason": "This is the general specification, not an award ribbon. The guide's printed /1 heading is a U.S. Air Force Commendation Medal and must not be linked to it."
-    }
-  ]
+  "unresolved_documents": []
 }

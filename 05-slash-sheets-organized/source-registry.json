@@ -111,7 +111,7 @@
       "supersedes": "MIL-DTL-11589/10G",
       "source_pdf": "American Defense Service Medal-2.pdf",
       "official_title": "RIBBON, AMERICAN DEFENSE SERVICE MEDAL",
-      "sha256": "37b93e019e317b38d860acac41ee1e52ef71d5b0a288ef9d57707bc0c0febe7c"
+      "sha256": "00ba10147afdafbaa0f2c21f2bd2f006e82e1831781a037fbbfc8c47fce078ba"
     },
     {
       "document_id": "MIL-DTL-11589/11",
@@ -191,6 +191,28 @@
       "sha256": "98e20ae3b14847034f94b4c4debb5525a417436e5738420b37fce8fafb76f236"
     },
     {
+      "document_id": "MIL-DTL-11589/29",
+      "document_type": "award_specification",
+      "slash_sheet_number": "29",
+      "designation": "MIL-DTL-11589/29J",
+      "revision": "J",
+      "supersedes": "MIL-DTL-11589/29H",
+      "source_pdf": "Coast Guard Pistol Marksmanship.pdf",
+      "official_title": "RIBBON, COAST GUARD PISTOL MARKSMANSHIP",
+      "sha256": "68429cbcb5b117f46e49faa33da550b0347bd156735c3da163226b6745cfc573"
+    },
+    {
+      "document_id": "MIL-DTL-11589/30",
+      "document_type": "award_specification",
+      "slash_sheet_number": "30",
+      "designation": "MIL-DTL-11589/30J",
+      "revision": "J",
+      "supersedes": "MIL-DTL-11589/30H",
+      "source_pdf": "Coast Guard Rifleman Marksmanship.pdf",
+      "official_title": "RIBBON, COAST GUARD RIFLEMAN MARKSMANSHIP",
+      "sha256": "f8052c840415f360ecdc55b3c1f51e0c7d479b62bffc6159bd08d2b2c30cdecb"
+    },
+    {
       "document_id": "MIL-DTL-11589/32",
       "document_type": "award_specification",
       "slash_sheet_number": "32",
@@ -211,6 +233,17 @@
       "source_pdf": "Army Combat and Expert Infantry.pdf",
       "official_title": "RIBBON, COMBAT AND EXPERT INFANTRY",
       "sha256": "2afeda246ac7704382549af36ec358b61c9e9a55a33eea218cb6df98763931b4"
+    },
+    {
+      "document_id": "MIL-DTL-11589/34",
+      "document_type": "award_specification",
+      "slash_sheet_number": "34",
+      "designation": "MIL-DTL-11589/34G",
+      "revision": "G",
+      "supersedes": "MIL-DTL-11589/34F",
+      "source_pdf": "Combat Readiness Medal.pdf",
+      "official_title": "RIBBON, COMBAT READINESS MEDAL, U.S. AIR FORCE",
+      "sha256": "20c98b9d03e8b1cca1dc10ce734dfee66748cb611a2c23b4b5e2982ca2fd88b6"
     },
     {
       "document_id": "MIL-DTL-11589/37",
@@ -266,6 +299,17 @@
       "source_pdf": "Army Distinguished Service Medal.pdf",
       "official_title": "RIBBON, DISTINGUISHED SERVICE MEDAL, U.S. ARMY",
       "sha256": "87c5f2d621354b1cef58758349144bf746e128e3db80e3159b650d0cec138d3e"
+    },
+    {
+      "document_id": "MIL-DTL-11589/54",
+      "document_type": "award_specification",
+      "slash_sheet_number": "54",
+      "designation": "MIL-DTL-11589/54H",
+      "revision": "H",
+      "supersedes": "MIL-DTL-11589/54G",
+      "source_pdf": "Presidential Unit Citation Army and Air Force.pdf",
+      "official_title": "RIBBON, PRESIDENTIAL UNIT CITATION, U.S. ARMY AND U.S. AIR FORCE",
+      "sha256": "cdd24c3bc5d797f233f380c2a41a752cef610caf99c4237617391932a46775f1"
     },
     {
       "document_id": "MIL-DTL-11589/57",
@@ -518,7 +562,7 @@
       "supersedes": "MIL-DTL-11589/104G",
       "source_pdf": "Navy Expert Pistol Shot-2.pdf",
       "official_title": "RIBBON, EXPERT PISTOL SHOT, U.S. NAVY",
-      "sha256": "12a5ee22fe46bc215ec51e0e744d3255b00651d2414083ee6b01c1f6c569ef6a"
+      "sha256": "439e90a943f48d1d74dff3e9908d3691158267542a3e3aa725f2e3b51d08c3c7"
     },
     {
       "document_id": "MIL-DTL-11589/105",
@@ -529,7 +573,7 @@
       "supersedes": "MIL-DTL-11589/105G",
       "source_pdf": "Navy Expert Rifleman-2.pdf",
       "official_title": "RIBBON, EXPERT RIFLEMAN, U.S. NAVY",
-      "sha256": "ca68f42efe1f83213048f2125e725b1360c7be85d9bb0ca7b5e3059c6c97c43e"
+      "sha256": "8713ec98eae40ff9d08ebf9b33e80672b2701bac3b4636e5e408eb7a8098e3f7"
     },
     {
       "document_id": "MIL-DTL-11589/106",
@@ -541,6 +585,17 @@
       "source_pdf": "Marine Corps Navy and Medal.pdf",
       "official_title": "RIBBON, U.S. NAVY AND U.S. MARINE CORPS MEDAL",
       "sha256": "28871fc3a9259334df22b4d3c331a9fae9393a36a706a71178c1fbfa3abd2b44"
+    },
+    {
+      "document_id": "MIL-DTL-11589/107",
+      "document_type": "award_specification",
+      "slash_sheet_number": "107",
+      "designation": "MIL-DTL-11589/107H",
+      "revision": "H",
+      "supersedes": "MIL-DTL-11589/107G",
+      "source_pdf": "Navy Unit Commendation.pdf",
+      "official_title": "RIBBON, UNIT COMMENDATION, U.S. NAVY",
+      "sha256": "808b6e7cc1d0126a172b5c3a3fb9387f638dfac82c48990f798baa461897017e"
     },
     {
       "document_id": "MIL-DTL-11589/109",
@@ -774,6 +829,17 @@
       "sha256": "45090bf8b0925ea915c76282398c591b051290c07e4da0d9a516de02ae81ba3d"
     },
     {
+      "document_id": "MIL-DTL-11589/221",
+      "document_type": "award_specification",
+      "slash_sheet_number": "221",
+      "designation": "MIL-DTL-11589/221G",
+      "revision": "G",
+      "supersedes": "MIL-DTL-11589/221F",
+      "source_pdf": "Basic Military Training Honor Graduate.pdf",
+      "official_title": "RIBBON, BASIC MILITARY TRAINING, HONOR GRADUATE, DEPARTMENT OF THE AIR FORCE",
+      "sha256": "93a4f00d77db9e916556edb4a383e339dec95e0d63121b7116fda253ae6fb22e"
+    },
+    {
       "document_id": "MIL-DTL-11589/227",
       "document_type": "award_specification",
       "slash_sheet_number": "227",
@@ -816,6 +882,17 @@
       "source_pdf": "Defense Meritorio Service Medal.pdf",
       "official_title": "RIBBON, DEFENSE MERITORIOUS SERVICE MEDAL",
       "sha256": "f02f4b339d2a46ead666ebe72c207a2fd871d88691102b998e2661422c5b25a7"
+    },
+    {
+      "document_id": "MIL-DTL-11589/273",
+      "document_type": "award_specification",
+      "slash_sheet_number": "273",
+      "designation": "MIL-DTL-11589/273F",
+      "revision": "F",
+      "supersedes": "MIL-DTL-11589/273E",
+      "source_pdf": "Navy and Marine Corps Sea Service Deployment.pdf",
+      "official_title": "RIBBON, NAVY AND MARINE CORPS SEA SERVICE DEPLOYMENT",
+      "sha256": "e33747cb5bcc1aace05639dd524b26c54a4eef5211fd780bd9ecc8a678fd9ada"
     },
     {
       "document_id": "MIL-DTL-11589/274",
@@ -981,6 +1058,17 @@
       "source_pdf": "Coast Guard Restricted Duty.pdf",
       "official_title": "RIBBON, RESTRICTED DUTY, U.S. COAST GUARD",
       "sha256": "10d11eb4ffd1866573101e7b2de679f7773ac5582388a6c7c2945caa18581fb0"
+    },
+    {
+      "document_id": "MIL-DTL-11589/301",
+      "document_type": "award_specification",
+      "slash_sheet_number": "301",
+      "designation": "MIL-DTL-11589/301F",
+      "revision": "F",
+      "supersedes": "MIL-DTL-11589/301E",
+      "source_pdf": "Coast Guard Recruit Training Honor Graduate.pdf",
+      "official_title": "RIBBON, RECRUIT TRAINING, HONOR GRADUATE, U.S. COAST GUARD",
+      "sha256": "97ad22204c220cc69ff3b0720959ea2ad71d5e0220c82756a5eb8b524ac357ce"
     },
     {
       "document_id": "MIL-DTL-11589/304",
@@ -1189,7 +1277,7 @@
       "supersedes": "MIL-DTL-11589/509B",
       "source_pdf": "Navy Recruiting Training.pdf",
       "official_title": "RIBBON, RECRUITING TRAINING, U.S. NAVY",
-      "sha256": "d605bca38ff87bc9f0c950461db4826ee90128caeef10476b5463d17cf5b385e"
+      "sha256": "44293a549d09de315f696a9ffb204232d77adbcb9aef720f7e5eeb1c9027c198"
     },
     {
       "document_id": "MIL-DTL-11589/532",
@@ -1368,6 +1456,28 @@
       "sha256": "cffd176448dc28cf0d4c97eed77c1265dc4a2d18bce7711146dd83043486bcb7"
     },
     {
+      "document_id": "MIL-DTL-11589/626",
+      "document_type": "award_specification",
+      "slash_sheet_number": "626",
+      "designation": "MIL-DTL-11589/626C",
+      "revision": "C",
+      "supersedes": "MIL-DTL-11589/626B",
+      "source_pdf": "Coast Guard Overseas Service.pdf",
+      "official_title": "RIBBON, OVERSEAS SERVICE, U.S. COAST GUARD",
+      "sha256": "0487903f863d3fe714b3c7bcdab033b7fb701dcf4b57074a1fb88c89cd3c4a4e"
+    },
+    {
+      "document_id": "MIL-DTL-11589/641",
+      "document_type": "award_specification",
+      "slash_sheet_number": "641",
+      "designation": "MIL-DTL-11589/641A",
+      "revision": "A",
+      "supersedes": "MIL-DTL-11589/641",
+      "source_pdf": "Coast Guard Cross.pdf",
+      "official_title": "RIBBON, COAST GUARD CROSS",
+      "sha256": "48c7e29c3c19e44fdcd671e4128fe3895f4b65a35c89a1baabc56cddc49db804"
+    },
+    {
       "document_id": "MIL-DTL-11589/658",
       "document_type": "award_specification",
       "slash_sheet_number": "658",
@@ -1399,6 +1509,39 @@
       "source_pdf": "Air Force Developmental Special Duty Department of the.pdf",
       "official_title": "RIBBON, DEVELOPMENTAL SPECIAL DUTY, DEPARTMENT OF THE AIR FORCE",
       "sha256": "61cae28dd674b64cfdd09fcbd98aa11cdf18dda0d941e221e9f333786e13adf2"
+    },
+    {
+      "document_id": "MIL-DTL-11589/663",
+      "document_type": "award_specification",
+      "slash_sheet_number": "663",
+      "designation": "MIL-DTL-11589/663B",
+      "revision": "B",
+      "supersedes": "MIL-DTL-11589/663A",
+      "source_pdf": "Navy Honor Graduate.pdf",
+      "official_title": "RIBBON, HONOR GRADUATE, U.S. NAVY",
+      "sha256": "63ec636655d62410aae425e7de869f51a57ea7ce81bbe3dc515a97c92e6a7103"
+    },
+    {
+      "document_id": "MIL-DTL-11589/674",
+      "document_type": "award_specification",
+      "slash_sheet_number": "674",
+      "designation": "MIL-DTL-11589/674B",
+      "revision": "B",
+      "supersedes": "MIL-DTL-11589/674A",
+      "source_pdf": "Inherent Resolve Campaign.pdf",
+      "official_title": "RIBBON, INHERENT RESOLVE CAMPAIGN",
+      "sha256": "f2cb558a5802c957e81f6f262cb87858356e10bb4b5daa77c8d8a2a5ea803fa6"
+    },
+    {
+      "document_id": "MIL-DTL-11589/723",
+      "document_type": "award_specification",
+      "slash_sheet_number": "723",
+      "designation": "MIL-DTL-11589/723",
+      "revision": null,
+      "supersedes": null,
+      "source_pdf": "Army Recruiting.pdf",
+      "official_title": "RIBBON, RECRUITING, U.S. ARMY",
+      "sha256": "6e8bdd4b37cf5067941babf084368418455282a038fa7b41cf038ca1a763bb4f"
     }
   ]
 }

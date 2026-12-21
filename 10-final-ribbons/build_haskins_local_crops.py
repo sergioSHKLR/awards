@@ -79,7 +79,10 @@ def build_crop_jobs(registry_records, page_map, bbox_pages):
                 f"Expected a letter-size guide page for {document_id}, "
                 f"found {page['width']} x {page['height']} points."
             )
-        matches = [y_max for text, y_max in page["words"] if text == document_id]
+        # Later guide pages sometimes print the slash id with a hyphen
+        # (MIL-DTL-11589-723) instead of a slash (MIL-DTL-11589/723).
+        heading_forms = {document_id, document_id.replace("/", "-", 1)}
+        matches = [y_max for text, y_max in page["words"] if text in heading_forms]
         if len(matches) > 1:
             title = normalized_text(page_info.get("guide_title", ""))
             matches = [

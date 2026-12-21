@@ -62,6 +62,36 @@ class HaskinsLocalCropTests(unittest.TestCase):
                 records, {"MIL-DTL-11589/2": {"page": 1}}, parse_bbox_pages(bbox)
             )
 
+    def test_hyphenated_printed_heading_matches_slash_document_id(self):
+        bbox = (
+            '<page width="612" height="792">'
+            '<word yMax="51.6">MIL-DTL-11589-723</word>'
+            "</page>"
+        )
+        records = [
+            {
+                "document_id": "MIL-DTL-11589/723",
+                "document_type": "award_specification",
+                "slash_sheet_number": "723",
+            }
+        ]
+
+        jobs = build_crop_jobs(
+            records, {"MIL-DTL-11589/723": {"page": 1}}, parse_bbox_pages(bbox)
+        )
+
+        self.assertEqual(
+            jobs,
+            [
+                {
+                    "document_id": "MIL-DTL-11589/723",
+                    "number": 723,
+                    "page": 1,
+                    "rectangle": (175, 104, 198, 54),
+                }
+            ],
+        )
+
     def test_duplicate_heading_uses_page_map_title_to_select_matching_row(self):
         bbox = (
             '<page width="612" height="792">'

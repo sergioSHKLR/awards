@@ -1,9 +1,9 @@
 {
   "schema_version": 4,
-  "exported_at": "2026-12-20T00:07:07.778Z",
+  "exported_at": "2026-12-21T03:48:54.995Z",
   "qcSeedVersion": 2,
-  "source_registry_records": 127,
-  "canonical_awards": 123,
+  "source_registry_records": 140,
+  "canonical_awards": 140,
   "audit": {
     "award:DSM": {
       "geometry": "GOOD",
@@ -721,6 +721,108 @@
       "colors": "GOOD",
       "source": "GOOD",
       "devices": "N/A"
+    },
+    "award:CGC": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "BAD",
+      "devices": "N/A"
+    },
+    "award:APUC": {
+      "source": "GOOD",
+      "devices": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD"
+    },
+    "award:NUC": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:ADSM": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:CRM": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "BAD",
+      "devices": "N/A"
+    },
+    "award:AFBMTHG": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "BAD",
+      "devices": "N/A"
+    },
+    "award:NBMTHG": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:CGBTHG": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "BAD",
+      "devices": "N/A"
+    },
+    "award:SSDR": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:CGOSR": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "BAD",
+      "devices": "N/A"
+    },
+    "award:ARR": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "BAD",
+      "devices": "N/A"
+    },
+    "award:CGRMR": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:CGPMR": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:IRCM": {
+      "geometry": "GOOD",
+      "colors": "BAD",
+      "devices": "N/A",
+      "source": "GOOD"
+    },
+    "award:NPMR": {
+      "source": "GOOD",
+      "devices": "N/A",
+      "geometry": "GOOD",
+      "colors": "GOOD"
+    },
+    "award:NRMR": {
+      "source": "GOOD",
+      "devices": "N/A",
+      "geometry": "GOOD",
+      "colors": "GOOD"
+    },
+    "award:NATSR": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
     }
   },
   "patterns": {},
@@ -1325,6 +1427,96 @@
       "symmetry": "symmetric",
       "orientation": "vertical",
       "framed": false
+    },
+    "APUC": {
+      "symmetry": "symmetric",
+      "orientation": "horizontal",
+      "framed": true
+    },
+    "AFPUC": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": true
+    },
+    "CGC": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NUC": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "ADSM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "IRCM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "CRM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AFBMTHG": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NBMTHG": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "CGBTHG": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "SSDR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "CGOSR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "ARR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NPMR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "CGRMR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "CGPMR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NRMR": {
+      "symmetry": "",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NATSR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
     }
   },
   "paletteOverrides": {},
@@ -1333,6 +1525,7 @@
     "AFC": "MIL-DTL-11589/2",
     "NC": "MIL-DTL-11589/101",
     "DSC": "MIL-DTL-11589/50",
+    "CGC": "MIL-DTL-11589/641",
     "DDSM": "MIL-DTL-11589/182",
     "AFDSM": "MIL-DTL-11589/51",
     "DSM": "MIL-DTL-11589/52",
@@ -1370,8 +1563,10 @@
     "POWM": "MIL-DTL-11589/319",
     "NPUC": "MIL-DTL-11589/125",
     "CGPUC": "MIL-DTL-11589/607",
+    "APUC": "MIL-DTL-11589/54",
     "JMUA": "MIL-DTL-11589/289",
     "VUA": "MIL-DTL-11589/155",
+    "NUC": "MIL-DTL-11589/107",
     "GUA": "MIL-DTL-11589/582",
     "MUA (AF)": "MIL-DTL-11589/581",
     "MUC (AR)": "MIL-DTL-11589/92",
@@ -1381,6 +1576,7 @@
     "AFOCA": "MIL-DTL-11589/4",
     "CGUC": "MIL-DTL-11589/145",
     "CGBUC": "MIL-DTL-11589/350",
+    "ADSM": "MIL-DTL-11589/10",
     "ACAM": "MIL-DTL-11589/9",
     "APCAM": "MIL-DTL-11589/17",
     "EAMECAM": "MIL-DTL-11589/57",
@@ -1399,6 +1595,7 @@
     "KCM": "MIL-DTL-11589/532",
     "ACM": "MIL-DTL-11589/593",
     "ICM": "MIL-DTL-11589/594",
+    "IRCM": "MIL-DTL-11589/674",
     "GWOTEM": "MIL-DTL-11589/579",
     "GWOTSM": "MIL-DTL-11589/580",
     "KDSM": "MIL-DTL-11589/585",
@@ -1420,7 +1617,9 @@
     "MCRM": "MIL-DTL-11589/82",
     "AFRMSM": "MIL-DTL-11589/8",
     "AFLSA": "MIL-DTL-11589/3",
+    "CRM": "MIL-DTL-11589/34",
     "AFTR": "MIL-DTL-11589/275",
+    "AFBMTHG": "MIL-DTL-11589/221",
     "AFOSR": "MIL-DTL-11589/277",
     "AFOSR-ST": "MIL-DTL-11589/278",
     "AFESR": "MIL-DTL-11589/586",
@@ -1431,13 +1630,25 @@
     "AOSR": "MIL-DTL-11589/282",
     "ANCOPDR": "MIL-DTL-11589/283",
     "ASDR": "MIL-DTL-11589/603",
+    "SSDR": "MIL-DTL-11589/273",
     "FMFR": "MIL-DTL-11589/294",
     "NMOSR": "MIL-DTL-11589/324",
+    "CGOSR": "MIL-DTL-11589/626",
     "NASR": "MIL-DTL-11589/318",
     "NRSSR": "MIL-DTL-11589/327",
+    "ARR": "MIL-DTL-11589/723",
     "NRSR": "MIL-DTL-11589/343",
     "NRTR": "MIL-DTL-11589/509",
+    "NATSR": "MIL-DTL-11589/509",
+    "NBMTHG": "MIL-DTL-11589/663",
+    "CGBTHG": "MIL-DTL-11589/301",
     "NCGR": "MIL-DTL-11589/589",
+    "NPMR": "MIL-DTL-11589/104",
+    "NEPSR": "MIL-DTL-11589/104",
+    "NRMR": "MIL-DTL-11589/105",
+    "NERMR": "MIL-DTL-11589/105",
+    "CGRMR": "MIL-DTL-11589/30",
+    "CGPMR": "MIL-DTL-11589/29",
     "MCRCR": "MIL-DTL-11589/395",
     "MCDISR": "MIL-DTL-11589/498",
     "MCSGR": "MIL-DTL-11589/499",
@@ -1446,9 +1657,7 @@
     "CGASM": "MIL-DTL-11589/232",
     "CGSOSR": "MIL-DTL-11589/330",
     "CGRDR": "MIL-DTL-11589/300",
-    "CGRSR": "MIL-DTL-11589/474",
-    "NEPSR": "MIL-DTL-11589/104",
-    "NERMR": "MIL-DTL-11589/105"
+    "CGRSR": "MIL-DTL-11589/474"
   },
   "ribbonGroups": [
     {
@@ -1456,7 +1665,8 @@
       "awards": [
         "AFC",
         "NC",
-        "DSC"
+        "DSC",
+        "CGC"
       ]
     },
     {
@@ -1524,7 +1734,8 @@
       "heading": "Presidential Unit Citation",
       "awards": [
         "NPUC",
-        "CGPUC"
+        "CGPUC",
+        "APUC"
       ]
     },
     {
@@ -1580,7 +1791,8 @@
         "AFOSR",
         "AFOSR-ST",
         "AOSR",
-        "NMOSR"
+        "NMOSR",
+        "CGOSR"
       ]
     },
     {
@@ -1588,7 +1800,11 @@
       "awards": [
         "AFTR",
         "NRTR",
-        "ARCOTR"
+        "ARCOTR",
+        "AFBMTHG",
+        "NATSR",
+        "NBMTHG",
+        "CGBTHG"
       ]
     },
     {
@@ -1602,8 +1818,12 @@
       "heading": "Marksmanship",
       "awards": [
         "AFSAMR",
+        "NPMR",
         "NEPSR",
-        "NERMR"
+        "NRMR",
+        "NERMR",
+        "CGRMR",
+        "CGPMR"
       ]
     },
     {
@@ -1611,7 +1831,8 @@
       "awards": [
         "ASDR",
         "NRSSR",
-        "CGSSR"
+        "CGSSR",
+        "SSDR"
       ]
     },
     {
@@ -1626,8 +1847,10 @@
       "awards": [
         "NRSR",
         "MCRCR",
-        "CGRSR"
+        "CGRSR",
+        "ARR"
       ]
     }
-  ]
+  ],
+  "classification_count": 140
 }
