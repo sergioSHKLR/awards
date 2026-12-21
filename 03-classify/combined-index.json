@@ -1193,16 +1193,16 @@
     "CGSOSR": "U.S._Coast_Guard_Special_Operations_Service_Ribbon.svg",
     "CGRDR": "Restricted_Duty_Ribbon.svg",
     "CGRSR": "Coast_Guard_Recruiting_Service_Ribbon.svg",
-    "RVNGC": null,
-    "RVNCAM": null,
-    "KPUC": null,
-    "UNKSM": null,
-    "RVNCM": null,
-    "KLMSA": null,
-    "KLMK": null,
+    "RVNGC": "Vietnam gallantry cross unit award-3d.svg",
+    "RVNCAM": "Civil Action Unit Citation.png",
+    "KPUC": "Presidential Unit Citation (South Korea).svg",
+    "UNKSM": "United_Nations_Service_Medal_Korea_ribbon.svg",
+    "RVNCM": "Vietnam Campaign Medal ribbon.png",
+    "KLMSA": "Kuwait Liberation Medal (Saudi Arabia) ribbon.svg",
+    "KLMK": "Kuwait Liberation Medal (Kuwait) ribbon.svg",
     "UNM": null,
-    "NATO": null,
-    "MFO": null
+    "NATO": "NATO Medal ribbon (Non-Article 5).svg",
+    "MFO": "MFO Ribbon bar.svg"
   },
   "classification_count": 150
 }

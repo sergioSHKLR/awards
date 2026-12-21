@@ -2,6 +2,7 @@
 *.svg
 !README.md
 !icons/*.svg
+!/02-raw-slash-sheets/*.pdf
 __pycache__/
 *.pyc
 /10-final-ribbons/haskins-local-crops/

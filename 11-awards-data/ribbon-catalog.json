@@ -1,0 +1,9554 @@
+{
+  "schema_version": 1,
+  "title": "Military ribbon catalog",
+  "description": "Shared award identity, precedence, branch, and ribbon recipe data for the chart and memorial applications. A null recipe means the ribbon design still needs an authoritative source and review.",
+  "records": [
+    {
+      "id": "moh",
+      "abbreviation": "MOH",
+      "name": "Medal of Honor",
+      "precedence": 1,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#70A2C8"
+          ],
+          [
+            1.3125,
+            "#70A2C8"
+          ],
+          [
+            0.03125,
+            "#70A2C8"
+          ]
+        ],
+        "stars": "#FFFFFF"
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/83",
+        "file": "Medal of Honor.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "afc",
+      "abbreviation": "AFC",
+      "name": "Air Force Cross",
+      "precedence": 2,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "afsf",
+        "label": "Air Force / Space Force"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.09375,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            1,
+            "#A2C4CE"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/2",
+        "file": "Air Force Cross.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "nc",
+      "abbreviation": "NC",
+      "name": "Navy Cross",
+      "precedence": 3,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#14274E"
+          ],
+          [
+            0.53125,
+            "#14274E"
+          ],
+          [
+            0.25,
+            "#FFFFFF"
+          ],
+          [
+            0.53125,
+            "#14274E"
+          ],
+          [
+            0.03125,
+            "#14274E"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/101",
+        "file": "Navy Cross-2.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "dsc",
+      "abbreviation": "DSC",
+      "name": "Distinguished Service Cross",
+      "precedence": 4,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "army",
+        "label": "Army"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.09375,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            1,
+            "#184CA1"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/50",
+        "file": "Army Distinguished Service Cross.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "cgc",
+      "abbreviation": "CGC",
+      "name": "Coast Guard Cross",
+      "precedence": 5,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "uscg",
+        "label": "Coast Guard"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#14274E"
+          ],
+          [
+            0.453125,
+            "#14274E"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.15625,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.453125,
+            "#14274E"
+          ],
+          [
+            0.03125,
+            "#14274E"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/641",
+        "file": "Coast Guard Cross.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "ddsm",
+      "abbreviation": "DDSM",
+      "name": "Defense Distinguished Service Medal",
+      "precedence": 6,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#70A2C8"
+          ],
+          [
+            0.34375,
+            "#70A2C8"
+          ],
+          [
+            0.25,
+            "#FACC00"
+          ],
+          [
+            0.125,
+            "#C01C37"
+          ],
+          [
+            0.25,
+            "#FACC00"
+          ],
+          [
+            0.34375,
+            "#70A2C8"
+          ],
+          [
+            0.03125,
+            "#70A2C8"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/182",
+        "file": "Defense Distinguished Service Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "afdsm",
+      "abbreviation": "AFDSM",
+      "name": "Air Force Distinguished Service Medal",
+      "precedence": 7,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "afsf",
+        "label": "Air Force / Space Force"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#CEA030"
+          ],
+          [
+            0.09375,
+            "#CEA030"
+          ],
+          [
+            0.25,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#CEA030"
+          ],
+          [
+            0.5,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#CEA030"
+          ],
+          [
+            0.25,
+            "#212273"
+          ],
+          [
+            0.09375,
+            "#CEA030"
+          ],
+          [
+            0.03125,
+            "#CEA030"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/51",
+        "file": "Air Force Distinguished Service Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "dsm",
+      "abbreviation": "DSM",
+      "name": "Distinguished Service Medal (Army)",
+      "precedence": 8,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "army",
+        "label": "Army"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.28125,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.28125,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/52",
+        "file": "Army Distinguished Service Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "ndsm",
+      "abbreviation": "NDSM",
+      "name": "Navy Distinguished Service Medal",
+      "precedence": 9,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#14274E"
+          ],
+          [
+            0.53125,
+            "#14274E"
+          ],
+          [
+            0.25,
+            "#F7DD43"
+          ],
+          [
+            0.53125,
+            "#14274E"
+          ],
+          [
+            0.03125,
+            "#14274E"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/102",
+        "file": "Marine Corps Distinguished Service Medal Navy and.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "cgdsm",
+      "abbreviation": "CGDSM",
+      "name": "Coast Guard Distinguished Service Medal",
+      "precedence": 10,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "uscg",
+        "label": "Coast Guard"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#983090"
+          ],
+          [
+            0.21875,
+            "#983090"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.75,
+            "#3EABBE"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.21875,
+            "#983090"
+          ],
+          [
+            0.03125,
+            "#983090"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/28",
+        "file": "Coast Guard Distinguished Service Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "ss",
+      "abbreviation": "SS",
+      "name": "Silver Star Medal",
+      "precedence": 11,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.046875,
+            "#FFFFFF"
+          ],
+          [
+            0.21875,
+            "#212273"
+          ],
+          [
+            0.21875,
+            "#FFFFFF"
+          ],
+          [
+            0.21875,
+            "#C01C37"
+          ],
+          [
+            0.21875,
+            "#FFFFFF"
+          ],
+          [
+            0.21875,
+            "#212273"
+          ],
+          [
+            0.046875,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/136",
+        "file": "Silver Star-2.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "dssm",
+      "abbreviation": "DSSM",
+      "name": "Defense Superior Service Medal",
+      "precedence": 12,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#FACC00"
+          ],
+          [
+            0.15625,
+            "#FACC00"
+          ],
+          [
+            0.25,
+            "#70A2C8"
+          ],
+          [
+            0.1875,
+            "#FFFFFF"
+          ],
+          [
+            0.125,
+            "#C01C37"
+          ],
+          [
+            0.1875,
+            "#FFFFFF"
+          ],
+          [
+            0.25,
+            "#70A2C8"
+          ],
+          [
+            0.15625,
+            "#FACC00"
+          ],
+          [
+            0.03125,
+            "#FACC00"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/220",
+        "file": "Defense Superior Service Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "lom",
+      "abbreviation": "LOM",
+      "name": "Legion of Merit",
+      "precedence": 13,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            1.25,
+            "#A71452"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/80",
+        "file": "Legion of Merit.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "dfc",
+      "abbreviation": "DFC",
+      "name": "Distinguished Flying Cross",
+      "precedence": 14,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.078125,
+            "#212273"
+          ],
+          [
+            0.140625,
+            "#FFFFFF"
+          ],
+          [
+            0.34375,
+            "#212273"
+          ],
+          [
+            0.046875,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#C01C37"
+          ],
+          [
+            0.046875,
+            "#FFFFFF"
+          ],
+          [
+            0.34375,
+            "#212273"
+          ],
+          [
+            0.140625,
+            "#FFFFFF"
+          ],
+          [
+            0.078125,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/47",
+        "file": "Distinguished Flying Cross.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "amnm",
+      "abbreviation": "AmnM",
+      "name": "Airman's Medal",
+      "precedence": 15,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "afsf",
+        "label": "Air Force / Space Force"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#A2C4CE"
+          ],
+          [
+            0.25,
+            "#A2C4CE"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.25,
+            "#A2C4CE"
+          ],
+          [
+            0.03125,
+            "#A2C4CE"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/6",
+        "file": "Air Force Airman’s Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "sm",
+      "abbreviation": "SM",
+      "name": "Soldier's Medal",
+      "precedence": 16,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "army",
+        "label": "Army"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.34375,
+            "#212273"
+          ],
+          [
+            0.048077,
+            "#FFFFFF"
+          ],
+          [
+            0.048077,
+            "#C01C37"
+          ],
+          [
+            0.048077,
+            "#FFFFFF"
+          ],
+          [
+            0.048077,
+            "#C01C37"
+          ],
+          [
+            0.048077,
+            "#FFFFFF"
+          ],
+          [
+            0.048077,
+            "#C01C37"
+          ],
+          [
+            0.048077,
+            "#FFFFFF"
+          ],
+          [
+            0.048077,
+            "#C01C37"
+          ],
+          [
+            0.048077,
+            "#FFFFFF"
+          ],
+          [
+            0.048077,
+            "#C01C37"
+          ],
+          [
+            0.048077,
+            "#FFFFFF"
+          ],
+          [
+            0.048077,
+            "#C01C37"
+          ],
+          [
+            0.048077,
+            "#FFFFFF"
+          ],
+          [
+            0.34375,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/137",
+        "file": "Soldier's Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "nmcm",
+      "abbreviation": "NMCM",
+      "name": "Navy and Marine Corps Medal",
+      "precedence": 17,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#14274E"
+          ],
+          [
+            0.4375,
+            "#14274E"
+          ],
+          [
+            0.4375,
+            "#CEA030"
+          ],
+          [
+            0.4375,
+            "#D6163A"
+          ],
+          [
+            0.03125,
+            "#D6163A"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/106",
+        "file": "Marine Corps Navy and Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "cgm",
+      "abbreviation": "CGM",
+      "name": "Coast Guard Medal",
+      "precedence": 18,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "uscg",
+        "label": "Coast Guard"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#3EABBE"
+          ],
+          [
+            0.15625,
+            "#3EABBE"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.125,
+            "#3EABBE"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.15625,
+            "#3EABBE"
+          ],
+          [
+            0.03125,
+            "#3EABBE"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/32",
+        "file": "Coast Guard Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "bsm",
+      "abbreviation": "BSM",
+      "name": "Bronze Star Medal",
+      "precedence": 19,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.5625,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.125,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.5625,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/18",
+        "file": "Bronze Star.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "ph",
+      "abbreviation": "PH",
+      "name": "Purple Heart",
+      "precedence": 20,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#FFFFFF"
+          ],
+          [
+            1.125,
+            "#5B2A8E"
+          ],
+          [
+            0.09375,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/126",
+        "file": "Purple Heart-2.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "dmsm",
+      "abbreviation": "DMSM",
+      "name": "Defense Meritorious Service Medal",
+      "precedence": 21,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.25,
+            "#A71452"
+          ],
+          [
+            0.21875,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#70A2C8"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#70A2C8"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#70A2C8"
+          ],
+          [
+            0.21875,
+            "#FFFFFF"
+          ],
+          [
+            0.25,
+            "#A71452"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/234",
+        "file": "Defense Meritorio Service Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "msm",
+      "abbreviation": "MSM",
+      "name": "Meritorious Service Medal",
+      "precedence": 22,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#A71452"
+          ],
+          [
+            0.09375,
+            "#A71452"
+          ],
+          [
+            0.25,
+            "#FFFFFF"
+          ],
+          [
+            0.625,
+            "#A71452"
+          ],
+          [
+            0.25,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#A71452"
+          ],
+          [
+            0.03125,
+            "#A71452"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/172",
+        "file": "Meritorio Service Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "am",
+      "abbreviation": "AM",
+      "name": "Air Medal",
+      "precedence": 23,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.09375,
+            "#212273"
+          ],
+          [
+            0.25,
+            "#F59B2A"
+          ],
+          [
+            0.625,
+            "#212273"
+          ],
+          [
+            0.25,
+            "#F59B2A"
+          ],
+          [
+            0.09375,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/7",
+        "file": "Air Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "aam-af-",
+      "abbreviation": "AAM (AF)",
+      "name": "Aerial Achievement Medal (Air Force)",
+      "precedence": 24,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "afsf",
+        "label": "Air Force / Space Force"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#14274E"
+          ],
+          [
+            0.09375,
+            "#14274E"
+          ],
+          [
+            0.125,
+            "#FACC00"
+          ],
+          [
+            0.875,
+            "#70A2C8"
+          ],
+          [
+            0.125,
+            "#FACC00"
+          ],
+          [
+            0.09375,
+            "#14274E"
+          ],
+          [
+            0.03125,
+            "#14274E"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/333",
+        "file": "Achievement Medal 7.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "jscm",
+      "abbreviation": "JSCM",
+      "name": "Joint Service Commendation Medal",
+      "precedence": 25,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#70A2C8"
+          ],
+          [
+            0.21875,
+            "#70A2C8"
+          ],
+          [
+            0.125,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#027C3C"
+          ],
+          [
+            0.125,
+            "#FFFFFF"
+          ],
+          [
+            0.1875,
+            "#027C3C"
+          ],
+          [
+            0.125,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#027C3C"
+          ],
+          [
+            0.125,
+            "#FFFFFF"
+          ],
+          [
+            0.21875,
+            "#70A2C8"
+          ],
+          [
+            0.03125,
+            "#70A2C8"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/77",
+        "file": "Commendation Medal 5.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "afcm",
+      "abbreviation": "AFCM",
+      "name": "Air Force Commendation Medal",
+      "precedence": 26,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "afsf",
+        "label": "Air Force / Space Force"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.375,
+            "#FACC00"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.25,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.375,
+            "#FACC00"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/1",
+        "file": "Air and Space Commendation Medal Department of the.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "arcom",
+      "abbreviation": "ARCOM",
+      "name": "Army Commendation Medal",
+      "precedence": 27,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "army",
+        "label": "Army"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.390625,
+            "#027C3C"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#027C3C"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#027C3C"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#027C3C"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#027C3C"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.390625,
+            "#027C3C"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/37",
+        "file": "Army Commendation Medal 2.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "ncm",
+      "abbreviation": "NCM",
+      "name": "Navy and Marine Corps Commendation Medal",
+      "precedence": 28,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#027C3C"
+          ],
+          [
+            0.09375,
+            "#027C3C"
+          ],
+          [
+            0.1875,
+            "#FFFFFF"
+          ],
+          [
+            0.75,
+            "#027C3C"
+          ],
+          [
+            0.1875,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#027C3C"
+          ],
+          [
+            0.03125,
+            "#027C3C"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/100",
+        "file": "Commendation Medal (2).pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "cgcm",
+      "abbreviation": "CGCM",
+      "name": "Coast Guard Commendation Medal",
+      "precedence": 29,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "uscg",
+        "label": "Coast Guard"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#027C3C"
+          ],
+          [
+            0.09375,
+            "#027C3C"
+          ],
+          [
+            0.1875,
+            "#FFFFFF"
+          ],
+          [
+            0.328125,
+            "#027C3C"
+          ],
+          [
+            0.09375,
+            "#FFFFFF"
+          ],
+          [
+            0.328125,
+            "#027C3C"
+          ],
+          [
+            0.1875,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#027C3C"
+          ],
+          [
+            0.03125,
+            "#027C3C"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/27",
+        "file": "Coast Guard Commendation Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "jsam",
+      "abbreviation": "JSAM",
+      "name": "Joint Service Achievement Medal",
+      "precedence": 30,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#152A73"
+          ],
+          [
+            0.09375,
+            "#152A73"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.125,
+            "#255C36"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.28125,
+            "#70A2C8"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.28125,
+            "#70A2C8"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.125,
+            "#255C36"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#152A73"
+          ],
+          [
+            0.03125,
+            "#152A73"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/293",
+        "file": "Achievement Medal 6.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "afam",
+      "abbreviation": "AFAM",
+      "name": "Air Force Achievement Medal",
+      "precedence": 31,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "afsf",
+        "label": "Air Force / Space Force"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#B3B3B3"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#B3B3B3"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#B3B3B3"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.234375,
+            "#B3B3B3"
+          ],
+          [
+            0.078125,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#B3B3B3"
+          ],
+          [
+            0.046875,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#B3B3B3"
+          ],
+          [
+            0.046875,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#B3B3B3"
+          ],
+          [
+            0.078125,
+            "#212273"
+          ],
+          [
+            0.234375,
+            "#B3B3B3"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#B3B3B3"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#B3B3B3"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#B3B3B3"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/274",
+        "file": "Achievement Medal 4.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "aam",
+      "abbreviation": "AAM",
+      "name": "Army Achievement Medal",
+      "precedence": 32,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "army",
+        "label": "Army"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#255C36"
+          ],
+          [
+            0.09375,
+            "#255C36"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.125,
+            "#255C36"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.28125,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.28125,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.125,
+            "#255C36"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#255C36"
+          ],
+          [
+            0.03125,
+            "#255C36"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/280",
+        "file": "Achievement Medal 5.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "nam",
+      "abbreviation": "NAM",
+      "name": "Navy and Marine Corps Achievement Medal",
+      "precedence": 33,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#0A8349"
+          ],
+          [
+            0.15625,
+            "#0A8349"
+          ],
+          [
+            0.1875,
+            "#EE5216"
+          ],
+          [
+            0.625,
+            "#0A8349"
+          ],
+          [
+            0.1875,
+            "#EE5216"
+          ],
+          [
+            0.15625,
+            "#0A8349"
+          ],
+          [
+            0.03125,
+            "#0A8349"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/133",
+        "file": "Achievement Medal-2.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "cgam",
+      "abbreviation": "CGAM",
+      "name": "Coast Guard Achievement Medal",
+      "precedence": 34,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "uscg",
+        "label": "Coast Guard"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#0A8349"
+          ],
+          [
+            0.140625,
+            "#0A8349"
+          ],
+          [
+            0.203125,
+            "#EE5216"
+          ],
+          [
+            0.265625,
+            "#0A8349"
+          ],
+          [
+            0.09375,
+            "#FFFFFF"
+          ],
+          [
+            0.265625,
+            "#0A8349"
+          ],
+          [
+            0.203125,
+            "#EE5216"
+          ],
+          [
+            0.140625,
+            "#0A8349"
+          ],
+          [
+            0.03125,
+            "#0A8349"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/134",
+        "file": "Achievement Medal (2).pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "afca",
+      "abbreviation": "AFCA",
+      "name": "Air Force Combat Action Medal",
+      "precedence": 35,
+      "category": "Combat Action",
+      "branch": {
+        "id": "afsf",
+        "label": "Air Force / Space Force"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "diagonal",
+        "field": "#C01C37",
+        "band": "#FACC00",
+        "fieldWidth": 0.125,
+        "bandWidth": 0.0625,
+        "angle": 50,
+        "fromRight": true,
+        "inset": 0.03125,
+        "bandCount": 5
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/617",
+        "file": "Air Force Combat Action Department of the.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "cgca",
+      "abbreviation": "CGCA",
+      "name": "Coast Guard Combat Action Ribbon",
+      "precedence": 36,
+      "category": "Combat Action",
+      "branch": {
+        "id": "uscg",
+        "label": "Coast Guard"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#14274E"
+          ],
+          [
+            0.21875,
+            "#14274E"
+          ],
+          [
+            0.3125,
+            "#FACC00"
+          ],
+          [
+            0.046875,
+            "#FFFFFF"
+          ],
+          [
+            0.046875,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.046875,
+            "#14274E"
+          ],
+          [
+            0.046875,
+            "#FFFFFF"
+          ],
+          [
+            0.3125,
+            "#FACC00"
+          ],
+          [
+            0.21875,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/625",
+        "file": "Coast Guard Combat Action.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "car",
+      "abbreviation": "CAR",
+      "name": "Navy Combat Action Ribbon",
+      "precedence": 37,
+      "category": "Combat Action",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#14274E"
+          ],
+          [
+            0.28125,
+            "#14274E"
+          ],
+          [
+            0.3125,
+            "#FACC00"
+          ],
+          [
+            0.041667,
+            "#C01C37"
+          ],
+          [
+            0.041667,
+            "#FFFFFF"
+          ],
+          [
+            0.041667,
+            "#14274E"
+          ],
+          [
+            0.3125,
+            "#FACC00"
+          ],
+          [
+            0.28125,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/171",
+        "file": "Combat Action - 11589-171.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "glsm",
+      "abbreviation": "GLSM",
+      "name": "Gold Lifesaving Medal",
+      "precedence": 38,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "uscg",
+        "label": "Coast Guard"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.15625,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.9375,
+            "#CEA030"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.15625,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/66",
+        "file": "Coast Guard Gold Life-saving Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "slsm",
+      "abbreviation": "SLSM",
+      "name": "Silver Lifesaving Medal",
+      "precedence": 39,
+      "category": "Personal Decorations",
+      "branch": {
+        "id": "uscg",
+        "label": "Coast Guard"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#2346A0"
+          ],
+          [
+            0.15625,
+            "#2346A0"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.9375,
+            "#B3B3B3"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.15625,
+            "#2346A0"
+          ],
+          [
+            0.03125,
+            "#2346A0"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/135",
+        "file": "Coast Guard Silver Life-saving Medal-2.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "powm",
+      "abbreviation": "POWM",
+      "name": "Prisoner of War Medal",
+      "precedence": 40,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.09375,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#152A73"
+          ],
+          [
+            0.125,
+            "#FFFFFF"
+          ],
+          [
+            0.6875,
+            "#121212"
+          ],
+          [
+            0.125,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#152A73"
+          ],
+          [
+            0.09375,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/319",
+        "file": "Prisoner of War POW Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "npuc",
+      "abbreviation": "NPUC",
+      "name": "Presidential Unit Citation (Navy / USMC)",
+      "precedence": 41,
+      "category": "Unit Awards",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "horizontal",
+        "fabricAxis": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#142864"
+          ],
+          [
+            0.5,
+            "#142864"
+          ],
+          [
+            0.1875,
+            "#CEA030"
+          ],
+          [
+            0.5,
+            "#D6163A"
+          ],
+          [
+            0.03125,
+            "#D6163A"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/125",
+        "file": "Presidential Unit Citation U.S. Navy.pdf",
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "cgpuc",
+      "abbreviation": "CGPUC",
+      "name": "Presidential Unit Citation (Coast Guard)",
+      "precedence": 42,
+      "category": "Unit Awards",
+      "branch": {
+        "id": "uscg",
+        "label": "Coast Guard"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#FFFFFF"
+          ],
+          [
+            0.28125,
+            "#EC4A20"
+          ],
+          [
+            0.09375,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#182C86"
+          ],
+          [
+            0.1875,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#182C86"
+          ],
+          [
+            0.09375,
+            "#FFFFFF"
+          ],
+          [
+            0.28125,
+            "#EC4A20"
+          ],
+          [
+            0.09375,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/607",
+        "file": "Coast Guard Presidential Unit Citation.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "apuc",
+      "abbreviation": "APUC",
+      "name": "Presidential Unit Citation (Army / Air Force)",
+      "precedence": 43,
+      "category": "Unit Awards",
+      "branch": {
+        "id": "army",
+        "label": "Army"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "horizontal",
+        "fabricAxis": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            1.3125,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/54",
+        "file": "Presidential Unit Citation Army and Air Force.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "jmua",
+      "abbreviation": "JMUA",
+      "name": "Joint Meritorious Unit Award",
+      "precedence": 44,
+      "category": "Unit Awards",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#70A2C8"
+          ],
+          [
+            0.15625,
+            "#70A2C8"
+          ],
+          [
+            0.125,
+            "#FACC00"
+          ],
+          [
+            0.1875,
+            "#70A2C8"
+          ],
+          [
+            0.125,
+            "#FFFFFF"
+          ],
+          [
+            0.125,
+            "#A71452"
+          ],
+          [
+            0.125,
+            "#FFFFFF"
+          ],
+          [
+            0.1875,
+            "#70A2C8"
+          ],
+          [
+            0.125,
+            "#FACC00"
+          ],
+          [
+            0.15625,
+            "#70A2C8"
+          ],
+          [
+            0.03125,
+            "#70A2C8"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/289",
+        "file": "Joint Meritorio Unit Award.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "vua",
+      "abbreviation": "VUA",
+      "name": "Valorous Unit Award",
+      "precedence": 45,
+      "category": "Unit Awards",
+      "branch": {
+        "id": "army",
+        "label": "Army"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.34375,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.015625,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#212273"
+          ],
+          [
+            0.09375,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#C01C37"
+          ],
+          [
+            0.09375,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#212273"
+          ],
+          [
+            0.015625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.34375,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/155",
+        "file": "Valoro Unit Award.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "nuc",
+      "abbreviation": "NUC",
+      "name": "Navy Unit Commendation",
+      "precedence": 46,
+      "category": "Unit Awards",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.09375,
+            "#212273"
+          ],
+          [
+            0.125,
+            "#FACC00"
+          ],
+          [
+            0.125,
+            "#C01C37"
+          ],
+          [
+            0.625,
+            "#027C3C"
+          ],
+          [
+            0.125,
+            "#C01C37"
+          ],
+          [
+            0.125,
+            "#FACC00"
+          ],
+          [
+            0.09375,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/107",
+        "file": "Navy Unit Commendation.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "gua",
+      "abbreviation": "GUA",
+      "name": "Gallant Unit Citation",
+      "precedence": 47,
+      "category": "Unit Awards",
+      "branch": {
+        "id": "afsf",
+        "label": "Air Force / Space Force"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.09375,
+            "#C01C37"
+          ],
+          [
+            0.34375,
+            "#152A73"
+          ],
+          [
+            0.125,
+            "#FFFFFF"
+          ],
+          [
+            0.1875,
+            "#C01C37"
+          ],
+          [
+            0.125,
+            "#FFFFFF"
+          ],
+          [
+            0.34375,
+            "#152A73"
+          ],
+          [
+            0.09375,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/582",
+        "file": "Air Force Gallant Unit Award.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "mua-af-",
+      "abbreviation": "MUA (AF)",
+      "name": "Meritorious Unit Award (Air Force)",
+      "precedence": 48,
+      "category": "Unit Awards",
+      "branch": {
+        "id": "afsf",
+        "label": "Air Force / Space Force"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.09375,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.125,
+            "#C01C37"
+          ],
+          [
+            0.21875,
+            "#FFFFFF"
+          ],
+          [
+            0.375,
+            "#152A73"
+          ],
+          [
+            0.21875,
+            "#FFFFFF"
+          ],
+          [
+            0.125,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/581",
+        "file": "Air Force Meritorio Unit Award.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "muc-ar-",
+      "abbreviation": "MUC (AR)",
+      "name": "Meritorious Unit Commendation (Army)",
+      "precedence": 49,
+      "category": "Unit Awards",
+      "branch": {
+        "id": "army",
+        "label": "Army"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            1.3125,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/92",
+        "file": "Army Meritorio Unit Commendation.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "muc-n-",
+      "abbreviation": "MUC (N)",
+      "name": "Meritorious Unit Commendation (Navy)",
+      "precedence": 50,
+      "category": "Unit Awards",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#255C36"
+          ],
+          [
+            0.375,
+            "#255C36"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.09375,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.125,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.09375,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.375,
+            "#255C36"
+          ],
+          [
+            0.03125,
+            "#255C36"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/167",
+        "file": "Navy Meritorio Unit Commendation.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "cgmuc",
+      "abbreviation": "CGMUC",
+      "name": "Meritorious Unit Commendation (Coast Guard)",
+      "precedence": 51,
+      "category": "Unit Awards",
+      "branch": {
+        "id": "uscg",
+        "label": "Coast Guard"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.09375,
+            "#FFFFFF"
+          ],
+          [
+            0.375,
+            "#027C3C"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.125,
+            "#3EABBE"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.375,
+            "#027C3C"
+          ],
+          [
+            0.09375,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/205",
+        "file": "Coast Guard Meritorio Unit Commendation.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "asua",
+      "abbreviation": "ASUA",
+      "name": "Army Superior Unit Award",
+      "precedence": 52,
+      "category": "Unit Awards",
+      "branch": {
+        "id": "army",
+        "label": "Army"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.5,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#FACC00"
+          ],
+          [
+            0.25,
+            "#255C36"
+          ],
+          [
+            0.03125,
+            "#FACC00"
+          ],
+          [
+            0.5,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/304",
+        "file": "Army Superior Unit Award.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "afoca",
+      "abbreviation": "AFOCA",
+      "name": "Air Force Outstanding Unit Award",
+      "precedence": 53,
+      "category": "Unit Awards",
+      "branch": {
+        "id": "afsf",
+        "label": "Air Force / Space Force"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.09375,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.375,
+            "#152A73"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.125,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.375,
+            "#152A73"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/4",
+        "file": "Air Force Outstanding Unit Award Department of the.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "cguc",
+      "abbreviation": "CGUC",
+      "name": "Coast Guard Unit Commendation",
+      "precedence": 54,
+      "category": "Unit Awards",
+      "branch": {
+        "id": "uscg",
+        "label": "Coast Guard"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.09375,
+            "#212273"
+          ],
+          [
+            0.125,
+            "#FACC00"
+          ],
+          [
+            0.125,
+            "#C01C37"
+          ],
+          [
+            0.265625,
+            "#027C3C"
+          ],
+          [
+            0.09375,
+            "#FFFFFF"
+          ],
+          [
+            0.265625,
+            "#027C3C"
+          ],
+          [
+            0.125,
+            "#C01C37"
+          ],
+          [
+            0.125,
+            "#FACC00"
+          ],
+          [
+            0.09375,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/145",
+        "file": "Coast Guard Air Force Unit Commendation.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "cgbuc",
+      "abbreviation": "CGBUC",
+      "name": "Coast Guard Bicentennial Unit Commendation",
+      "precedence": 55,
+      "category": "Unit Awards",
+      "branch": {
+        "id": "uscg",
+        "label": "Coast Guard"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#027C3C"
+          ],
+          [
+            0.09375,
+            "#027C3C"
+          ],
+          [
+            0.125,
+            "#C01C37"
+          ],
+          [
+            0.125,
+            "#FACC00"
+          ],
+          [
+            0.265625,
+            "#212273"
+          ],
+          [
+            0.09375,
+            "#FFFFFF"
+          ],
+          [
+            0.265625,
+            "#212273"
+          ],
+          [
+            0.125,
+            "#FACC00"
+          ],
+          [
+            0.125,
+            "#C01C37"
+          ],
+          [
+            0.09375,
+            "#027C3C"
+          ],
+          [
+            0.03125,
+            "#027C3C"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/350",
+        "file": "Coast Guard Army Bicentennial Unit Commendation.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "ne",
+      "abbreviation": "NE",
+      "name": "Navy \"E\" Ribbon",
+      "precedence": 56,
+      "category": "Unit Awards",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#AB8C20"
+          ],
+          [
+            0.03125,
+            "#AB8C20"
+          ],
+          [
+            0.125,
+            "#FFFFFF"
+          ],
+          [
+            1,
+            "#14274E"
+          ],
+          [
+            0.125,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#AB8C20"
+          ],
+          [
+            0.03125,
+            "#AB8C20"
+          ]
+        ]
+      },
+      "source": null
+    },
+    {
+      "id": "cge",
+      "abbreviation": "CGE",
+      "name": "Coast Guard \"E\" Ribbon",
+      "precedence": 57,
+      "category": "Unit Awards",
+      "branch": {
+        "id": "uscg",
+        "label": "Coast Guard"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#AB8C20"
+          ],
+          [
+            0.03125,
+            "#AB8C20"
+          ],
+          [
+            0.125,
+            "#FFFFFF"
+          ],
+          [
+            0.34375,
+            "#14274E"
+          ],
+          [
+            0.0625,
+            "#AB8C20"
+          ],
+          [
+            0.03125,
+            "#14274E"
+          ],
+          [
+            0.125,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#14274E"
+          ],
+          [
+            0.0625,
+            "#AB8C20"
+          ],
+          [
+            0.34375,
+            "#14274E"
+          ],
+          [
+            0.125,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#AB8C20"
+          ],
+          [
+            0.03125,
+            "#AB8C20"
+          ]
+        ]
+      },
+      "source": null
+    },
+    {
+      "id": "adsm",
+      "abbreviation": "ADSM",
+      "name": "American Defense Service Medal",
+      "precedence": 58,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#FACC00"
+          ],
+          [
+            0.15625,
+            "#FACC00"
+          ],
+          [
+            0.041666666666666664,
+            "#152A73"
+          ],
+          [
+            0.041666666666666664,
+            "#FFFFFF"
+          ],
+          [
+            0.041666666666666664,
+            "#C01C37"
+          ],
+          [
+            0.75,
+            "#FACC00"
+          ],
+          [
+            0.041666666666666664,
+            "#C01C37"
+          ],
+          [
+            0.041666666666666664,
+            "#FFFFFF"
+          ],
+          [
+            0.041666666666666664,
+            "#152A73"
+          ],
+          [
+            0.15625,
+            "#FACC00"
+          ],
+          [
+            0.03125,
+            "#FACC00"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/10",
+        "file": "American Defense Service Medal-2.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "acam",
+      "abbreviation": "ACAM",
+      "name": "American Campaign Medal",
+      "precedence": 59,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#4679B4"
+          ],
+          [
+            0.15625,
+            "#4679B4"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#121212"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.1875,
+            "#4679B4"
+          ],
+          [
+            0.041667,
+            "#152A73"
+          ],
+          [
+            0.041667,
+            "#FFFFFF"
+          ],
+          [
+            0.041667,
+            "#C01C37"
+          ],
+          [
+            0.1875,
+            "#4679B4"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#121212"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.15625,
+            "#4679B4"
+          ],
+          [
+            0.03125,
+            "#4679B4"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/9",
+        "file": "American Campaign Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "apcam",
+      "abbreviation": "APCAM",
+      "name": "Asiatic-Pacific Campaign Medal",
+      "precedence": 60,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#F9C425"
+          ],
+          [
+            0.15625,
+            "#F9C425"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.25,
+            "#F9C425"
+          ],
+          [
+            0.041667,
+            "#152A73"
+          ],
+          [
+            0.041667,
+            "#FFFFFF"
+          ],
+          [
+            0.041667,
+            "#C01C37"
+          ],
+          [
+            0.25,
+            "#F9C425"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.15625,
+            "#F9C425"
+          ],
+          [
+            0.03125,
+            "#F9C425"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/17",
+        "file": "Asiatic - Pacific Campaign Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "eamecam",
+      "abbreviation": "EAMECAM",
+      "name": "European-African-Middle Eastern Campaign Medal",
+      "precedence": 61,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#6E4417"
+          ],
+          [
+            0.15625,
+            "#6E4417"
+          ],
+          [
+            0.0625,
+            "#0A8349"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.25,
+            "#0A8349"
+          ],
+          [
+            0.041667,
+            "#152A73"
+          ],
+          [
+            0.041667,
+            "#FFFFFF"
+          ],
+          [
+            0.041667,
+            "#C01C37"
+          ],
+          [
+            0.25,
+            "#0A8349"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#121212"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.15625,
+            "#6E4417"
+          ],
+          [
+            0.03125,
+            "#6E4417"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/57",
+        "file": "European - African - Middle Eastern Campaign Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "wwiivm",
+      "abbreviation": "WWIIVM",
+      "name": "World War II Victory Medal",
+      "precedence": 62,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.041667,
+            "#5B2A8E"
+          ],
+          [
+            0.041667,
+            "#184CA1"
+          ],
+          [
+            0.041667,
+            "#60A922"
+          ],
+          [
+            0.041667,
+            "#F9C425"
+          ],
+          [
+            0.041667,
+            "#C01C37"
+          ],
+          [
+            0.041667,
+            "#F9C425"
+          ],
+          [
+            0.041667,
+            "#60A922"
+          ],
+          [
+            0.041667,
+            "#184CA1"
+          ],
+          [
+            0.041667,
+            "#5B2A8E"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.5625,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.041667,
+            "#5B2A8E"
+          ],
+          [
+            0.041667,
+            "#184CA1"
+          ],
+          [
+            0.041667,
+            "#60A922"
+          ],
+          [
+            0.041667,
+            "#F9C425"
+          ],
+          [
+            0.041667,
+            "#C01C37"
+          ],
+          [
+            0.041667,
+            "#F9C425"
+          ],
+          [
+            0.041667,
+            "#60A922"
+          ],
+          [
+            0.041667,
+            "#184CA1"
+          ],
+          [
+            0.041667,
+            "#5B2A8E"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/149",
+        "file": "World War Ii Victory Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "aom",
+      "abbreviation": "AOM",
+      "name": "Army of Occupation Medal",
+      "precedence": 63,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "army",
+        "label": "Army"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.15625,
+            "#FFFFFF"
+          ],
+          [
+            0.5,
+            "#121212"
+          ],
+          [
+            0.5,
+            "#C01C37"
+          ],
+          [
+            0.15625,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/112",
+        "file": "Army Of Occupation Medal-2.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "nosm",
+      "abbreviation": "NOSM",
+      "name": "Navy Occupation Service Medal",
+      "precedence": 64,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.15625,
+            "#FFFFFF"
+          ],
+          [
+            0.5,
+            "#121212"
+          ],
+          [
+            0.5,
+            "#C01C37"
+          ],
+          [
+            0.15625,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/379",
+        "file": "Navy Occupation Service Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "mha",
+      "abbreviation": "MHA",
+      "name": "Medal for Humane Action",
+      "precedence": 65,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#121212"
+          ],
+          [
+            0.25,
+            "#121212"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.28125,
+            "#0A5062"
+          ],
+          [
+            0.046875,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.046875,
+            "#FFFFFF"
+          ],
+          [
+            0.28125,
+            "#0A5062"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.25,
+            "#121212"
+          ],
+          [
+            0.03125,
+            "#121212"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/85",
+        "file": "Medal for Humane Action.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "ndsm-def",
+      "abbreviation": "NDSM-Def",
+      "name": "National Defense Service Medal",
+      "precedence": 66,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.40625,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#152A73"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.25,
+            "#FACC00"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#152A73"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.40625,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/97",
+        "file": "National Defense Service Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "ksm",
+      "abbreviation": "KSM",
+      "name": "Korean Service Medal",
+      "precedence": 67,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.59375,
+            "#70A2C8"
+          ],
+          [
+            0.125,
+            "#FFFFFF"
+          ],
+          [
+            0.59375,
+            "#70A2C8"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/78",
+        "file": "Korean Service Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "asm",
+      "abbreviation": "ASM",
+      "name": "Antarctica Service Medal",
+      "precedence": 68,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.15625,
+            "#121212"
+          ],
+          [
+            0.148438,
+            "#82BAC3"
+          ],
+          [
+            0.140625,
+            "#A2C4CE"
+          ],
+          [
+            0.09375,
+            "#ABD6DA"
+          ],
+          [
+            0.09375,
+            "#DBE1E7"
+          ],
+          [
+            0.109375,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#DBE1E7"
+          ],
+          [
+            0.09375,
+            "#ABD6DA"
+          ],
+          [
+            0.140625,
+            "#A2C4CE"
+          ],
+          [
+            0.148438,
+            "#82BAC3"
+          ],
+          [
+            0.15625,
+            "#121212"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/11",
+        "file": "Antarctica Service Medal-2.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "afem",
+      "abbreviation": "AFEM",
+      "name": "Armed Forces Expeditionary Medal",
+      "precedence": 69,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#255C36"
+          ],
+          [
+            0.0625,
+            "#255C36"
+          ],
+          [
+            0.09375,
+            "#FACC00"
+          ],
+          [
+            0.09375,
+            "#743824"
+          ],
+          [
+            0.09375,
+            "#121212"
+          ],
+          [
+            0.21875,
+            "#70A2C8"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.21875,
+            "#70A2C8"
+          ],
+          [
+            0.09375,
+            "#121212"
+          ],
+          [
+            0.09375,
+            "#743824"
+          ],
+          [
+            0.09375,
+            "#FACC00"
+          ],
+          [
+            0.0625,
+            "#255C36"
+          ],
+          [
+            0.03125,
+            "#255C36"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/12",
+        "file": "Armed Forces Expeditionary Medal-2.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "nem",
+      "abbreviation": "NEM",
+      "name": "Navy Expeditionary Medal",
+      "precedence": 70,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.09375,
+            "#212273"
+          ],
+          [
+            0.375,
+            "#F8DA35"
+          ],
+          [
+            0.375,
+            "#212273"
+          ],
+          [
+            0.375,
+            "#F8DA35"
+          ],
+          [
+            0.09375,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/103",
+        "file": "Navy Expeditionary Medal-2.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "mcem",
+      "abbreviation": "MCEM",
+      "name": "Marine Corps Expeditionary Medal",
+      "precedence": 71,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.4375,
+            "#AB8C20"
+          ],
+          [
+            0.375,
+            "#C01C37"
+          ],
+          [
+            0.4375,
+            "#AB8C20"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/81",
+        "file": "Marine Corps Expeditionary Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "vsm",
+      "abbreviation": "VSM",
+      "name": "Vietnam Service Medal",
+      "precedence": 72,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#0B9C52"
+          ],
+          [
+            0.09375,
+            "#0B9C52"
+          ],
+          [
+            0.3125,
+            "#FACC00"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.15625,
+            "#FACC00"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.15625,
+            "#FACC00"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.3125,
+            "#FACC00"
+          ],
+          [
+            0.09375,
+            "#0B9C52"
+          ],
+          [
+            0.03125,
+            "#0B9C52"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/151",
+        "file": "Air Force Vietnam Service Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "swasm",
+      "abbreviation": "SWASM",
+      "name": "Southwest Asia Service Medal",
+      "precedence": 73,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#121212"
+          ],
+          [
+            0.03125,
+            "#121212"
+          ],
+          [
+            0.125,
+            "#F0CA60"
+          ],
+          [
+            0.0625,
+            "#152A73"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#F0CA60"
+          ],
+          [
+            0.1875,
+            "#027C3C"
+          ],
+          [
+            0.09375,
+            "#121212"
+          ],
+          [
+            0.1875,
+            "#027C3C"
+          ],
+          [
+            0.0625,
+            "#F0CA60"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#152A73"
+          ],
+          [
+            0.0625,
+            "#F0CA60"
+          ],
+          [
+            0.125,
+            "#121212"
+          ],
+          [
+            0.03125,
+            "#121212"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/356",
+        "file": "Southwest Asia Service Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "kcm",
+      "abbreviation": "KCM",
+      "name": "Kosovo Campaign Medal",
+      "precedence": 74,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#152A73"
+          ],
+          [
+            0.46875,
+            "#152A73"
+          ],
+          [
+            0.109375,
+            "#C01C37"
+          ],
+          [
+            0.15625,
+            "#FFFFFF"
+          ],
+          [
+            0.109375,
+            "#152A73"
+          ],
+          [
+            0.46875,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/532",
+        "file": "Kosovo Campaign.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "acm",
+      "abbreviation": "ACM",
+      "name": "Afghanistan Campaign Medal",
+      "precedence": 75,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#60A922"
+          ],
+          [
+            0.046875,
+            "#60A922"
+          ],
+          [
+            0.1875,
+            "#C01C37"
+          ],
+          [
+            0.125,
+            "#121212"
+          ],
+          [
+            0.21875,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#152A73"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.21875,
+            "#FFFFFF"
+          ],
+          [
+            0.125,
+            "#121212"
+          ],
+          [
+            0.1875,
+            "#C01C37"
+          ],
+          [
+            0.046875,
+            "#60A922"
+          ],
+          [
+            0.03125,
+            "#60A922"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/593",
+        "file": "Afghanistan Campaign Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "icm",
+      "abbreviation": "ICM",
+      "name": "Iraq Campaign Medal",
+      "precedence": 76,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.125,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#255C36"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.15625,
+            "#121212"
+          ],
+          [
+            0.4375,
+            "#F0CA60"
+          ],
+          [
+            0.15625,
+            "#121212"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#255C36"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.125,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/594",
+        "file": "Iraq Campaign Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "ircm",
+      "abbreviation": "IRCM",
+      "name": "Inherent Resolve Campaign Medal",
+      "precedence": 77,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#184CA1"
+          ],
+          [
+            0.21875,
+            "#184CA1"
+          ],
+          [
+            0.0625,
+            "#82C9C9"
+          ],
+          [
+            0.1875,
+            "#ABA27F"
+          ],
+          [
+            0.03125,
+            "#82C9C9"
+          ],
+          [
+            0.3125,
+            "#F59B2A"
+          ],
+          [
+            0.03125,
+            "#82C9C9"
+          ],
+          [
+            0.1875,
+            "#ABA27F"
+          ],
+          [
+            0.0625,
+            "#82C9C9"
+          ],
+          [
+            0.21875,
+            "#184CA1"
+          ],
+          [
+            0.03125,
+            "#184CA1"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/674",
+        "file": "Inherent Resolve Campaign.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "gwotem",
+      "abbreviation": "GWOTEM",
+      "name": "Global War on Terrorism Expeditionary Medal",
+      "precedence": 78,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#70A2C8"
+          ],
+          [
+            0.125,
+            "#70A2C8"
+          ],
+          [
+            0.09375,
+            "#152A73"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#152A73"
+          ],
+          [
+            0.0625,
+            "#70A2C8"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.0625,
+            "#70A2C8"
+          ],
+          [
+            0.1875,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#70A2C8"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.0625,
+            "#70A2C8"
+          ],
+          [
+            0.09375,
+            "#152A73"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#152A73"
+          ],
+          [
+            0.125,
+            "#70A2C8"
+          ],
+          [
+            0.03125,
+            "#70A2C8"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/579",
+        "file": "Global War on Terrorism Expeditionary Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "gwotsm",
+      "abbreviation": "GWOTSM",
+      "name": "Global War on Terrorism Service Medal",
+      "precedence": 79,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#152A73"
+          ],
+          [
+            0.125,
+            "#152A73"
+          ],
+          [
+            0.125,
+            "#FACC00"
+          ],
+          [
+            0.125,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#152A73"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.3125,
+            "#152A73"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#152A73"
+          ],
+          [
+            0.125,
+            "#C01C37"
+          ],
+          [
+            0.125,
+            "#FACC00"
+          ],
+          [
+            0.125,
+            "#152A73"
+          ],
+          [
+            0.03125,
+            "#152A73"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/580",
+        "file": "Global War on Terrorism Service Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "kdsm",
+      "abbreviation": "KDSM",
+      "name": "Korean Defense Service Medal",
+      "precedence": 80,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#255C36"
+          ],
+          [
+            0.21875,
+            "#255C36"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#255C36"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.09375,
+            "#255C36"
+          ],
+          [
+            0.25,
+            "#212273"
+          ],
+          [
+            0.09375,
+            "#255C36"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.09375,
+            "#255C36"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.21875,
+            "#255C36"
+          ],
+          [
+            0.03125,
+            "#255C36"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/585",
+        "file": "Korea Defense Service Medal Department of Defense.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "afsm",
+      "abbreviation": "AFSM",
+      "name": "Armed Forces Service Medal",
+      "precedence": 81,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#F8C55D"
+          ],
+          [
+            0.03125,
+            "#F8C55D"
+          ],
+          [
+            0.125,
+            "#0E5A44"
+          ],
+          [
+            0.125,
+            "#255C36"
+          ],
+          [
+            0.125,
+            "#769819"
+          ],
+          [
+            0.125,
+            "#F8C55D"
+          ],
+          [
+            0.25,
+            "#70A2C8"
+          ],
+          [
+            0.125,
+            "#F8C55D"
+          ],
+          [
+            0.125,
+            "#769819"
+          ],
+          [
+            0.125,
+            "#255C36"
+          ],
+          [
+            0.125,
+            "#0E5A44"
+          ],
+          [
+            0.03125,
+            "#F8C55D"
+          ],
+          [
+            0.03125,
+            "#F8C55D"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/467",
+        "file": "Armed Forces Service Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "hsm",
+      "abbreviation": "HSM",
+      "name": "Humanitarian Service Medal",
+      "precedence": 82,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#983090"
+          ],
+          [
+            0.15625,
+            "#983090"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.3125,
+            "#70A2C8"
+          ],
+          [
+            0.25,
+            "#14274E"
+          ],
+          [
+            0.3125,
+            "#70A2C8"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.15625,
+            "#983090"
+          ],
+          [
+            0.03125,
+            "#983090"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/233",
+        "file": "Humanitarian Service Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "movsm",
+      "abbreviation": "MOVSM",
+      "name": "Military Outstanding Volunteer Service Medal",
+      "precedence": 83,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#70A2C8"
+          ],
+          [
+            0.09375,
+            "#70A2C8"
+          ],
+          [
+            0.125,
+            "#F8C55D"
+          ],
+          [
+            0.1875,
+            "#70A2C8"
+          ],
+          [
+            0.0625,
+            "#255C36"
+          ],
+          [
+            0.15625,
+            "#F8C55D"
+          ],
+          [
+            0.0625,
+            "#255C36"
+          ],
+          [
+            0.15625,
+            "#F8C55D"
+          ],
+          [
+            0.0625,
+            "#255C36"
+          ],
+          [
+            0.1875,
+            "#70A2C8"
+          ],
+          [
+            0.125,
+            "#F8C55D"
+          ],
+          [
+            0.09375,
+            "#70A2C8"
+          ],
+          [
+            0.03125,
+            "#70A2C8"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/374",
+        "file": "Military Outstanding Volunteer Service Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "ndosm",
+      "abbreviation": "NDOSM",
+      "name": "Nuclear Deterrence Operations Service Medal",
+      "precedence": 84,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "afsf",
+        "label": "Air Force / Space Force"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.109375,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.046875,
+            "#42772A"
+          ],
+          [
+            0.078125,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.53125,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.078125,
+            "#212273"
+          ],
+          [
+            0.046875,
+            "#42772A"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.109375,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/660",
+        "file": "Air Force Nuclear Deterrence Operations Service Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "ascm",
+      "abbreviation": "ASCM",
+      "name": "Air and Space Campaign Medal",
+      "precedence": 85,
+      "category": "Service / Campaign",
+      "branch": {
+        "id": "afsf",
+        "label": "Air Force / Space Force"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#A2C4CE"
+          ],
+          [
+            0.0625,
+            "#A2C4CE"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.21875,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#A2C4CE"
+          ],
+          [
+            0.09375,
+            "#FFFFFF"
+          ],
+          [
+            0.3125,
+            "#A2C4CE"
+          ],
+          [
+            0.09375,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#A2C4CE"
+          ],
+          [
+            0.21875,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#A2C4CE"
+          ],
+          [
+            0.03125,
+            "#A2C4CE"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/577",
+        "file": "Air Force Air and Space Campaign Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "afgcm",
+      "abbreviation": "AFGCM",
+      "name": "Air Force Good Conduct Medal",
+      "precedence": 86,
+      "category": "Good Conduct & Reserve",
+      "branch": {
+        "id": "afsf",
+        "label": "Air Force / Space Force"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#A2C4CE"
+          ],
+          [
+            0.15625,
+            "#A2C4CE"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.625,
+            "#A2C4CE"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.15625,
+            "#A2C4CE"
+          ],
+          [
+            0.03125,
+            "#A2C4CE"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/67",
+        "file": "Air Force Good Conduct Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "agcm",
+      "abbreviation": "AGCM",
+      "name": "Army Good Conduct Medal",
+      "precedence": 87,
+      "category": "Good Conduct & Reserve",
+      "branch": {
+        "id": "army",
+        "label": "Army"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#762A40"
+          ],
+          [
+            0.03125,
+            "#762A40"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#762A40"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#762A40"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.625,
+            "#762A40"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#762A40"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#762A40"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#762A40"
+          ],
+          [
+            0.03125,
+            "#762A40"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/68",
+        "file": "Army Good Conduct Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "mcgcm",
+      "abbreviation": "MCGCM",
+      "name": "Marine Corps Good Conduct Medal",
+      "precedence": 88,
+      "category": "Good Conduct & Reserve",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#762A40"
+          ],
+          [
+            0.53125,
+            "#762A40"
+          ],
+          [
+            0.25,
+            "#14274E"
+          ],
+          [
+            0.53125,
+            "#762A40"
+          ],
+          [
+            0.03125,
+            "#762A40"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/69",
+        "file": "Good Conduct Medal 3.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "ngcm",
+      "abbreviation": "NGCM",
+      "name": "Navy Good Conduct Medal",
+      "precedence": 89,
+      "category": "Good Conduct & Reserve",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#762A40"
+          ],
+          [
+            1.3125,
+            "#762A40"
+          ],
+          [
+            0.03125,
+            "#762A40"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/70",
+        "file": "Good Conduct Medal 4.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "cgrgcm",
+      "abbreviation": "CGRGCM",
+      "name": "Coast Guard Good Conduct Medal",
+      "precedence": 90,
+      "category": "Good Conduct & Reserve",
+      "branch": {
+        "id": "uscg",
+        "label": "Coast Guard"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.59375,
+            "#762A40"
+          ],
+          [
+            0.1875,
+            "#FFFFFF"
+          ],
+          [
+            0.59375,
+            "#762A40"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/91",
+        "file": "Coast Guard Good Conduct Medal Reserve.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "afrm",
+      "abbreviation": "AFRM",
+      "name": "Armed Forces Reserve Medal",
+      "precedence": 91,
+      "category": "Good Conduct & Reserve",
+      "branch": {
+        "id": "dod",
+        "label": "DoD"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#70A2C8"
+          ],
+          [
+            0.03125,
+            "#70A2C8"
+          ],
+          [
+            0.03125,
+            "#F0CA60"
+          ],
+          [
+            0.0625,
+            "#70A2C8"
+          ],
+          [
+            0.03125,
+            "#F0CA60"
+          ],
+          [
+            0.0625,
+            "#70A2C8"
+          ],
+          [
+            0.375,
+            "#F0CA60"
+          ],
+          [
+            0.125,
+            "#70A2C8"
+          ],
+          [
+            0.375,
+            "#F0CA60"
+          ],
+          [
+            0.0625,
+            "#70A2C8"
+          ],
+          [
+            0.03125,
+            "#F0CA60"
+          ],
+          [
+            0.0625,
+            "#70A2C8"
+          ],
+          [
+            0.03125,
+            "#F0CA60"
+          ],
+          [
+            0.03125,
+            "#70A2C8"
+          ],
+          [
+            0.03125,
+            "#70A2C8"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/13",
+        "file": "Armed Forces Reserve Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "arcam",
+      "abbreviation": "ARCAM",
+      "name": "Army Reserve Components Achievement Medal",
+      "precedence": 92,
+      "category": "Good Conduct & Reserve",
+      "branch": {
+        "id": "army",
+        "label": "Army"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#CEA030"
+          ],
+          [
+            0.28125,
+            "#CEA030"
+          ],
+          [
+            0.125,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.375,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.125,
+            "#212273"
+          ],
+          [
+            0.28125,
+            "#CEA030"
+          ],
+          [
+            0.03125,
+            "#CEA030"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/196",
+        "file": "Achievement Medal 3.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "nrm",
+      "abbreviation": "NRM",
+      "name": "Naval Reserve Medal",
+      "precedence": 93,
+      "category": "Good Conduct & Reserve",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#14274E"
+          ],
+          [
+            0.03125,
+            "#14274E"
+          ],
+          [
+            0.0625,
+            "#CEA030"
+          ],
+          [
+            1.125,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#CEA030"
+          ],
+          [
+            0.03125,
+            "#14274E"
+          ],
+          [
+            0.03125,
+            "#14274E"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/98",
+        "file": "Naval Reserve Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "nrmsm",
+      "abbreviation": "NRMSM",
+      "name": "Naval Reserve Meritorious Service Medal",
+      "precedence": 94,
+      "category": "Good Conduct & Reserve",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#FACC00"
+          ],
+          [
+            0.46875,
+            "#C01C37"
+          ],
+          [
+            0.25,
+            "#212273"
+          ],
+          [
+            0.46875,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#FACC00"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/99",
+        "file": "Meritorio Service Medal 3.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "smcrm",
+      "abbreviation": "SMCRM",
+      "name": "Selected Marine Corps Reserve Medal",
+      "precedence": 95,
+      "category": "Good Conduct & Reserve",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.09375,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#142864"
+          ],
+          [
+            0.28125,
+            "#CEA030"
+          ],
+          [
+            0.25,
+            "#C01C37"
+          ],
+          [
+            0.28125,
+            "#CEA030"
+          ],
+          [
+            0.09375,
+            "#142864"
+          ],
+          [
+            0.09375,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/113",
+        "file": "Marine Corps Selected Reserve Medal-2.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "mcrm",
+      "abbreviation": "MCRM",
+      "name": "Marine Corps Reserve Ribbon",
+      "precedence": 96,
+      "category": "Good Conduct & Reserve",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.015625,
+            "#C01C37"
+          ],
+          [
+            1.28125,
+            "#CEA030"
+          ],
+          [
+            0.015625,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/82",
+        "file": "Marine Corps Reserve.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "afrmsm",
+      "abbreviation": "AFRMSM",
+      "name": "Air Reserve Forces Meritorious Service Medal",
+      "precedence": 97,
+      "category": "Good Conduct & Reserve",
+      "branch": {
+        "id": "afsf",
+        "label": "Air Force / Space Force"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#A2C4CE"
+          ],
+          [
+            0.15625,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#FACC00"
+          ],
+          [
+            0.09375,
+            "#212273"
+          ],
+          [
+            0.5625,
+            "#A2C4CE"
+          ],
+          [
+            0.09375,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#FACC00"
+          ],
+          [
+            0.09375,
+            "#212273"
+          ],
+          [
+            0.15625,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#A2C4CE"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/8",
+        "file": "Air Force Meritorio Service Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "aflsa",
+      "abbreviation": "AFLSA",
+      "name": "Air Force Longevity Service Award",
+      "precedence": 98,
+      "category": "Good Conduct & Reserve",
+      "branch": {
+        "id": "afsf",
+        "label": "Air Force / Space Force"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.09375,
+            "#212273"
+          ],
+          [
+            0.125,
+            "#3EABBE"
+          ],
+          [
+            0.125,
+            "#212273"
+          ],
+          [
+            0.125,
+            "#3EABBE"
+          ],
+          [
+            0.375,
+            "#212273"
+          ],
+          [
+            0.125,
+            "#3EABBE"
+          ],
+          [
+            0.125,
+            "#212273"
+          ],
+          [
+            0.125,
+            "#3EABBE"
+          ],
+          [
+            0.09375,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/3",
+        "file": "Air Force Longevity Service Award Department of the.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "crm",
+      "abbreviation": "CRM",
+      "name": "Combat Readiness Medal",
+      "precedence": 99,
+      "category": "Good Conduct & Reserve",
+      "branch": {
+        "id": "afsf",
+        "label": "Air Force / Space Force"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.09375,
+            "#C01C37"
+          ],
+          [
+            0.125,
+            "#A2C4CE"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.125,
+            "#A2C4CE"
+          ],
+          [
+            0.5,
+            "#C01C37"
+          ],
+          [
+            0.125,
+            "#A2C4CE"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.125,
+            "#A2C4CE"
+          ],
+          [
+            0.09375,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/34",
+        "file": "Combat Readiness Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "aftr",
+      "abbreviation": "AFTR",
+      "name": "Air Force Training Ribbon",
+      "precedence": 100,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "afsf",
+        "label": "Air Force / Space Force"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.09375,
+            "#212273"
+          ],
+          [
+            0.125,
+            "#FACC00"
+          ],
+          [
+            0.34375,
+            "#212273"
+          ],
+          [
+            0.1875,
+            "#C01C37"
+          ],
+          [
+            0.34375,
+            "#212273"
+          ],
+          [
+            0.125,
+            "#FACC00"
+          ],
+          [
+            0.09375,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/275",
+        "file": "Air Force Training Department of the.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "afbmthg",
+      "abbreviation": "AFBMTHG",
+      "name": "Air Force BMT Honor Graduate Ribbon",
+      "precedence": 101,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "afsf",
+        "label": "Air Force / Space Force"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#FFFFFF"
+          ],
+          [
+            0.1875,
+            "#A2C4CE"
+          ],
+          [
+            0.1875,
+            "#FACC00"
+          ],
+          [
+            0.375,
+            "#212273"
+          ],
+          [
+            0.1875,
+            "#FACC00"
+          ],
+          [
+            0.1875,
+            "#A2C4CE"
+          ],
+          [
+            0.09375,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/221",
+        "file": "Basic Military Training Honor Graduate.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "afosr",
+      "abbreviation": "AFOSR",
+      "name": "Air Force Overseas Ribbon - Long Tour",
+      "precedence": 102,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "afsf",
+        "label": "Air Force / Space Force"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#A2C4CE"
+          ],
+          [
+            0.15625,
+            "#A2C4CE"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#A2C4CE"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#A2C4CE"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.375,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#A2C4CE"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#A2C4CE"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.15625,
+            "#A2C4CE"
+          ],
+          [
+            0.03125,
+            "#A2C4CE"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/277",
+        "file": "Air Force Overseas Long Tour Department of the.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "afosr-st",
+      "abbreviation": "AFOSR-ST",
+      "name": "Air Force Overseas Ribbon - Short Tour",
+      "precedence": 103,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "afsf",
+        "label": "Air Force / Space Force"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#A2C4CE"
+          ],
+          [
+            0.125,
+            "#A2C4CE"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#A2C4CE"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#A2C4CE"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.4375,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#A2C4CE"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#A2C4CE"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.125,
+            "#A2C4CE"
+          ],
+          [
+            0.03125,
+            "#A2C4CE"
+          ]
+        ],
+        "skips": [
+          {
+            "index": 7,
+            "count": 3,
+            "rows": 4,
+            "color": "#FFFFFF"
+          }
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/278",
+        "file": "Air Force Overseas Short Tour Department of the.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "afesr",
+      "abbreviation": "AFESR",
+      "name": "Air Force Expeditionary Service Ribbon",
+      "precedence": 104,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "afsf",
+        "label": "Air Force / Space Force"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#70A2C8"
+          ],
+          [
+            0.03125,
+            "#70A2C8"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.125,
+            "#FACC00"
+          ],
+          [
+            0.28125,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.1875,
+            "#70A2C8"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.28125,
+            "#212273"
+          ],
+          [
+            0.125,
+            "#FACC00"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#70A2C8"
+          ],
+          [
+            0.03125,
+            "#70A2C8"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/586",
+        "file": "Air Force Expeditionary Service Department of the.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "afsdr",
+      "abbreviation": "AFSDR",
+      "name": "Air Force Special Duty Ribbon",
+      "precedence": 105,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "afsf",
+        "label": "Air Force / Space Force"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#0E3046"
+          ],
+          [
+            0.03125,
+            "#0E3046"
+          ],
+          [
+            0.0625,
+            "#B3B3B3"
+          ],
+          [
+            0.1875,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#B3B3B3"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.1875,
+            "#FFFFFF"
+          ],
+          [
+            0.125,
+            "#212273"
+          ],
+          [
+            0.1875,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#B3B3B3"
+          ],
+          [
+            0.1875,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#B3B3B3"
+          ],
+          [
+            0.03125,
+            "#0E3046"
+          ],
+          [
+            0.03125,
+            "#0E3046"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/661",
+        "file": "Air Force Developmental Special Duty Department of the.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "afncoa",
+      "abbreviation": "AFNCOA",
+      "name": "Air Force NCO PME Graduate Ribbon",
+      "precedence": 106,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "afsf",
+        "label": "Air Force / Space Force"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.15625,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.28125,
+            "#C01C37"
+          ],
+          [
+            0.09375,
+            "#212273"
+          ],
+          [
+            0.125,
+            "#C01C37"
+          ],
+          [
+            0.09375,
+            "#212273"
+          ],
+          [
+            0.28125,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.15625,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/109",
+        "file": "NCO Professional Military Education Graduate.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "afsamr",
+      "abbreviation": "AFSAMR",
+      "name": "Air Force Small Arms Expert Marksmanship Ribbon",
+      "precedence": 107,
+      "category": "Marksmanship",
+      "branch": {
+        "id": "afsf",
+        "label": "Air Force / Space Force"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#A2C4CE"
+          ],
+          [
+            0.21875,
+            "#A2C4CE"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.75,
+            "#255C36"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.21875,
+            "#A2C4CE"
+          ],
+          [
+            0.03125,
+            "#A2C4CE"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/5",
+        "file": "Air Force Small Arms Marksmanship.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "asr",
+      "abbreviation": "ASR",
+      "name": "Army Service Ribbon",
+      "precedence": 108,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "army",
+        "label": "Army"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.1875,
+            "#C01C37"
+          ],
+          [
+            0.15625,
+            "#EE5216"
+          ],
+          [
+            0.09375,
+            "#FACC00"
+          ],
+          [
+            0.125,
+            "#60A922"
+          ],
+          [
+            0.1875,
+            "#212273"
+          ],
+          [
+            0.125,
+            "#60A922"
+          ],
+          [
+            0.09375,
+            "#FACC00"
+          ],
+          [
+            0.15625,
+            "#EE5216"
+          ],
+          [
+            0.1875,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/281",
+        "file": "Army Service.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "aosr",
+      "abbreviation": "AOSR",
+      "name": "Army Overseas Service Ribbon",
+      "precedence": 109,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "army",
+        "label": "Army"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#14274E"
+          ],
+          [
+            0.15625,
+            "#14274E"
+          ],
+          [
+            0.3125,
+            "#3EABBE"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.25,
+            "#8C2A36"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.3125,
+            "#3EABBE"
+          ],
+          [
+            0.15625,
+            "#14274E"
+          ],
+          [
+            0.03125,
+            "#14274E"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/282",
+        "file": "Army Overseas Service.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "ancopdr",
+      "abbreviation": "ANCOPDR",
+      "name": "Army NCO Professional Development Ribbon",
+      "precedence": 110,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "army",
+        "label": "Army"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#255C36"
+          ],
+          [
+            0.15625,
+            "#255C36"
+          ],
+          [
+            0.125,
+            "#F9C425"
+          ],
+          [
+            0.1875,
+            "#255C36"
+          ],
+          [
+            0.0625,
+            "#F9C425"
+          ],
+          [
+            0.25,
+            "#14274E"
+          ],
+          [
+            0.0625,
+            "#F9C425"
+          ],
+          [
+            0.1875,
+            "#255C36"
+          ],
+          [
+            0.125,
+            "#F9C425"
+          ],
+          [
+            0.15625,
+            "#255C36"
+          ],
+          [
+            0.03125,
+            "#255C36"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/283",
+        "file": "Army NCO Professional Development.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "asdr",
+      "abbreviation": "ASDR",
+      "name": "Army Sea Duty Ribbon",
+      "precedence": 111,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "army",
+        "label": "Army"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#14274E"
+          ],
+          [
+            0.0625,
+            "#14274E"
+          ],
+          [
+            0.15625,
+            "#C01C37"
+          ],
+          [
+            0.15625,
+            "#CEA030"
+          ],
+          [
+            0.09375,
+            "#0A5062"
+          ],
+          [
+            0.125,
+            "#3EABBE"
+          ],
+          [
+            0.046875,
+            "#762A40"
+          ],
+          [
+            0.03125,
+            "#CEA030"
+          ],
+          [
+            0.046875,
+            "#762A40"
+          ],
+          [
+            0.125,
+            "#3EABBE"
+          ],
+          [
+            0.09375,
+            "#0A5062"
+          ],
+          [
+            0.15625,
+            "#CEA030"
+          ],
+          [
+            0.15625,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#14274E"
+          ],
+          [
+            0.03125,
+            "#14274E"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/603",
+        "file": "Army Sea Duty.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "ssdr",
+      "abbreviation": "SSDR",
+      "name": "Navy Sea Service Deployment Ribbon",
+      "precedence": 112,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#14274E"
+          ],
+          [
+            0.125,
+            "#14274E"
+          ],
+          [
+            0.15625,
+            "#C01C37"
+          ],
+          [
+            0.15625,
+            "#CEA030"
+          ],
+          [
+            0.09375,
+            "#0A5062"
+          ],
+          [
+            0.25,
+            "#3EABBE"
+          ],
+          [
+            0.09375,
+            "#0A5062"
+          ],
+          [
+            0.15625,
+            "#CEA030"
+          ],
+          [
+            0.15625,
+            "#C01C37"
+          ],
+          [
+            0.125,
+            "#14274E"
+          ],
+          [
+            0.03125,
+            "#14274E"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/273",
+        "file": "Navy and Marine Corps Sea Service Deployment.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "arcotr",
+      "abbreviation": "ARCOTR",
+      "name": "Army Reserve Components Overseas Training Ribbon",
+      "precedence": 113,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "army",
+        "label": "Army"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "horizontal",
+        "fabricAxis": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.078125,
+            "#212273"
+          ],
+          [
+            0.140625,
+            "#FFFFFF"
+          ],
+          [
+            0.34375,
+            "#212273"
+          ],
+          [
+            0.046875,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#C01C37"
+          ],
+          [
+            0.046875,
+            "#FFFFFF"
+          ],
+          [
+            0.34375,
+            "#212273"
+          ],
+          [
+            0.140625,
+            "#FFFFFF"
+          ],
+          [
+            0.078125,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ]
+        ]
+      },
+      "source": null
+    },
+    {
+      "id": "fmfr",
+      "abbreviation": "FMFR",
+      "name": "Fleet Marine Force Ribbon",
+      "precedence": 114,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#14274E"
+          ],
+          [
+            0.28125,
+            "#14274E"
+          ],
+          [
+            0.0625,
+            "#F7DD43"
+          ],
+          [
+            0.125,
+            "#3EABBE"
+          ],
+          [
+            0.0625,
+            "#F7DD43"
+          ],
+          [
+            0.25,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#F7DD43"
+          ],
+          [
+            0.125,
+            "#3EABBE"
+          ],
+          [
+            0.0625,
+            "#F7DD43"
+          ],
+          [
+            0.28125,
+            "#14274E"
+          ],
+          [
+            0.03125,
+            "#14274E"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/294",
+        "file": "Navy Fleet Marine Force Service.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "nmosr",
+      "abbreviation": "NMOSR",
+      "name": "Navy & Marine Corps Overseas Service Ribbon",
+      "precedence": 115,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#3EABBE"
+          ],
+          [
+            0.09375,
+            "#3EABBE"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.3125,
+            "#14274E"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.25,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.3125,
+            "#14274E"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.09375,
+            "#3EABBE"
+          ],
+          [
+            0.03125,
+            "#3EABBE"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/324",
+        "file": "Navy and Marine Corps Overseas Service.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "cgosr",
+      "abbreviation": "CGOSR",
+      "name": "Coast Guard Overseas Service Ribbon",
+      "precedence": 116,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "uscg",
+        "label": "Coast Guard"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#3EABBE"
+          ],
+          [
+            0.109375,
+            "#3EABBE"
+          ],
+          [
+            0.25,
+            "#14274E"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.15625,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#14274E"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.15625,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.25,
+            "#14274E"
+          ],
+          [
+            0.109375,
+            "#3EABBE"
+          ],
+          [
+            0.03125,
+            "#3EABBE"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/626",
+        "file": "Coast Guard Overseas Service.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "nasr",
+      "abbreviation": "NASR",
+      "name": "Navy Arctic Service Ribbon",
+      "precedence": 117,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#4679B4"
+          ],
+          [
+            0.28125,
+            "#4679B4"
+          ],
+          [
+            0.0625,
+            "#6495BD"
+          ],
+          [
+            0.0625,
+            "#ABD6DA"
+          ],
+          [
+            0.125,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#ABD6DA"
+          ],
+          [
+            0.03125,
+            "#6495BD"
+          ],
+          [
+            0.03125,
+            "#4679B4"
+          ],
+          [
+            0.0625,
+            "#14274E"
+          ],
+          [
+            0.03125,
+            "#4679B4"
+          ],
+          [
+            0.03125,
+            "#6495BD"
+          ],
+          [
+            0.03125,
+            "#ABD6DA"
+          ],
+          [
+            0.125,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#ABD6DA"
+          ],
+          [
+            0.0625,
+            "#6495BD"
+          ],
+          [
+            0.28125,
+            "#4679B4"
+          ],
+          [
+            0.03125,
+            "#4679B4"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/318",
+        "file": "Navy Arctic Service.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "nrssr",
+      "abbreviation": "NRSSR",
+      "name": "Navy Reserve Sea Service Ribbon",
+      "precedence": 118,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#3EABBE"
+          ],
+          [
+            0.15625,
+            "#3EABBE"
+          ],
+          [
+            0.125,
+            "#C01C37"
+          ],
+          [
+            0.1875,
+            "#3EABBE"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.25,
+            "#14274E"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.1875,
+            "#3EABBE"
+          ],
+          [
+            0.125,
+            "#C01C37"
+          ],
+          [
+            0.15625,
+            "#3EABBE"
+          ],
+          [
+            0.03125,
+            "#3EABBE"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/327",
+        "file": "Naval Reserve Sea Service.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "arr",
+      "abbreviation": "ARR",
+      "name": "Army Recruiting Ribbon",
+      "precedence": 119,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "army",
+        "label": "Army"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.28125,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#B41031"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.25,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#B41031"
+          ],
+          [
+            0.28125,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/723",
+        "file": "Army Recruiting.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "nrsr",
+      "abbreviation": "NRSR",
+      "name": "Navy Recruiting Service Ribbon",
+      "precedence": 120,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#FACC00"
+          ],
+          [
+            0.03125,
+            "#FACC00"
+          ],
+          [
+            0.1875,
+            "#14274E"
+          ],
+          [
+            0.1875,
+            "#FACC00"
+          ],
+          [
+            0.109375,
+            "#60A922"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.0625,
+            "#14274E"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#14274E"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.109375,
+            "#60A922"
+          ],
+          [
+            0.1875,
+            "#FACC00"
+          ],
+          [
+            0.1875,
+            "#14274E"
+          ],
+          [
+            0.03125,
+            "#FACC00"
+          ],
+          [
+            0.03125,
+            "#FACC00"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/343",
+        "file": "Navy Recruiting Service.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "nrtr",
+      "abbreviation": "NRTR",
+      "name": "Navy Recruit Training Service Ribbon",
+      "precedence": 121,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#F8C55D"
+          ],
+          [
+            0.09375,
+            "#F8C55D"
+          ],
+          [
+            0.375,
+            "#14274E"
+          ],
+          [
+            0.375,
+            "#C01C37"
+          ],
+          [
+            0.375,
+            "#14274E"
+          ],
+          [
+            0.09375,
+            "#F8C55D"
+          ],
+          [
+            0.03125,
+            "#F8C55D"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/509",
+        "file": "Navy Recruiting Training.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "natsr",
+      "abbreviation": "NATSR",
+      "name": "Navy Accession Training Service Ribbon",
+      "precedence": 122,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#F8C55D"
+          ],
+          [
+            0.09375,
+            "#F8C55D"
+          ],
+          [
+            0.375,
+            "#14274E"
+          ],
+          [
+            0.375,
+            "#C01C37"
+          ],
+          [
+            0.375,
+            "#14274E"
+          ],
+          [
+            0.09375,
+            "#F8C55D"
+          ],
+          [
+            0.03125,
+            "#F8C55D"
+          ]
+        ]
+      },
+      "source": null
+    },
+    {
+      "id": "nbmthg",
+      "abbreviation": "NBMTHG",
+      "name": "Navy Basic Military Training Honor Graduate Ribbon",
+      "precedence": 123,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#FACC00"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.09375,
+            "#C01C37"
+          ],
+          [
+            0.09375,
+            "#B3B3B3"
+          ],
+          [
+            0.8125,
+            "#212273"
+          ],
+          [
+            0.09375,
+            "#B3B3B3"
+          ],
+          [
+            0.09375,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#FACC00"
+          ],
+          [
+            0.03125,
+            "#FACC00"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/663",
+        "file": "Navy Honor Graduate.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "cgbthg",
+      "abbreviation": "CGBTHG",
+      "name": "Coast Guard Basic Training Honor Graduate Ribbon",
+      "precedence": 124,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "uscg",
+        "label": "Coast Guard"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.15625,
+            "#FFFFFF"
+          ],
+          [
+            0.125,
+            "#14274E"
+          ],
+          [
+            0.125,
+            "#FFFFFF"
+          ],
+          [
+            0.21875,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#CEA030"
+          ],
+          [
+            0.21875,
+            "#C01C37"
+          ],
+          [
+            0.125,
+            "#FFFFFF"
+          ],
+          [
+            0.125,
+            "#14274E"
+          ],
+          [
+            0.15625,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/301",
+        "file": "Coast Guard Recruit Training Honor Graduate.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "ncgr",
+      "abbreviation": "NCGR",
+      "name": "Navy Ceremonial Guard Ribbon",
+      "precedence": 125,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#152A73"
+          ],
+          [
+            0.1875,
+            "#152A73"
+          ],
+          [
+            0.21875,
+            "#FACC00"
+          ],
+          [
+            0.21875,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#B3B3B3"
+          ],
+          [
+            0.21875,
+            "#FFFFFF"
+          ],
+          [
+            0.21875,
+            "#FACC00"
+          ],
+          [
+            0.1875,
+            "#152A73"
+          ],
+          [
+            0.03125,
+            "#152A73"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/589",
+        "file": "Navy Ceremonial Guard.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "npmr",
+      "abbreviation": "NPMR",
+      "name": "Navy Pistol Marksmanship Ribbon",
+      "precedence": 126,
+      "category": "Marksmanship",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#0E3046"
+          ],
+          [
+            0.125,
+            "#0E3046"
+          ],
+          [
+            0.03125,
+            "#60A922"
+          ],
+          [
+            1,
+            "#0E3046"
+          ],
+          [
+            0.03125,
+            "#60A922"
+          ],
+          [
+            0.125,
+            "#0E3046"
+          ],
+          [
+            0.03125,
+            "#0E3046"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/104",
+        "file": "Navy Expert Pistol Shot-2.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "nepsr",
+      "abbreviation": "NEPSR",
+      "name": "Navy Expert Pistol Shot Ribbon",
+      "precedence": 127,
+      "category": "Marksmanship",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#0E3046"
+          ],
+          [
+            0.125,
+            "#0E3046"
+          ],
+          [
+            0.03125,
+            "#60A922"
+          ],
+          [
+            1,
+            "#0E3046"
+          ],
+          [
+            0.03125,
+            "#60A922"
+          ],
+          [
+            0.125,
+            "#0E3046"
+          ],
+          [
+            0.03125,
+            "#0E3046"
+          ]
+        ]
+      },
+      "source": null
+    },
+    {
+      "id": "nrmr",
+      "abbreviation": "NRMR",
+      "name": "Navy Rifle Marksmanship Ribbon",
+      "precedence": 128,
+      "category": "Marksmanship",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#0E3046"
+          ],
+          [
+            0.125,
+            "#0E3046"
+          ],
+          [
+            0.03125,
+            "#60A922"
+          ],
+          [
+            0.484375,
+            "#0E3046"
+          ],
+          [
+            0.03125,
+            "#60A922"
+          ],
+          [
+            0.484375,
+            "#0E3046"
+          ],
+          [
+            0.03125,
+            "#60A922"
+          ],
+          [
+            0.125,
+            "#0E3046"
+          ],
+          [
+            0.03125,
+            "#0E3046"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/105",
+        "file": "Navy Expert Rifleman-2.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "nermr",
+      "abbreviation": "NERMR",
+      "name": "Navy Expert Rifleman Ribbon",
+      "precedence": 129,
+      "category": "Marksmanship",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#0E3046"
+          ],
+          [
+            0.125,
+            "#0E3046"
+          ],
+          [
+            0.03125,
+            "#60A922"
+          ],
+          [
+            0.484375,
+            "#0E3046"
+          ],
+          [
+            0.03125,
+            "#60A922"
+          ],
+          [
+            0.484375,
+            "#0E3046"
+          ],
+          [
+            0.03125,
+            "#60A922"
+          ],
+          [
+            0.125,
+            "#0E3046"
+          ],
+          [
+            0.03125,
+            "#0E3046"
+          ]
+        ]
+      },
+      "source": null
+    },
+    {
+      "id": "cgrmr",
+      "abbreviation": "CGRMR",
+      "name": "Coast Guard Rifle Marksmanship Ribbon",
+      "precedence": 130,
+      "category": "Marksmanship",
+      "branch": {
+        "id": "uscg",
+        "label": "Coast Guard"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#0E3046"
+          ],
+          [
+            0.125,
+            "#0E3046"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.40625,
+            "#0E3046"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.125,
+            "#0E3046"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.40625,
+            "#0E3046"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.125,
+            "#0E3046"
+          ],
+          [
+            0.03125,
+            "#0E3046"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/30",
+        "file": "Coast Guard Rifleman Marksmanship.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "cgpmr",
+      "abbreviation": "CGPMR",
+      "name": "Coast Guard Pistol Marksmanship Ribbon",
+      "precedence": 131,
+      "category": "Marksmanship",
+      "branch": {
+        "id": "uscg",
+        "label": "Coast Guard"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#0E3046"
+          ],
+          [
+            0.125,
+            "#0E3046"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            1,
+            "#0E3046"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.125,
+            "#0E3046"
+          ],
+          [
+            0.03125,
+            "#0E3046"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/29",
+        "file": "Coast Guard Pistol Marksmanship.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "mcrcr",
+      "abbreviation": "MCRCR",
+      "name": "Marine Corps Recruiting Ribbon",
+      "precedence": 132,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.53125,
+            "#212273"
+          ],
+          [
+            0.25,
+            "#C01C37"
+          ],
+          [
+            0.53125,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/395",
+        "file": "Marine Corps Recruiting.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "mcdisr",
+      "abbreviation": "MCDISR",
+      "name": "Marine Corps Drill Instructor Ribbon",
+      "precedence": 133,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#5C5C2C"
+          ],
+          [
+            0.5,
+            "#5C5C2C"
+          ],
+          [
+            0.3125,
+            "#F0CA60"
+          ],
+          [
+            0.5,
+            "#5C5C2C"
+          ],
+          [
+            0.03125,
+            "#5C5C2C"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/498",
+        "file": "Marine Corps Drill Instructor.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "mcsgr",
+      "abbreviation": "MCSGR",
+      "name": "Marine Corps Security Guard Ribbon",
+      "precedence": 134,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.40625,
+            "#212273"
+          ],
+          [
+            0.1875,
+            "#FFFFFF"
+          ],
+          [
+            0.125,
+            "#C01C37"
+          ],
+          [
+            0.1875,
+            "#FFFFFF"
+          ],
+          [
+            0.40625,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/499",
+        "file": "Marine Corps Marine Security Guard.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "mccir",
+      "abbreviation": "MCCIR",
+      "name": "Marine Corps Combat Instructor Ribbon",
+      "precedence": 135,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "navy",
+        "label": "Navy / Marine Corps"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#5C5C2C"
+          ],
+          [
+            0.09375,
+            "#5C5C2C"
+          ],
+          [
+            0.4375,
+            "#F0CA60"
+          ],
+          [
+            0.25,
+            "#121212"
+          ],
+          [
+            0.4375,
+            "#F0CA60"
+          ],
+          [
+            0.09375,
+            "#5C5C2C"
+          ],
+          [
+            0.03125,
+            "#5C5C2C"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/658",
+        "file": "Marine Corps Combat Instructor Mc.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "cgssr",
+      "abbreviation": "CGSSR",
+      "name": "Coast Guard Sea Service Ribbon",
+      "precedence": 136,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "uscg",
+        "label": "Coast Guard"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#14274E"
+          ],
+          [
+            0.125,
+            "#14274E"
+          ],
+          [
+            0.15625,
+            "#C01C37"
+          ],
+          [
+            0.15625,
+            "#CEA030"
+          ],
+          [
+            0.09375,
+            "#0A5062"
+          ],
+          [
+            0.09375,
+            "#3EABBE"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.09375,
+            "#3EABBE"
+          ],
+          [
+            0.09375,
+            "#0A5062"
+          ],
+          [
+            0.15625,
+            "#CEA030"
+          ],
+          [
+            0.15625,
+            "#C01C37"
+          ],
+          [
+            0.125,
+            "#14274E"
+          ],
+          [
+            0.03125,
+            "#14274E"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/299",
+        "file": "Coast Guard Sea Service.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "cgasm",
+      "abbreviation": "CGASM",
+      "name": "Coast Guard Arctic Service Medal",
+      "precedence": 137,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "uscg",
+        "label": "Coast Guard"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#FFFFFF"
+          ],
+          [
+            0.15625,
+            "#FFFFFF"
+          ],
+          [
+            0.125,
+            "#ABD6DA"
+          ],
+          [
+            0.09375,
+            "#82BAC3"
+          ],
+          [
+            0.125,
+            "#3EABBE"
+          ],
+          [
+            0.09375,
+            "#70A2C8"
+          ],
+          [
+            0.125,
+            "#121212"
+          ],
+          [
+            0.09375,
+            "#70A2C8"
+          ],
+          [
+            0.125,
+            "#3EABBE"
+          ],
+          [
+            0.09375,
+            "#82BAC3"
+          ],
+          [
+            0.125,
+            "#ABD6DA"
+          ],
+          [
+            0.15625,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#FFFFFF"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/232",
+        "file": "Coast Guard Arctic Service Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "cgsosr",
+      "abbreviation": "CGSOSR",
+      "name": "Coast Guard Special Operations Service Ribbon",
+      "precedence": 138,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "uscg",
+        "label": "Coast Guard"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#152A73"
+          ],
+          [
+            0.28125,
+            "#152A73"
+          ],
+          [
+            0.0625,
+            "#F8C55D"
+          ],
+          [
+            0.0625,
+            "#255C36"
+          ],
+          [
+            0.1875,
+            "#70A2C8"
+          ],
+          [
+            0.046875,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.046875,
+            "#FFFFFF"
+          ],
+          [
+            0.1875,
+            "#70A2C8"
+          ],
+          [
+            0.0625,
+            "#255C36"
+          ],
+          [
+            0.0625,
+            "#F8C55D"
+          ],
+          [
+            0.28125,
+            "#152A73"
+          ],
+          [
+            0.03125,
+            "#152A73"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/330",
+        "file": "Coast Guard Special Operations Service.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "cgrdr",
+      "abbreviation": "CGRDR",
+      "name": "Coast Guard Restricted Duty Ribbon",
+      "precedence": 139,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "uscg",
+        "label": "Coast Guard"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#14274E"
+          ],
+          [
+            0.21875,
+            "#14274E"
+          ],
+          [
+            0.1875,
+            "#212273"
+          ],
+          [
+            0.125,
+            "#70A2C8"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.125,
+            "#743824"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.125,
+            "#70A2C8"
+          ],
+          [
+            0.1875,
+            "#212273"
+          ],
+          [
+            0.21875,
+            "#14274E"
+          ],
+          [
+            0.03125,
+            "#14274E"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/300",
+        "file": "Coast Guard Restricted Duty.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "cgrsr",
+      "abbreviation": "CGRSR",
+      "name": "Coast Guard Recruiting Service Ribbon",
+      "precedence": 140,
+      "category": "Sea / Overseas / Training",
+      "branch": {
+        "id": "uscg",
+        "label": "Coast Guard"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#FACC00"
+          ],
+          [
+            0.03125,
+            "#FACC00"
+          ],
+          [
+            0.1875,
+            "#14274E"
+          ],
+          [
+            0.1875,
+            "#FACC00"
+          ],
+          [
+            0.109375,
+            "#60A922"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#14274E"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#14274E"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.109375,
+            "#60A922"
+          ],
+          [
+            0.1875,
+            "#FACC00"
+          ],
+          [
+            0.1875,
+            "#14274E"
+          ],
+          [
+            0.03125,
+            "#FACC00"
+          ],
+          [
+            0.03125,
+            "#FACC00"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/474",
+        "file": "Coast Guard Recruiting Service.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rvngc",
+      "abbreviation": "RVNGC",
+      "name": "Republic of Vietnam Gallantry Cross Unit Citation",
+      "precedence": 141,
+      "category": "Foreign",
+      "branch": {
+        "id": "foreign",
+        "label": "Foreign / multinational"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.34375,
+            "#C01C37"
+          ],
+          [
+            0.0386597938,
+            "#FACC00"
+          ],
+          [
+            0.006443299,
+            "#C01C37"
+          ],
+          [
+            0.0161082474,
+            "#FACC00"
+          ],
+          [
+            0.006443299,
+            "#C01C37"
+          ],
+          [
+            0.0451030928,
+            "#FACC00"
+          ],
+          [
+            0.006443299,
+            "#C01C37"
+          ],
+          [
+            0.0161082474,
+            "#FACC00"
+          ],
+          [
+            0.006443299,
+            "#C01C37"
+          ],
+          [
+            0.0451030928,
+            "#FACC00"
+          ],
+          [
+            0.006443299,
+            "#C01C37"
+          ],
+          [
+            0.0161082474,
+            "#FACC00"
+          ],
+          [
+            0.006443299,
+            "#C01C37"
+          ],
+          [
+            0.0451030928,
+            "#FACC00"
+          ],
+          [
+            0.006443299,
+            "#C01C37"
+          ],
+          [
+            0.0161082474,
+            "#FACC00"
+          ],
+          [
+            0.006443299,
+            "#C01C37"
+          ],
+          [
+            0.0451030928,
+            "#FACC00"
+          ],
+          [
+            0.006443299,
+            "#C01C37"
+          ],
+          [
+            0.0161082474,
+            "#FACC00"
+          ],
+          [
+            0.006443299,
+            "#C01C37"
+          ],
+          [
+            0.0451030928,
+            "#FACC00"
+          ],
+          [
+            0.006443299,
+            "#C01C37"
+          ],
+          [
+            0.0161082474,
+            "#FACC00"
+          ],
+          [
+            0.006443299,
+            "#C01C37"
+          ],
+          [
+            0.0451030928,
+            "#FACC00"
+          ],
+          [
+            0.006443299,
+            "#C01C37"
+          ],
+          [
+            0.0161082474,
+            "#FACC00"
+          ],
+          [
+            0.006443299,
+            "#C01C37"
+          ],
+          [
+            0.0451030928,
+            "#FACC00"
+          ],
+          [
+            0.006443299,
+            "#C01C37"
+          ],
+          [
+            0.0161082474,
+            "#FACC00"
+          ],
+          [
+            0.006443299,
+            "#C01C37"
+          ],
+          [
+            0.0386597934,
+            "#FACC00"
+          ],
+          [
+            0.34375,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/173",
+        "file": "Vietnamese Gallantry Cross.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rvncam",
+      "abbreviation": "RVNCAM",
+      "name": "Republic of Vietnam Civil Actions Medal Unit Citation",
+      "precedence": 142,
+      "category": "Foreign",
+      "branch": {
+        "id": "foreign",
+        "label": "Foreign / multinational"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#0E5A44"
+          ],
+          [
+            0.0625,
+            "#0E5A44"
+          ],
+          [
+            0.1875,
+            "#C01C37"
+          ],
+          [
+            0.359375,
+            "#0E5A44"
+          ],
+          [
+            0.015625,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#0E5A44"
+          ],
+          [
+            0.015625,
+            "#C01C37"
+          ],
+          [
+            0.359375,
+            "#0E5A44"
+          ],
+          [
+            0.1875,
+            "#C01C37"
+          ],
+          [
+            0.0625,
+            "#0E5A44"
+          ],
+          [
+            0.03125,
+            "#0E5A44"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/181",
+        "file": "Vietnamese Civil Actions.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "kpuc",
+      "abbreviation": "KPUC",
+      "name": "Republic of Korea Presidential Unit Citation",
+      "precedence": 143,
+      "category": "Foreign",
+      "branch": {
+        "id": "foreign",
+        "label": "Foreign / multinational"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#255C36"
+          ],
+          [
+            0.171875,
+            "#255C36"
+          ],
+          [
+            0.015625,
+            "#FFFFFF"
+          ],
+          [
+            0.015625,
+            "#C01C37"
+          ],
+          [
+            0.015625,
+            "#FFFFFF"
+          ],
+          [
+            0.015625,
+            "#C01C37"
+          ],
+          [
+            0.015625,
+            "#FFFFFF"
+          ],
+          [
+            0.015625,
+            "#255C36"
+          ],
+          [
+            0.78125,
+            "#FFFFFF"
+          ],
+          [
+            0.015625,
+            "#255C36"
+          ],
+          [
+            0.015625,
+            "#FFFFFF"
+          ],
+          [
+            0.015625,
+            "#C01C37"
+          ],
+          [
+            0.015625,
+            "#FFFFFF"
+          ],
+          [
+            0.015625,
+            "#C01C37"
+          ],
+          [
+            0.015625,
+            "#FFFFFF"
+          ],
+          [
+            0.171875,
+            "#255C36"
+          ],
+          [
+            0.03125,
+            "#255C36"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/127",
+        "file": "Republic of Korea Presidential Unit Citation.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "unksm",
+      "abbreviation": "UNKSM",
+      "name": "United Nations Service Medal (Korea)",
+      "precedence": 144,
+      "category": "Foreign",
+      "branch": {
+        "id": "foreign",
+        "label": "Foreign / multinational"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#70A2C8"
+          ],
+          [
+            0.0703125,
+            "#70A2C8"
+          ],
+          [
+            0.078125,
+            "#FFFFFF"
+          ],
+          [
+            0.078125,
+            "#70A2C8"
+          ],
+          [
+            0.078125,
+            "#FFFFFF"
+          ],
+          [
+            0.078125,
+            "#70A2C8"
+          ],
+          [
+            0.078125,
+            "#FFFFFF"
+          ],
+          [
+            0.078125,
+            "#70A2C8"
+          ],
+          [
+            0.078125,
+            "#FFFFFF"
+          ],
+          [
+            0.078125,
+            "#70A2C8"
+          ],
+          [
+            0.078125,
+            "#FFFFFF"
+          ],
+          [
+            0.078125,
+            "#70A2C8"
+          ],
+          [
+            0.078125,
+            "#FFFFFF"
+          ],
+          [
+            0.078125,
+            "#70A2C8"
+          ],
+          [
+            0.078125,
+            "#FFFFFF"
+          ],
+          [
+            0.078125,
+            "#70A2C8"
+          ],
+          [
+            0.078125,
+            "#FFFFFF"
+          ],
+          [
+            0.0703125,
+            "#70A2C8"
+          ],
+          [
+            0.03125,
+            "#70A2C8"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/146",
+        "file": "United Nations Service Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "rvncm",
+      "abbreviation": "RVNCM",
+      "name": "Republic of Vietnam Campaign Medal",
+      "precedence": 145,
+      "category": "Foreign",
+      "branch": {
+        "id": "foreign",
+        "label": "Foreign / multinational"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#42772A"
+          ],
+          [
+            0.03125,
+            "#42772A"
+          ],
+          [
+            0.1875,
+            "#FFFFFF"
+          ],
+          [
+            0.3125,
+            "#42772A"
+          ],
+          [
+            0.25,
+            "#FFFFFF"
+          ],
+          [
+            0.3125,
+            "#42772A"
+          ],
+          [
+            0.1875,
+            "#FFFFFF"
+          ],
+          [
+            0.03125,
+            "#42772A"
+          ],
+          [
+            0.03125,
+            "#42772A"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/158",
+        "file": "Republic of Vietnam Campaign Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "klmsa",
+      "abbreviation": "KLMSA",
+      "name": "Kuwait Liberation Medal (Saudi Arabia)",
+      "precedence": 146,
+      "category": "Foreign",
+      "branch": {
+        "id": "foreign",
+        "label": "Foreign / multinational"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.125,
+            "#C01C37"
+          ],
+          [
+            0.078125,
+            "#121212"
+          ],
+          [
+            0.140625,
+            "#FFFFFF"
+          ],
+          [
+            0.625,
+            "#0A8349"
+          ],
+          [
+            0.140625,
+            "#FFFFFF"
+          ],
+          [
+            0.078125,
+            "#121212"
+          ],
+          [
+            0.125,
+            "#C01C37"
+          ],
+          [
+            0.03125,
+            "#C01C37"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/365",
+        "file": "Kuwait Liberation Medal Saudi Arabia.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "klmk",
+      "abbreviation": "KLMK",
+      "name": "Kuwait Liberation Medal (Kuwait)",
+      "precedence": 147,
+      "category": "Foreign",
+      "branch": {
+        "id": "foreign",
+        "label": "Foreign / multinational"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#C01C37"
+          ],
+          [
+            0.4375,
+            "#C01C37"
+          ],
+          [
+            0.4375,
+            "#FFFFFF"
+          ],
+          [
+            0.4375,
+            "#0A8349"
+          ],
+          [
+            0.03125,
+            "#0A8349"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/466",
+        "file": "Kuwait Liberation Medal Kuwait.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "unm",
+      "abbreviation": "UNM",
+      "name": "United Nations Medal",
+      "precedence": 148,
+      "category": "Foreign",
+      "branch": {
+        "id": "foreign",
+        "label": "Foreign / multinational"
+      },
+      "recipe_status": "pending",
+      "recipe": null,
+      "recipe_note": "United Nations mission medals are mission-specific and do not have one universal ribbon recipe. Identify the mission and verify its ribbon source before creating a recipe. The Korean War United Nations Service Medal is the separate UNKSM entry (#144), with its own confirmed recipe.",
+      "source": null
+    },
+    {
+      "id": "nato",
+      "abbreviation": "NATO",
+      "name": "NATO Medal",
+      "precedence": 149,
+      "category": "Foreign",
+      "branch": {
+        "id": "foreign",
+        "label": "Foreign / multinational"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#212273"
+          ],
+          [
+            0.21875,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#BFBFBF"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.5,
+            "#212273"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.0625,
+            "#BFBFBF"
+          ],
+          [
+            0.0625,
+            "#FFFFFF"
+          ],
+          [
+            0.21875,
+            "#212273"
+          ],
+          [
+            0.03125,
+            "#212273"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/613",
+        "file": "NATO Non Article 5 ISAF Afghanistan Medal.pdf",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "mfo",
+      "abbreviation": "MFO",
+      "name": "Multinational Force and Observers Medal",
+      "precedence": 150,
+      "category": "Foreign",
+      "branch": {
+        "id": "foreign",
+        "label": "Foreign / multinational"
+      },
+      "recipe_status": "available",
+      "recipe": {
+        "kind": "vertical",
+        "stripes": [
+          [
+            0.03125,
+            "#EE5216"
+          ],
+          [
+            0.34375,
+            "#EE5216"
+          ],
+          [
+            0.125,
+            "#345E1E"
+          ],
+          [
+            0.375,
+            "#FFFFFF"
+          ],
+          [
+            0.125,
+            "#345E1E"
+          ],
+          [
+            0.34375,
+            "#EE5216"
+          ],
+          [
+            0.03125,
+            "#EE5216"
+          ]
+        ]
+      },
+      "source": {
+        "document_id": "MIL-DTL-11589/334",
+        "file": "Multinational Force and Observers Medal.pdf",
+        "status": "confirmed"
+      }
+    }
+  ],
+  "source_conflicts": [
+    {
+      "award": "NATSR",
+      "document_id": "MIL-DTL-11589/509",
+      "kept_for": "NRTR",
+      "reason": "duplicate source; catalog precedence keeps the first owner"
+    },
+    {
+      "award": "NEPSR",
+      "document_id": "MIL-DTL-11589/104",
+      "kept_for": "NPMR",
+      "reason": "duplicate source; catalog precedence keeps the first owner"
+    },
+    {
+      "award": "NERMR",
+      "document_id": "MIL-DTL-11589/105",
+      "kept_for": "NRMR",
+      "reason": "duplicate source; catalog precedence keeps the first owner"
+    }
+  ]
+}

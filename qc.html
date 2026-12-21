@@ -371,6 +371,7 @@ dialog::backdrop { background: var(--dialog-backdrop); }
     <select id="document-filter" aria-label="Filter source PDFs">
       <option value="all">All source PDFs</option>
       <option value="phase2">Phase 2 linked sheets</option>
+      <option value="phase3">Phase 3 linked sheets</option>
       <option value="review">Parser needs review</option>
       <option value="unpreviewable">No safe ribbon preview</option>
       <option value="general">General specification</option>
@@ -490,6 +491,9 @@ const PHASE2_DOCUMENT_IDS = new Set([
 const PHASE3_ABBRS = new Set([
   "RVNGC", "RVNCAM", "KPUC", "UNKSM", "RVNCM", "KLMSA", "KLMK", "UNM", "NATO", "MFO"
 ]);
+const PHASE3_DOCUMENT_IDS = new Set([
+  "MIL-DTL-11589/127", "MIL-DTL-11589/146", "MIL-DTL-11589/158", "MIL-DTL-11589/173", "MIL-DTL-11589/181", "MIL-DTL-11589/334", "MIL-DTL-11589/365", "MIL-DTL-11589/466", "MIL-DTL-11589/613"
+]);
 const CGM_SHEET_REVISION = 1;
 const RETIRED_AWARDS = ["CGM (98-01)"];
 // Slash sheets the reviewer assigned after the unpair pass. One sheet, one award.
@@ -511,9 +515,19 @@ const ASSIGNED_SHEETS = [
   ["NPMR", "MIL-DTL-11589/104"],
   ["NEPSR", "MIL-DTL-11589/104"],
   ["NRMR", "MIL-DTL-11589/105"],
-  ["CGRMR", "MIL-DTL-11589/30"]
+  ["CGRMR", "MIL-DTL-11589/30"],
+  // Phase-3 foreign sheets (Supplement1F).
+  ["KPUC", "MIL-DTL-11589/127"],
+  ["UNKSM", "MIL-DTL-11589/146"],
+  ["RVNCM", "MIL-DTL-11589/158"],
+  ["RVNGC", "MIL-DTL-11589/173"],
+  ["RVNCAM", "MIL-DTL-11589/181"],
+  ["MFO", "MIL-DTL-11589/334"],
+  ["KLMSA", "MIL-DTL-11589/365"],
+  ["KLMK", "MIL-DTL-11589/466"],
+  ["NATO", "MIL-DTL-11589/613"],
 ];
-const ASSIGNED_SHEET_REVISION = 7;
+const ASSIGNED_SHEET_REVISION = 9;
 // Slash sheets that may be linked to more than one chart row (same woven ribbon).
 const SHARED_SHEET_OWNERS = new Map([
   ["MIL-DTL-11589/104", new Set(["NEPSR", "NPMR"])],
@@ -1688,6 +1702,7 @@ function documentRow(record) {
   ].join(" ").toLowerCase();
   if (term && !rowText.includes(term)) return "";
   if (state.documentFilter === "phase2" && !PHASE2_DOCUMENT_IDS.has(record.document_id)) return "";
+  if (state.documentFilter === "phase3" && !PHASE3_DOCUMENT_IDS.has(record.document_id)) return "";
   if (state.documentFilter === "review" && record.recipe.parse_status !== "needs_review") return "";
   if (state.documentFilter === "unpreviewable" && (record.document_type === "general_specification" || documentHasSafePreview(record))) return "";
   if (state.documentFilter === "general" && record.document_type !== "general_specification") return "";
@@ -1719,6 +1734,7 @@ function documentRowMatches(record) {
   const rowText = [formatBranches(record.recipe), record.document_id, record.designation, record.revision, record.supersedes, record.official_title, record.source_pdf, record.recipe.issues.join(" "), ...variants.flatMap(section => section.rows.flatMap(row => [row.cable_number, row.color_name, row.source_text]))].join(" ").toLowerCase();
   if (term && !rowText.includes(term)) return false;
   if (state.documentFilter === "phase2" && !PHASE2_DOCUMENT_IDS.has(record.document_id)) return false;
+  if (state.documentFilter === "phase3" && !PHASE3_DOCUMENT_IDS.has(record.document_id)) return false;
   if (state.documentFilter === "review" && record.recipe.parse_status !== "needs_review") return false;
   if (state.documentFilter === "unpreviewable" && (record.document_type === "general_specification" || documentHasSafePreview(record))) return false;
   if (state.documentFilter === "general" && record.document_type !== "general_specification") return false;
@@ -2318,15 +2334,15 @@ function bindEvents() {
   });
   document.getElementById("award-filter").addEventListener("change", event => {
     state.awardFilter = event.target.value;
-    if (state.awardFilter === "phase2") {
-      state.documentFilter = "phase2";
+    if (state.awardFilter === "phase2" || state.awardFilter === "phase3") {
+      state.documentFilter = state.awardFilter;
       const docSel = document.getElementById("document-filter");
-      if (docSel) docSel.value = "phase2";
+      if (docSel) docSel.value = state.awardFilter;
       renderDocuments();
       const url = new URL(location.href);
-      url.searchParams.set("filter", "phase2");
+      url.searchParams.set("filter", state.awardFilter);
       history.replaceState(null, "", url);
-    } else if (new URL(location.href).searchParams.get("filter") === "phase2") {
+    } else if (["phase2", "phase3"].includes(new URL(location.href).searchParams.get("filter"))) {
       const url = new URL(location.href);
       url.searchParams.delete("filter");
       history.replaceState(null, "", url);
@@ -2583,8 +2599,11 @@ function applyFilterQuery() {
     if (docSel) docSel.value = "phase2";
   } else if (filter === "phase3" || filter === "foreign") {
     state.awardFilter = "phase3";
+    state.documentFilter = "phase3";
     const awardSel = document.getElementById("award-filter");
+    const docSel = document.getElementById("document-filter");
     if (awardSel) awardSel.value = "phase3";
+    if (docSel) docSel.value = "phase3";
   }
 }
 

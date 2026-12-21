@@ -653,6 +653,17 @@
       "sha256": "3f836bb5cc119cfb7236791c221c1ef43ee95650f4dd52f23fbadc4b9fb2c7f2"
     },
     {
+      "document_id": "MIL-DTL-11589/127",
+      "document_type": "award_specification",
+      "slash_sheet_number": "127",
+      "designation": "MIL-DTL-11589/127K",
+      "revision": "K",
+      "supersedes": "MIL-DTL-11589/127J",
+      "source_pdf": "Republic of Korea Presidential Unit Citation.pdf",
+      "official_title": "RIBBON, REPUBLIC OF KOREA PRESIDENTIAL UNIT CITATION",
+      "sha256": "f3d5941daea5b211781c6f6bb395ca4faaabc319324aa943d9243dcbbfd71114"
+    },
+    {
       "document_id": "MIL-DTL-11589/133",
       "document_type": "award_specification",
       "slash_sheet_number": "133",
@@ -719,6 +730,17 @@
       "sha256": "706603c57b83c4d7c5cedb46e1fb0e9d484a7c6dbfa8376b97fb52b6b6c8990b"
     },
     {
+      "document_id": "MIL-DTL-11589/146",
+      "document_type": "award_specification",
+      "slash_sheet_number": "146",
+      "designation": "MIL-DTL-11589/146G",
+      "revision": "G",
+      "supersedes": "MIL-DTL-11589/146F",
+      "source_pdf": "United Nations Service Medal.pdf",
+      "official_title": "RIBBON, UNITED NATIONS SERVICE MEDAL",
+      "sha256": "479d7b68b036f5bcb3ab9fcecc1710a5267636019d17180f464ca8465158ff48"
+    },
+    {
       "document_id": "MIL-DTL-11589/149",
       "document_type": "award_specification",
       "slash_sheet_number": "149",
@@ -752,6 +774,17 @@
       "sha256": "d6acc4301e1ec678ee57312ebdbde5181d8126c844ffea9c44800fe86c7d724e"
     },
     {
+      "document_id": "MIL-DTL-11589/158",
+      "document_type": "award_specification",
+      "slash_sheet_number": "158",
+      "designation": "MIL-DTL-11589/158G",
+      "revision": "G",
+      "supersedes": "MIL-DTL-11589/158F",
+      "source_pdf": "Republic of Vietnam Campaign Medal.pdf",
+      "official_title": "RIBBON, REPUBLIC OF VIETNAM CAMPAIGN MEDAL",
+      "sha256": "72ba155866764d16e05b640357351700dd764a62eb81b38ab6ce9afffc898ad8"
+    },
+    {
       "document_id": "MIL-DTL-11589/167",
       "document_type": "award_specification",
       "slash_sheet_number": "167",
@@ -783,6 +816,28 @@
       "source_pdf": "Meritorio Service Medal.pdf",
       "official_title": "RIBBON, MERITORIOUS SERVICE MEDAL",
       "sha256": "5dc013fac355c30f2d79992340ba9f4c620fbba58fa998c5970ecb1949a816ba"
+    },
+    {
+      "document_id": "MIL-DTL-11589/173",
+      "document_type": "award_specification",
+      "slash_sheet_number": "173",
+      "designation": "MIL-DTL-11589/173F",
+      "revision": "F",
+      "supersedes": "MIL-DTL-11589/173E",
+      "source_pdf": "Vietnamese Gallantry Cross.pdf",
+      "official_title": "RIBBON, VIETNAMESE GALLANTRY CROSS",
+      "sha256": "acfe7ef440c476a7a966b3809d72784c37ef799c26eeaa41c2a27206081e74a1"
+    },
+    {
+      "document_id": "MIL-DTL-11589/181",
+      "document_type": "award_specification",
+      "slash_sheet_number": "181",
+      "designation": "MIL-DTL-11589/181H",
+      "revision": "H",
+      "supersedes": "MIL-DTL-11589/181G",
+      "source_pdf": "Vietnamese Civil Actions.pdf",
+      "official_title": "RIBBON, VIETNAMESE CIVIL ACTIONS",
+      "sha256": "2c0328b3544a72f72d42c4a69421db52ee4ad6686c3fdb4c2871519739b1aaef"
     },
     {
       "document_id": "MIL-DTL-11589/182",
@@ -1148,6 +1203,17 @@
       "sha256": "2ad8c401a37e4a174fdc899956a7953ee025569fc027fb7e0b789ee6424eac79"
     },
     {
+      "document_id": "MIL-DTL-11589/334",
+      "document_type": "award_specification",
+      "slash_sheet_number": "334",
+      "designation": "MIL-DTL-11589/334E",
+      "revision": "E",
+      "supersedes": "MIL-DTL-11589/334D",
+      "source_pdf": "Multinational Force and Observers Medal.pdf",
+      "official_title": "RIBBON, MULTINATIONAL FORCE AND OBSERVERS MEDAL",
+      "sha256": "e5d8617d953139673f26b392a2038cdc57d9d958f4a312af9cbe3fc068d947e2"
+    },
+    {
       "document_id": "MIL-DTL-11589/343",
       "document_type": "award_specification",
       "slash_sheet_number": "343",
@@ -1192,6 +1258,17 @@
       "sha256": "554bd84af11800d16f405bfaf9e0306302b8984403ae02695d1f39775e6a47e0"
     },
     {
+      "document_id": "MIL-DTL-11589/365",
+      "document_type": "award_specification",
+      "slash_sheet_number": "365",
+      "designation": "MIL-DTL-11589/365E",
+      "revision": "E",
+      "supersedes": "MIL-DTL-11589/365D",
+      "source_pdf": "Kuwait Liberation Medal Saudi Arabia.pdf",
+      "official_title": "RIBBON, KUWAIT LIBERATION MEDAL, KINGDOM OF SAUDI ARABIA",
+      "sha256": "eee4779e5677e4327d3201ab2663560603e845c8f63e974fe0d23b941c9369c4"
+    },
+    {
       "document_id": "MIL-DTL-11589/374",
       "document_type": "award_specification",
       "slash_sheet_number": "374",
@@ -1225,6 +1302,17 @@
       "sha256": "5c3d4062e093447e32d757369da1a5a10b6507ecaf12fb1a627cd720dabbc82c"
     },
     {
+      "document_id": "MIL-DTL-11589/466",
+      "document_type": "award_specification",
+      "slash_sheet_number": "466",
+      "designation": "MIL-DTL-11589/466C",
+      "revision": "C",
+      "supersedes": "MIL-DTL-11589/466B",
+      "source_pdf": "Kuwait Liberation Medal Kuwait.pdf",
+      "official_title": "RIBBON, KUWAIT LIBERATION MEDAL, GOVERNMENT OF KUWAIT",
+      "sha256": "b8e56a8fe36208a5772f05a198886f3737e9f23fc919a2503dd32b74d4d90d94"
+    },
+    {
       "document_id": "MIL-DTL-11589/467",
       "document_type": "award_specification",
       "slash_sheet_number": "467",
@@ -1245,6 +1333,17 @@
       "source_pdf": "Coast Guard Recruiting Service.pdf",
       "official_title": "RIBBON, RECRUITING SERVICE, U.S. COAST GUARD",
       "sha256": "1490d5f40c7262d057cb227af556383ac595d5033821571701ad6349c7bc9ee0"
+    },
+    {
+      "document_id": "MIL-DTL-11589/478",
+      "document_type": "award_specification",
+      "slash_sheet_number": "478",
+      "designation": "MIL-DTL-11589/478C",
+      "revision": "C",
+      "supersedes": "MIL-DTL-11589/478B",
+      "source_pdf": "NATO Medal.pdf",
+      "official_title": "RIBBON, NORTH ATLANTIC TREATY ORGANIZATION (NATO) MEDAL",
+      "sha256": "fb9c5c8ca91e9a5d020bf8c0db4a8173cc74da099557e44f67b48f4789f89c2b"
     },
     {
       "document_id": "MIL-DTL-11589/498",
@@ -1421,6 +1520,17 @@
       "source_pdf": "Coast Guard Presidential Unit Citation.pdf",
       "official_title": "RIBBON, PRESIDENTIAL UNIT CITATION, U.S. COAST GUARD",
       "sha256": "a056d168e50fad87b7ad960485bf3e9b2964213e0b7685fe1fc15aa2623af29f"
+    },
+    {
+      "document_id": "MIL-DTL-11589/613",
+      "document_type": "award_specification",
+      "slash_sheet_number": "613",
+      "designation": "MIL-DTL-11589/613C",
+      "revision": "C",
+      "supersedes": "MIL-DTL-11589/613B",
+      "source_pdf": "NATO Non Article 5 ISAF Afghanistan Medal.pdf",
+      "official_title": "RIBBON, NORTH ATLANTIC TREATY ORGANIZATION (NATO)",
+      "sha256": "1199ee5727945924ce3a2088d54a6fb482cc9bb254dcd6c0ae826ec0ccbe8856"
     },
     {
       "document_id": "MIL-DTL-11589/617",

@@ -1,12 +1,11 @@
 # Awards
 
-Pipeline that turns MIL-DTL-11589 slash sheets, Wikimedia SVGs, and the Haskins 2024 Illustrated Guide into a coherent, recipe-driven ribbon set for a U.S. military ribbon rack builder. The builder will later fold into the memorial / Shadowbox repo.
+Shared, recipe-driven military ribbon catalog for the awards chart and memorial / Shadowbox application. This repository maintains award identity, precedence, ribbon recipes, and source references; the memorial app can consume the same data without copying ribbon definitions into its UI.
 
-Scope: ~125 awards a veteran up to roughly 100 years of age might have. Initially ribbons only; suspension ribbons and medal shapes come later.
+The chart contains 150 award entries in fixed catalog order and renders ribbons only. Optional artwork beyond ribbons is created for a memorial only when needed.
 
 The current QC preview includes regular and miniature ribbon bars only.
-Neck ribbons, medal suspension drapes, and medal-blank geometry are outside
-this stage.
+Neck-worn awards and suspension-drape artwork are outside this stage.
 
 Ribbon-bar review was accepted on 2026-12-20.
 
@@ -31,8 +30,7 @@ Generated ribbons use a fixed canvas:
   or other devices.
 
 The outline and fabric mask can be external or baked so print and screen output
-can differ. This is the ribbon-bar template; medal-blank geometry is separate
-future work.
+can differ. This is the ribbon-bar template.
 
 ## Sequential Pipeline
 
@@ -49,15 +47,26 @@ Follow the numbered folders in order; each folder has its own instructions.
 8. **08-cookbook** — Final locked recipes used for generation.
 9. **09-palette** — Cable-to-hex candidates, with unresolved values flagged.
 10. **10-final-ribbons** — Generated ribbon SVGs and the QC page.
-11. **11-awards-data** — Fixed precedence, names, abbreviations, branches, and
-    document numbers.
+11. **11-awards-data** — Shared ribbon catalog, award identity, precedence,
+    branches, and document numbers.
 12. **12-ribbon-rack-builder** — UI consuming the final ribbons and award data.
 
 ## QC Gate
 
-The root `index.html` is the reviewed 123-award precedence chart (GitHub Pages
-landing page). The source-driven QC page lives at `qc.html` and shows generated
-ribbon previews, source-document evidence, and visual references.
+The root `index.html` renders the shared 150-entry ribbon catalog (GitHub Pages
+landing page) in fixed order with no award filters. The source-driven QC page
+lives at `qc.html` and shows generated ribbon previews, source-document
+evidence, and visual references.
+
+`11-awards-data/ribbon-catalog.json` is the integration contract for both the
+chart and memorial app. Each record has a stable ID and abbreviation, official
+name, precedence, category, branch, recipe status, optional ribbon recipe, and
+source reference. Source references are unique per record; conflicting source
+assignments are recorded in `source_conflicts` and left unlinked pending review.
+The memorial should store recipient-specific award choices as references to
+catalog IDs instead of duplicating recipe data. There are 149 recipes currently
+available; `UNM` remains explicitly pending an authoritative ribbon source and
+is shown as a placeholder rather than guessed.
 
 The QC page now includes a metadata-only Haskins page index. Slash sheet `/1`
 is the Air and Space Commendation Medal. The general-specification supplement
@@ -68,21 +77,25 @@ also means an unconfirmed Haskins page candidate. Load your copy of the August
 this repository. These references are not verified until the source mapping
 and visual comparison are checked.
 
-Wikimedia filenames are mapped for all 120 precedence rows. The 1998–2001
-Coast Guard Medal row was removed. The current Coast Guard Medal remains `CGM`.
-The combined Air Force Overseas row was removed; the short-tour and long-tour
-files stay on `AFOSR-ST` and `AFOSR`. `DSSM` uses the Defense Superior Service Medal ribbon;
+The QC page's Wikimedia filename map covers 120 precedence rows; this is not
+coverage for the full 150-entry catalog. The 1998–2001 Coast Guard Medal row
+was removed. The current Coast Guard Medal remains `CGM`. The combined Air
+Force Overseas row was removed; the short-tour and long-tour files stay on
+`AFOSR-ST` and `AFOSR`. `DSSM` uses the Defense Superior Service Medal ribbon;
 the distinguished-service file belongs to `DDSM`. Stale keys `CAB` and `CGE`
 were removed because they do not match a current award.
 External previews may not load. Do not approve geometry or color without a
 usable comparison. Generated previews use provisional colors and normalized
 stripe widths, not print dimensions.
 
-The locked QC minimum is 120+ awards, stable precedence numbers, long name,
-abbreviation, branch, slash-sheet number, generated recipe preview, a visual
-reference, and Geometry/Color GOOD/BAD ratings. Filtering must not change the
-precedence number. A Haskins page candidate is not visual evidence until the
-correct guide file is loaded and its source-to-award mapping is confirmed.
+The QC page remains a separate, filtered audit tool. Its locked minimum is
+120+ awards with stable precedence numbers, long name, abbreviation, branch,
+slash-sheet number, generated recipe preview, a visual reference, and
+Geometry/Color GOOD/BAD ratings. This audit threshold is not the chart size:
+the root chart always lists all 150 catalog entries. Filtering in the QC page
+must not change an award's precedence number. A Haskins page candidate is not
+visual evidence until the correct guide file is loaded and its source-to-award
+mapping is confirmed.
 
 The QC page reviews the document-keyed source registry and extracted PDF recipe
 drafts. Serve the repository over HTTP to load local JSON files:
@@ -141,20 +154,19 @@ The generated `10-final-ribbons/haskins-local-crops/` directory is git-ignored;
 do not commit or redistribute its images. The crops show regular/full-size
 ribbon bars only, not neck ribbons or suspension drapes.
 
-## Supplemental Awards and Future Medal Drapes
+## Supplemental Awards and Memorial Integration
 
 `supplemental-awards/candidate-registry.json` records user-suggested foreign
 and multinational awards for deceased-veteran reconstruction. It is an
 unverified research queue, not evidence that a veteran received an award or
-that an award was authorized for wear. Keep it separate from the fixed U.S.
-MIL-DTL-11589 precedence until names, variants, visual references, and
-applicable authorization are verified.
+that an award was authorized for wear. Phase 3 adds ten such rows to the
+catalog; their placement and source status remain explicitly unverified.
 
-The registry also records medal shapes outside the six supplied blank
-templates. Those templates are expected to cover about 95% of cases; preserve
-the listed cross/quatrefoil, star, heart/shield, and neck-ribbon exceptions.
-A future drape builder should treat medal-blank geometry as separate from the
-ribbon recipe and must not exclude an award because its name contains "medal".
+The memorial app should use `ribbon-catalog.json` as the shared source of
+global ribbon data. Recipient-specific selection, display arrangement, and
+optional custom artwork remain memorial-owned data. Create non-ribbon artwork
+only when a memorial needs it; do not make it a prerequisite for showing a
+ribbon.
 
 ## Sources
 
@@ -173,5 +185,5 @@ CoPilot, Grok, and Gemini assisted with the pipeline, the recipe extraction, the
 - Ribbon-bar review accepted 2026-12-20.
 - Visually verify Haskins page candidates against the source-to-award mappings.
 - Validate the supplemental foreign-award candidates.
-- Build medal suspension drapes from verified ribbon recipes and medal blanks. Keep the six blank shapes separate from the recipes. Leave crosses, stars, the Purple Heart, and the Medal of Honor neck suspension as explicit exceptions.
-- Fold the finished ribbon set and builder into the memorial / Shadowbox repo.
+- Integrate the shared catalog into the memorial app by stable award ID.
+- Review the pending `UNM` ribbon against an authoritative source.

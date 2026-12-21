@@ -1,10 +1,10 @@
 # 12-ribbon-rack-builder
 
-The web UI. Consumes the final ribbons and awards data. Do not generate ribbons here.
+The memorial-facing web UI consumes `../11-awards-data/ribbon-catalog.json`.
+Store recipient-specific award choices as stable catalog IDs; keep global
+names, branches, precedence, and recipes in the shared catalog rather than
+copying them into the memorial UI.
 
-Future work may add verified foreign-award candidates and medal suspension
-drapes. Keep the candidate registry separate from production award data until
-its sources and applicable authorization are checked. Build drapes from two
-independent inputs: a verified ribbon recipe and a suitable medal-blank shape.
-The six supplied blanks cover common cases, not every medal silhouette; use
-explicit exceptions rather than broad string filters or forced shape matches.
+Keep recipient-specific display order and optional artwork in the memorial
+project. Add non-ribbon art only when selected for a real memorial; a missing
+optional asset must never block the shared ribbon from rendering.

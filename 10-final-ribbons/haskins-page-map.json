@@ -419,6 +419,13 @@
       "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
       "review_status": "page_link_candidate"
     },
+    "MIL-DTL-11589/127": {
+      "page": 10,
+      "guide_title": "REPUBLIC OF KOREA PRESIDENTIAL UNIT CITATION",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
     "MIL-DTL-11589/133": {
       "page": 10,
       "guide_title": "ACHIEVEMENT MEDAL, U. S. NAVY AND U. S. MARINE CORPS",
@@ -461,6 +468,13 @@
       "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
       "review_status": "page_link_candidate"
     },
+    "MIL-DTL-11589/146": {
+      "page": 11,
+      "guide_title": "UNITED NATIONS SERVICE MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
     "MIL-DTL-11589/149": {
       "page": 11,
       "guide_title": "WORLD WAR II VICTORY MEDAL",
@@ -482,6 +496,13 @@
       "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
       "review_status": "page_link_candidate"
     },
+    "MIL-DTL-11589/158": {
+      "page": 11,
+      "guide_title": "REPUBLIC OF VIETNAM CAMPAIGN MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
     "MIL-DTL-11589/167": {
       "page": 12,
       "guide_title": "MERITORIOUS UNIT COMMENDATION, U. S. NAVY",
@@ -499,6 +520,20 @@
     "MIL-DTL-11589/172": {
       "page": 12,
       "guide_title": "MERITORIOUS SERVICE MEDAL",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/173": {
+      "page": 12,
+      "guide_title": "VIETNAMESE GALLANTRY CROSS",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/181": {
+      "page": 13,
+      "guide_title": "VIETNAMESE CIVIL ACTIONS",
       "title_similarity": 1.0,
       "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
       "review_status": "page_link_candidate"
@@ -734,6 +769,13 @@
       "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
       "review_status": "page_link_candidate"
     },
+    "MIL-DTL-11589/334": {
+      "page": 21,
+      "guide_title": "MULTINATIONAL FORCE & OBSERVERS MEDAL",
+      "title_similarity": 0.946,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
     "MIL-DTL-11589/343": {
       "page": 22,
       "guide_title": "NAVY RECRUITING SERVICE, U. S. NAVY",
@@ -762,6 +804,13 @@
       "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
       "review_status": "page_link_candidate"
     },
+    "MIL-DTL-11589/365": {
+      "page": 23,
+      "guide_title": "KUWAIT LIBERATION MEDAL, KINGDOM OF SAUDI ARABIA",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
     "MIL-DTL-11589/374": {
       "page": 24,
       "guide_title": "MILITARY OUTSTANDING VOLUNTEER SERVICE MEDAL, DEPARTMENT OF DEFENSE",
@@ -783,6 +832,13 @@
       "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
       "review_status": "page_link_candidate"
     },
+    "MIL-DTL-11589/466": {
+      "page": 29,
+      "guide_title": "KUWAIT LIBERATION MEDAL, GOVERNMENT OF KUWAIT",
+      "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
     "MIL-DTL-11589/467": {
       "page": 29,
       "guide_title": "ARMED FORCES SERVICE MEDAL",
@@ -794,6 +850,13 @@
       "page": 29,
       "guide_title": "RECRUITING SERVICE, U. S. COAST GUARD",
       "title_similarity": 1.0,
+      "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
+      "review_status": "page_link_candidate"
+    },
+    "MIL-DTL-11589/478": {
+      "page": 29,
+      "guide_title": "NORTH ATLANTIC TREATY ORGANIZATION (NATO) MEDAL (CHANGED TO REFLEX BLUE 27 JANUARY 1999 SEE MIL-DTL-11589/478A)",
+      "title_similarity": 0.592,
       "mapping_basis": "matching printed MIL-DTL-11589 slash-sheet number",
       "review_status": "page_link_candidate"
     },

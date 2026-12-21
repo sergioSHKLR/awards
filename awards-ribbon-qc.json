@@ -1,8 +1,8 @@
 {
   "schema_version": 4,
-  "exported_at": "2026-12-21T03:48:54.995Z",
+  "exported_at": "2026-12-21T12:13:25.724Z",
   "qcSeedVersion": 2,
-  "source_registry_records": 140,
+  "source_registry_records": 150,
   "canonical_awards": 150,
   "audit": {
     "award:DSM": {
@@ -725,7 +725,7 @@
     "award:CGC": {
       "source": "GOOD",
       "geometry": "GOOD",
-      "colors": "BAD",
+      "colors": "GOOD",
       "devices": "N/A"
     },
     "award:APUC": {
@@ -749,13 +749,13 @@
     "award:CRM": {
       "source": "GOOD",
       "geometry": "GOOD",
-      "colors": "BAD",
+      "colors": "GOOD",
       "devices": "N/A"
     },
     "award:AFBMTHG": {
       "source": "GOOD",
       "geometry": "GOOD",
-      "colors": "BAD",
+      "colors": "GOOD",
       "devices": "N/A"
     },
     "award:NBMTHG": {
@@ -767,7 +767,7 @@
     "award:CGBTHG": {
       "source": "GOOD",
       "geometry": "GOOD",
-      "colors": "BAD",
+      "colors": "GOOD",
       "devices": "N/A"
     },
     "award:SSDR": {
@@ -779,13 +779,13 @@
     "award:CGOSR": {
       "source": "GOOD",
       "geometry": "GOOD",
-      "colors": "BAD",
+      "colors": "GOOD",
       "devices": "N/A"
     },
     "award:ARR": {
       "source": "GOOD",
       "geometry": "GOOD",
-      "colors": "BAD",
+      "colors": "GOOD",
       "devices": "N/A"
     },
     "award:CGRMR": {
@@ -802,7 +802,7 @@
     },
     "award:IRCM": {
       "geometry": "GOOD",
-      "colors": "BAD",
+      "colors": "GOOD",
       "devices": "N/A",
       "source": "GOOD"
     },
@@ -823,6 +823,59 @@
       "geometry": "GOOD",
       "colors": "GOOD",
       "devices": "N/A"
+    },
+    "award:RVNGC": {
+      "source": "GOOD",
+      "geometry": "BAD",
+      "colors": "BAD",
+      "devices": "GOOD"
+    },
+    "award:RVNCAM": {
+      "source": "GOOD",
+      "devices": "GOOD",
+      "colors": "GOOD",
+      "geometry": "GOOD"
+    },
+    "award:KPUC": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "GOOD"
+    },
+    "award:UNKSM": {
+      "source": "GOOD",
+      "devices": "N/A",
+      "geometry": "GOOD",
+      "colors": "GOOD"
+    },
+    "award:RVNCM": {
+      "source": "GOOD",
+      "devices": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD"
+    },
+    "award:KLMSA": {
+      "source": "GOOD",
+      "devices": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD"
+    },
+    "award:NATO": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "BAD",
+      "devices": "N/A"
+    },
+    "award:MFO": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:KLMK": {
+      "source": "GOOD",
+      "geometry": "BAD",
+      "colors": "GOOD"
     }
   },
   "patterns": {},
@@ -1509,11 +1562,56 @@
       "framed": false
     },
     "NRMR": {
-      "symmetry": "",
+      "symmetry": "symmetric",
       "orientation": "vertical",
       "framed": false
     },
-    "NATSR": {
+    "MFO": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NATO": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "UNM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "KLMK": {
+      "symmetry": "",
+      "orientation": "other",
+      "framed": false
+    },
+    "KLMSA": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "KPUC": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": true
+    },
+    "RVNCAM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": true
+    },
+    "RVNGC": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": true
+    },
+    "UNKSM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "RVNCM": {
       "symmetry": "symmetric",
       "orientation": "vertical",
       "framed": false
@@ -1657,7 +1755,16 @@
     "CGASM": "MIL-DTL-11589/232",
     "CGSOSR": "MIL-DTL-11589/330",
     "CGRDR": "MIL-DTL-11589/300",
-    "CGRSR": "MIL-DTL-11589/474"
+    "CGRSR": "MIL-DTL-11589/474",
+    "RVNGC": "MIL-DTL-11589/173",
+    "RVNCAM": "MIL-DTL-11589/181",
+    "KPUC": "MIL-DTL-11589/127",
+    "UNKSM": "MIL-DTL-11589/146",
+    "RVNCM": "MIL-DTL-11589/158",
+    "KLMSA": "MIL-DTL-11589/365",
+    "KLMK": "MIL-DTL-11589/466",
+    "NATO": "MIL-DTL-11589/613",
+    "MFO": "MIL-DTL-11589/334"
   },
   "ribbonGroups": [
     {
@@ -1866,6 +1973,5 @@
         "MFO"
       ]
     }
-  ],
-  "classification_count": 150
+  ]
 }
