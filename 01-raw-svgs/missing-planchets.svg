@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 1320" width="980" height="1320">
+  <title>Missing planchets</title>
+  <desc>Silhouettes the six blanks in medal templates.svg do not cover. The small drawings are labels, not blanks to paste into the template.</desc>
+  <rect width="980" height="1320" fill="#f7f4ee"/>
+  <text x="36" y="44" font-family="Georgia, 'Times New Roman', serif" font-size="28" fill="#1c1915">Missing planchets</text>
+  <text x="36" y="68" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#4a453d">Checked against medal templates.svg. The drawings are labels. They are not blanks.</text>
+
+  <text x="36" y="104" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#1c1915">Already in the template</text>
+  <text x="36" y="126" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#4a453d">round</text>
+  <text x="100" y="126" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#4a453d">chamfered square — Navy and Marine Corps Achievement Medal</text>
+  <text x="36" y="146" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#4a453d">twelve-point star — Joint Service Achievement Medal</text>
+  <text x="430" y="146" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#4a453d">two circles — Navy Expert Pistol and Expert Rifle</text>
+  <text x="36" y="166" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#4a453d">octagon — Soldier’s Medal, Navy and Marine Corps Medal, Coast Guard Medal, Army Achievement Medal</text>
+  <text x="36" y="186" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#4a453d">hexagon — Air Force, Army, Navy and Marine Corps, and Coast Guard Commendation Medals</text>
+
+  <line x1="36" y1="208" x2="944" y2="208" stroke="#1c1915" stroke-width="1"/>
+
+  <!-- cross -->
+  <g transform="translate(72,268)" fill="none" stroke="#1c1915" stroke-width="2" stroke-linejoin="miter">
+    <path d="M-7,-40 L7,-40 L16,-16 L40,-7 L40,7 L16,16 L7,40 L-7,40 L-16,16 L-40,7 L-40,-7 L-16,-16 Z"/>
+  </g>
+  <text x="116" y="248" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#1c1915">Cross pattée</text>
+  <text x="116" y="270" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#1c1915">Air Force Cross, Navy Cross, Distinguished Service Cross, Distinguished Flying Cross</text>
+  <text x="116" y="290" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#4a453d">DFC is a bronze cross pattée, 1 11/16 in wide (DoDM 1348.33 Volume 3). Widths differ.</text>
+  <text x="116" y="308" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#4a453d">The Navy Cross is a cross pattée. It is not a quatrefoil.</text>
+  <text x="116" y="328" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#8a3b2a">Chart: AFC, NC, and DSC have no planchet. DFC is drawn on the round blank.</text>
+  <line x1="36" y1="348" x2="944" y2="348" stroke="#e4ddd2" stroke-width="1"/>
+
+  <!-- five point -->
+  <g transform="translate(72,408)" fill="none" stroke="#1c1915" stroke-width="2" stroke-linejoin="round">
+    <path d="M0,-42 L12,-14 L42,-14 L18,4 L28,34 L0,16 L-28,34 L-18,4 L-42,-14 L-12,-14 Z"/>
+  </g>
+  <text x="116" y="392" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#1c1915">Five-point star</text>
+  <text x="116" y="414" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#1c1915">Silver Star, gold, 1 1/2 in. Bronze Star Medal, bronze, 1 1/2 in (DoDM 1348.33 Volume 3).</text>
+  <text x="116" y="434" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#4a453d">The twelve-point star in the template is the Joint Service Achievement Medal.</text>
+  <text x="116" y="454" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#8a3b2a">Chart: both are drawn on the round blank.</text>
+  <line x1="36" y1="474" x2="944" y2="474" stroke="#e4ddd2" stroke-width="1"/>
+
+  <!-- heart -->
+  <g transform="translate(72,528)" fill="none" stroke="#1c1915" stroke-width="2" stroke-linejoin="round">
+    <path d="M0,32 C-6,18 -36,6 -36,-14 C-36,-30 -22,-38 -12,-32 C-6,-28 0,-20 0,-20 C0,-20 6,-28 12,-32 C22,-38 36,-30 36,-14 C36,6 6,18 0,32 Z"/>
+  </g>
+  <text x="116" y="516" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#1c1915">Heart</text>
+  <text x="116" y="538" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#1c1915">Purple Heart. Heart in a gold border, 1 3/8 in wide (DoDM 1348.33 Volume 3).</text>
+  <text x="116" y="558" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#4a453d">The Washington shield is enamel inside the heart. The outline is the heart.</text>
+  <text x="116" y="578" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#8a3b2a">Chart: drawn on the round blank.</text>
+  <line x1="36" y1="596" x2="944" y2="596" stroke="#e4ddd2" stroke-width="1"/>
+
+  <!-- compass -->
+  <g transform="translate(72,656)" fill="none" stroke="#1c1915" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M0,-40 L5,-7 L40,0 L5,7 L0,40 L-5,7 L-40,0 L-5,-7 Z"/>
+    <path d="M0,-24 L18,-18 L24,0 L18,18 L0,24 L-18,18 L-24,0 L-18,-18 Z"/>
+  </g>
+  <text x="116" y="640" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#1c1915">Compass rose</text>
+  <text x="116" y="662" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#1c1915">Air Medal. Bronze compass rose, 1 11/16 in (DoDM 1348.33 Volume 3).</text>
+  <text x="116" y="682" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#1c1915">Aerial Achievement Medal. Same family. Confirm both before sharing one blank.</text>
+  <text x="116" y="702" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#8a3b2a">Chart: both are drawn on the round blank.</text>
+  <line x1="36" y1="720" x2="944" y2="720" stroke="#e4ddd2" stroke-width="1"/>
+
+  <!-- LOM -->
+  <g transform="translate(72,780)" fill="none" stroke="#1c1915" stroke-width="2">
+    <circle cx="0" cy="-30" r="5"/>
+    <circle cx="28" cy="-8" r="5"/>
+    <circle cx="18" cy="26" r="5"/>
+    <circle cx="-18" cy="26" r="5"/>
+    <circle cx="-28" cy="-8" r="5"/>
+    <path d="M0,-24 L7,-5 L22,-3 L10,8 L12,20 L0,14 L-12,20 L-10,8 L-22,-3 L-7,-5 Z" stroke-linejoin="round"/>
+  </g>
+  <text x="116" y="764" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#1c1915">Legion of Merit star</text>
+  <text x="116" y="786" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#1c1915">Five white-enamel rays, a gold ball on each point, gold rays between the arms.</text>
+  <text x="116" y="806" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#4a453d">Not the Silver Star blank. The balls and the rays between the arms change the outline.</text>
+  <text x="116" y="826" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#8a3b2a">Chart: drawn on the round blank.</text>
+  <line x1="36" y1="844" x2="944" y2="844" stroke="#e4ddd2" stroke-width="1"/>
+
+  <!-- sunburst -->
+  <g transform="translate(72,904)" fill="none" stroke="#1c1915" stroke-width="1.5">
+    <circle cx="0" cy="0" r="14"/>
+    <path d="M0,-38 V-18 M0,18 V38 M38,0 H18 M-38,0 H-18 M27,-27 L14,-14 M-27,27 L-14,14 M27,27 L14,14 M-27,-27 L-14,-14"/>
+  </g>
+  <text x="116" y="888" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#1c1915">Sunburst</text>
+  <text x="116" y="910" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#1c1915">Air Force Distinguished Service Medal. Gold sunburst of 13 rays.</text>
+  <text x="116" y="930" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#4a453d">Defense Distinguished Service Medal is a circle with a pentagon drawn inside. The round blank fits that one.</text>
+  <text x="116" y="950" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#8a3b2a">Chart: the Air Force medal is drawn on the round blank.</text>
+  <line x1="36" y1="968" x2="944" y2="968" stroke="#e4ddd2" stroke-width="1"/>
+
+  <!-- MOH -->
+  <g transform="translate(72,1028)" fill="none" stroke="#1c1915" stroke-width="1.6">
+    <circle cx="0" cy="0" r="30"/>
+    <path d="M0,-18 L6,-5 L18,-5 L8,3 L12,16 L0,9 L-12,16 L-8,3 L-18,-5 L-6,-5 Z" stroke-linejoin="round"/>
+  </g>
+  <text x="116" y="1012" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#1c1915">Medal of Honor, its own planchet</text>
+  <text x="116" y="1034" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#1c1915">Five-point star inside a wreath. Neck ribbon. Army, Navy, and Air Force planchets differ.</text>
+  <text x="116" y="1054" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#4a453d">Do not borrow the Silver Star blank. The Air Force star is described one point down. The photo decides the point.</text>
+  <text x="116" y="1074" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#1c1915">Chart: ribbon only. No drape and no planchet.</text>
+  <line x1="36" y1="1092" x2="944" y2="1092" stroke="#1c1915" stroke-width="1"/>
+
+  <text x="36" y="1124" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#1c1915">Not a missing outline</text>
+  <text x="36" y="1148" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#1c1915">Gold and Silver Lifesaving Medals are round, 1 7/16 in across (33 CFR 13.01-25 and 13.01-30).</text>
+  <text x="36" y="1168" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#4a453d">The eagle is the suspension. The round blank fits the pendant.</text>
+  <text x="36" y="1192" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#1c1915">Joint Service Commendation Medal is a gold hexagon. Green enamel sits in the center, not on cross arms.</text>
+  <text x="36" y="1212" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#4a453d">The hexagon blank is already in the template.</text>
+  <text x="36" y="1236" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#1c1915">Campaign medals, good-conduct medals, and the Prisoner of War Medal are circles.</text>
+  <text x="36" y="1260" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#4a453d">Air Force Achievement and Coast Guard Achievement still fall through to round on the chart. A hexagon and a chamfered square are already on file. Check those two before adding an outline.</text>
+  <text x="36" y="1290" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#4a453d">This file does not change medal templates.svg.</text>
+</svg>

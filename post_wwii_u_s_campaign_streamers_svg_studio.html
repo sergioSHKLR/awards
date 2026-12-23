@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Post-WWII U.S. Campaign Streamers — SVG Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0c0e12;
+    --bg-elev: #141820;
+    --bg-panel: #181d27;
+    --bg-input: #0f131a;
+    --border: #262e3d;
+    --border-strong: #3a465c;
+    --text: #e8ecf4;
+    --text-muted: #8b96ab;
+    --accent: #d4af37;
+    --accent-dim: rgba(212, 175, 55, 0.16);
+    --danger: #e05d5d;
+    --ok: #4cc38a;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-ui);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(12, 14, 18, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #273248, #121721);
+    border: 1px solid var(--accent);
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 16px;
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.15);
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .search-wrap {
+    position: relative;
+  }
+  .search-wrap input {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    font-size: 13px;
+    width: 220px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search-wrap input:focus {
+    border-color: var(--accent);
+  }
+  .conflict-select {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    font-size: 13px;
+    max-width: 260px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .conflict-select:focus {
+    border-color: var(--accent);
+  }
+
+  /* Buttons */
+  .btn {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover {
+    border-color: var(--border-strong);
+    background: #202735;
+  }
+  .btn-accent {
+    background: var(--accent-dim);
+    border-color: rgba(212, 175, 55, 0.55);
+    color: #f3d77a;
+  }
+  .btn-accent:hover {
+    background: rgba(212, 175, 55, 0.25);
+    border-color: var(--accent);
+  }
+  .btn-sm {
+    padding: 5px 9px;
+    font-size: 11.5px;
+  }
+
+  /* Main Layout */
+  .app {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(320px, 420px);
+    gap: 20px;
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 20px;
+    align-items: start;
+  }
+  @media (max-width: 1024px) {
+    .app {
+      grid-template-columns: 1fr;
+    }
+    .studio-panel {
+      position: static !important;
+      order: -1;
+    }
+  }
+
+  /* Live Stage + Gallery */
+  .stage-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  .stage-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .stage-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .stage-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .stage-canvas {
+    background:
+      radial-gradient(circle at 50% 45%, #1d2330 0%, #0d1016 75%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 28px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+    overflow-x: auto;
+  }
+  .stage-canvas svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Gallery */
+  .gallery-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .gallery-head h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .gallery-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .streamer-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    transition: border-color 0.15s, background 0.15s;
+    cursor: pointer;
+  }
+  .streamer-card:hover {
+    border-color: var(--border-strong);
+    background: #171c26;
+  }
+  .streamer-card.active {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35), var(--shadow);
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .card-meta h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .card-meta span {
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+  .card-actions {
+    display: flex;
+    gap: 6px;
+  }
+  .card-preview {
+    background: #0e1218;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-sm);
+    padding: 12px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .card-preview svg {
+    width: 100%;
+    max-width: 760px;
+    height: auto;
+    display: block;
+  }
+
+  /* Studio Editor Panel */
+  .studio-panel {
+    position: sticky;
+    top: 78px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    max-height: calc(100vh - 98px);
+    overflow-y: auto;
+  }
+  .studio-panel h2 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .studio-panel .hint {
+    margin: 0 0 14px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .field {
+    margin-bottom: 13px;
+  }
+  .field label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    color: #c5cee0;
+    margin-bottom: 5px;
+  }
+  .field label span.val {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-weight: 500;
+  }
+  .field input[type="text"],
+  .field select,
+  .field textarea {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    font-size: 13px;
+    outline: none;
+  }
+  .field input[type="text"]:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--accent);
+  }
+  .field textarea {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    min-height: 70px;
+    resize: vertical;
+  }
+  .field input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .toggles {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin: 12px 0 14px;
+    padding: 10px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .toggle-row input {
+    accent-color: var(--accent);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+  .preset-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .chip {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.15s;
+  }
+  .chip:hover {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+  .export-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .export-row .btn {
+    justify-content: center;
+  }
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 14px 0;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: #1d2432;
+    border: 1px solid var(--accent);
+    color: var(--text);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow);
+    z-index: 99;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .note {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.45;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-mark">★</div>
+    <div>
+      <h1>Post-WWII U.S. Campaign Streamers — SVG Studio</h1>
+      <p>Personal shadowbox &amp; lineage vector studio · Zero-dependency single HTML file</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <select class="conflict-select" id="conflictSelect" aria-label="Select living-veteran conflict">
+      <option value="">All Living-Veteran Conflicts</option>
+    </select>
+    <div class="search-wrap">
+      <input id="searchInput" type="text" placeholder="Filter conflicts (e.g. Korea, Gulf)..." />
+    </div>
+    <button class="btn btn-accent" id="addCustomBtn">+ Custom Streamer</button>
+  </div>
+</header>
+
+<main class="app">
+  <!-- Left Column: Live Stage & Gallery -->
+  <section>
+    <div class="stage-card">
+      <div class="stage-head">
+        <div>
+          <h2 class="stage-title" id="stageTitle">Korean War</h2>
+          <div class="stage-sub" id="stageSub">Korean Service Ribbon Palette · 1950–1953</div>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-sm btn-accent" id="stageCopySvg">Copy SVG</button>
+          <button class="btn btn-sm" id="stageDownloadSvg">Download SVG</button>
+          <button class="btn btn-sm" id="stageDownloadPng">Download PNG</button>
+        </div>
+      </div>
+      <div class="stage-canvas" id="stageCanvas"></div>
+    </div>
+
+    <div class="gallery-head">
+      <h2 id="galleryCount">Campaign Streamers (11)</h2>
+      <span style="font-size:12px;color:var(--text-muted)">Click any streamer to load it in the Studio Editor</span>
+    </div>
+    <div class="gallery-list" id="galleryList"></div>
+  </section>
+
+  <!-- Right Column: Studio Editor -->
+  <aside class="studio-panel">
+    <h2>Studio Editor</h2>
+    <p class="hint">Preset-driven controls for quick shadowbox &amp; streamer exports.</p>
+
+    <div class="field">
+      <label for="conflictEditorSelect">Conflict (Living-Veteran Scope)</label>
+      <select id="conflictEditorSelect"></select>
+    </div>
+
+    <div class="field">
+      <label for="inscriptionInput">Inscription Text</label>
+      <input id="inscriptionInput" type="text" />
+      <div class="preset-chips" id="presetChips"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="fontFamilySelect">Typography Preset</label>
+        <select id="fontFamilySelect">
+          <option value="'Quicksand', 'Nunito', ui-rounded, 'Hiragino Maru Gothic ProN', 'Comfortaa', sans-serif" selected>Quicksand Rounded</option>
+          <option value="'Nunito', 'Quicksand', ui-rounded, 'Trebuchet MS', sans-serif">Nunito Soft Block</option>
+          <option value="'DIN Condensed', 'Roboto Condensed', 'Bahnschrift Condensed', 'Oswald', 'Arial Narrow', 'Liberation Sans Narrow', sans-serif">Military Name Tape</option>
+          <option value="'Arial Black', 'Impact', 'Helvetica Neue', Arial, sans-serif">Heavy Block</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="textPresetSelect">Text Contrast Preset</label>
+        <select id="textPresetSelect">
+          <option value="black-white" selected>Black / White Outline</option>
+          <option value="white-black">White / Black Outline</option>
+          <option value="gold-embossed">Gold Embossed</option>
+          <option value="solid-black">Solid Black</option>
+          <option value="solid-white">Solid White</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="sizePresetSelect">Proportion Preset</label>
+        <select id="sizePresetSelect">
+          <option value="standard" selected>Standard (860×88)</option>
+          <option value="compact">Compact (720×76)</option>
+          <option value="wide">Wide Banner (1060×96)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="grommetEndSelect">Grommet End Style</label>
+        <select id="grommetEndSelect">
+          <option value="square" selected>Square</option>
+          <option value="pointed">Pointed / Pennant</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="toggles">
+      <label class="toggle-row">
+        <span>Brass Grommet Eyelet</span>
+        <input id="grommetToggle" type="checkbox" checked />
+      </label>
+      <label class="toggle-row">
+        <span>Silk-Weave &amp; Stitch Texture</span>
+        <input id="silkToggle" type="checkbox" checked />
+      </label>
+      <label class="toggle-row">
+        <span>Soft Drop Shadow</span>
+        <input id="shadowToggle" type="checkbox" checked />
+      </label>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="field">
+      <label for="stripesInput">Ribbon Stripes (top-to-bottom <code>#HEX:weight</code>)</label>
+      <textarea id="stripesInput" spellcheck="false"></textarea>
+      <div style="display:flex;gap:8px;margin-top:6px;">
+        <button class="btn btn-sm" id="applyStripesBtn">Apply Stripes</button>
+        <button class="btn btn-sm" id="resetStreamerBtn">Reset Preset</button>
+      </div>
+    </div>
+
+    <div class="export-row">
+      <button class="btn btn-accent" id="editorCopySvg">Copy SVG</button>
+      <button class="btn" id="editorDownloadSvg">Save .SVG</button>
+      <button class="btn" id="editorDownloadPng">Save .PNG</button>
+    </div>
+  </aside>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  // Default dataset of 11 major post-WWII U.S. campaign streamers
+  const INITIAL_STREAMERS = [
+    {
+      id: "korea",
+      name: "Korean War",
+      dates: "1950–1953",
+      subtitle: "Korean Service Ribbon Palette (UN Blue & White)",
+      inscription: "KOREA 1950–1953",
+      textColor: "#FFFFFF",
+      stripes: [
+        { color: "#FFFFFF", w: 6 },
+        { color: "#4E8FC7", w: 38 },
+        { color: "#FFFFFF", w: 12 },
+        { color: "#4E8FC7", w: 38 },
+        { color: "#FFFFFF", w: 6 }
+      ],
+      presets: [
+        "KOREA 1950–1953",
+        "UN DEFENSIVE",
+        "UN OFFENSIVE",
+        "CCF INTERVENTION",
+        "FIRST UN COUNTEROFFENSIVE",
+        "CCF SPRING OFFENSIVE",
+        "UN SUMMER-FALL OFFENSIVE",
+        "SECOND KOREAN WINTER",
+        "KOREA SUMMER-FALL 1952",
+        "THIRD KOREAN WINTER",
+        "KOREA SUMMER 1953"
+      ]
+    },
+    {
+      id: "vietnam",
+      name: "Vietnam War",
+      dates: "1965–1973",
+      subtitle: "Vietnam Service Ribbon Palette (Yellow, Green & Red)",
+      inscription: "VIETNAM 1965–1973",
+      textColor: "#111111",
+      stripes: [
+        { color: "#F2C91D", w: 10 },
+        { color: "#157F3E", w: 8 },
+        { color: "#F2C91D", w: 24 },
+        { color: "#C81E24", w: 4 },
+        { color: "#F2C91D", w: 4 },
+        { color: "#C81E24", w: 4 },
+        { color: "#F2C91D", w: 4 },
+        { color: "#C81E24", w: 4 },
+        { color: "#F2C91D", w: 24 },
+        { color: "#157F3E", w: 8 },
+        { color: "#F2C91D", w: 10 }
+      ],
+      presets: [
+        "VIETNAM 1965–1973",
+        "DEFENSE",
+        "ADVISORY",
+        "COUNTEROFFENSIVE",
+        "TET COUNTEROFFENSIVE",
+        "SANCTUARY COUNTEROFFENSIVE",
+        "CONSOLIDATION",
+        "CEASE-FIRE"
+      ]
+    },
+    {
+      id: "somalia",
+      name: "Armed Forces Expeditionary — Somalia",
+      dates: "1992–1995",
+      subtitle: "AFEM Palette · Operation Restore Hope",
+      inscription: "SOMALIA 1992–1995",
+      textColor: "#111111",
+      stripes: [
+        { color: "#5DA9DD", w: 14 },
+        { color: "#1F7A3E", w: 6 },
+        { color: "#F4D026", w: 6 },
+        { color: "#111111", w: 4 },
+        { color: "#5DA9DD", w: 14 },
+        { color: "#C81E24", w: 4 },
+        { color: "#FFFFFF", w: 4 },
+        { color: "#0B3D91", w: 4 },
+        { color: "#5DA9DD", w: 14 },
+        { color: "#111111", w: 4 },
+        { color: "#F4D026", w: 6 },
+        { color: "#1F7A3E", w: 6 },
+        { color: "#5DA9DD", w: 14 }
+      ],
+      presets: [
+        "SOMALIA 1992–1995",
+        "RESTORE HOPE 1992–1993",
+        "CONTINUE HOPE 1993–1994"
+      ]
+    },
+    {
+      id: "grenada",
+      name: "Armed Forces Expeditionary — Grenada",
+      dates: "1983",
+      subtitle: "AFEM Palette · Operation Urgent Fury",
+      inscription: "GRENADA 1983",
+      textColor: "#111111",
+      stripes: [
+        { color: "#5DA9DD", w: 14 },
+        { color: "#1F7A3E", w: 6 },
+        { color: "#F4D026", w: 6 },
+        { color: "#111111", w: 4 },
+        { color: "#5DA9DD", w: 14 },
+        { color: "#C81E24", w: 4 },
+        { color: "#FFFFFF", w: 4 },
+        { color: "#0B3D91", w: 4 },
+        { color: "#5DA9DD", w: 14 },
+        { color: "#111111", w: 4 },
+        { color: "#F4D026", w: 6 },
+        { color: "#1F7A3E", w: 6 },
+        { color: "#5DA9DD", w: 14 }
+      ],
+      presets: [
+        "GRENADA 1983",
+        "URGENT FURY 1983"
+      ]
+    },
+    {
+      id: "panama",
+      name: "Armed Forces Expeditionary — Panama",
+      dates: "1989–1990",
+      subtitle: "AFEM Palette · Operation Just Cause",
+      inscription: "PANAMA 1989–1990",
+      textColor: "#111111",
+      stripes: [
+        { color: "#5DA9DD", w: 14 },
+        { color: "#1F7A3E", w: 6 },
+        { color: "#F4D026", w: 6 },
+        { color: "#111111", w: 4 },
+        { color: "#5DA9DD", w: 14 },
+        { color: "#C81E24", w: 4 },
+        { color: "#FFFFFF", w: 4 },
+        { color: "#0B3D91", w: 4 },
+        { color: "#5DA9DD", w: 14 },
+        { color: "#111111", w: 4 },
+        { color: "#F4D026", w: 6 },
+        { color: "#1F7A3E", w: 6 },
+        { color: "#5DA9DD", w: 14 }
+      ],
+      presets: [
+        "PANAMA 1989–1990",
+        "JUST CAUSE 1989–1990"
+      ]
+    },
+    {
+      id: "gulf",
+      name: "Gulf War / Southwest Asia Service",
+      dates: "1990–1995",
+      subtitle: "Southwest Asia Service Ribbon Palette",
+      inscription: "SOUTHWEST ASIA 1990–1995",
+      textColor: "#111111",
+      stripes: [
+        { color: "#D2B48C", w: 18 },
+        { color: "#111111", w: 6 },
+        { color: "#1F7A3E", w: 8 },
+        { color: "#FFFFFF", w: 6 },
+        { color: "#0B3D91", w: 8 },
+        { color: "#C81E24", w: 8 },
+        { color: "#0B3D91", w: 8 },
+        { color: "#FFFFFF", w: 6 },
+        { color: "#1F7A3E", w: 8 },
+        { color: "#111111", w: 6 },
+        { color: "#D2B48C", w: 18 }
+      ],
+      presets: [
+        "SOUTHWEST ASIA 1990–1995",
+        "DEFENSE OF SAUDI ARABIA",
+        "LIBERATION AND DEFENSE OF KUWAIT",
+        "CEASE-FIRE"
+      ]
+    },
+    {
+      id: "kosovo",
+      name: "Kosovo Campaign",
+      dates: "1999",
+      subtitle: "Kosovo Campaign Ribbon Palette",
+      inscription: "KOSOVO 1999",
+      textColor: "#111111",
+      stripes: [
+        { color: "#C81E24", w: 20 },
+        { color: "#FFFFFF", w: 8 },
+        { color: "#0B3D91", w: 14 },
+        { color: "#FFFFFF", w: 6 },
+        { color: "#C81E24", w: 4 },
+        { color: "#FFFFFF", w: 6 },
+        { color: "#0B3D91", w: 14 },
+        { color: "#FFFFFF", w: 8 },
+        { color: "#C81E24", w: 20 }
+      ],
+      presets: [
+        "KOSOVO 1999",
+        "KOSOVO AIR CAMPAIGN",
+        "KOSOVO DEFENSE CAMPAIGN"
+      ]
+    },
+    {
+      id: "afghanistan",
+      name: "Afghanistan Campaign",
+      dates: "2001–2021",
+      subtitle: "13-Stripe ACM Recipe (Emerald, Scarlet, Black, White & Old Glory Blue)",
+      inscription: "AFGHANISTAN 2001–2021",
+      textColor: "#111111",
+      stripes: [
+        { color: "#0F6B36", w: 12 },
+        { color: "#B81D24", w: 7 },
+        { color: "#111111", w: 7 },
+        { color: "#FFFFFF", w: 20 },
+        { color: "#B81D24", w: 4 },
+        { color: "#FFFFFF", w: 3 },
+        { color: "#0B3D91", w: 8 },
+        { color: "#FFFFFF", w: 3 },
+        { color: "#B81D24", w: 4 },
+        { color: "#FFFFFF", w: 20 },
+        { color: "#111111", w: 7 },
+        { color: "#B81D24", w: 7 },
+        { color: "#0F6B36", w: 12 }
+      ],
+      presets: [
+        "AFGHANISTAN 2001–2021",
+        "LIBERATION OF AFGHANISTAN",
+        "CONSOLIDATION I",
+        "CONSOLIDATION II",
+        "CONSOLIDATION III",
+        "TRANSITION I",
+        "TRANSITION II"
+      ]
+    },
+    {
+      id: "iraq",
+      name: "Iraq Campaign",
+      dates: "2003–2011",
+      subtitle: "Iraq Campaign Ribbon Palette (Editable #HEX bands)",
+      inscription: "IRAQ 2003–2011",
+      textColor: "#111111",
+      stripes: [
+        { color: "#D6B77A", w: 20 },
+        { color: "#111111", w: 6 },
+        { color: "#0F6B36", w: 6 },
+        { color: "#FFFFFF", w: 6 },
+        { color: "#C81E24", w: 24 },
+        { color: "#FFFFFF", w: 6 },
+        { color: "#0F6B36", w: 6 },
+        { color: "#111111", w: 6 },
+        { color: "#D6B77A", w: 20 }
+      ],
+      presets: [
+        "IRAQ 2003–2011",
+        "LIBERATION OF IRAQ",
+        "TRANSITION OF IRAQ",
+        "IRAQI GOVERNANCE",
+        "NATIONAL RESOLUTION",
+        "IRAQI SURGE",
+        "IRAQI SOVEREIGNTY",
+        "NEW DAWN"
+      ]
+    },
+    {
+      id: "inherent-resolve",
+      name: "Inherent Resolve Campaign",
+      dates: "2014–Present",
+      subtitle: "Iraq & Syria · Desert Sand, Black, Green, White & Red",
+      inscription: "INHERENT RESOLVE 2014–",
+      textColor: "#111111",
+      stripes: [
+        { color: "#C81E24", w: 6 },
+        { color: "#FFFFFF", w: 6 },
+        { color: "#1F7A3E", w: 8 },
+        { color: "#111111", w: 10 },
+        { color: "#D9C398", w: 40 },
+        { color: "#111111", w: 10 },
+        { color: "#1F7A3E", w: 8 },
+        { color: "#FFFFFF", w: 6 },
+        { color: "#C81E24", w: 6 }
+      ],
+      presets: [
+        "INHERENT RESOLVE 2014–",
+        "ABEYANCE",
+        "INTENSIFICATION",
+        "DEFEAT"
+      ]
+    },
+    {
+      id: "gwote",
+      name: "Global War on Terrorism Expeditionary",
+      dates: "2001–Present",
+      subtitle: "GWOT-E Ribbon Palette",
+      inscription: "GWOT EXPEDITIONARY",
+      textColor: "#111111",
+      stripes: [
+        { color: "#4E8FC7", w: 18 },
+        { color: "#F2C91D", w: 6 },
+        { color: "#C81E24", w: 6 },
+        { color: "#111111", w: 6 },
+        { color: "#FFFFFF", w: 6 },
+        { color: "#0B3D91", w: 16 },
+        { color: "#FFFFFF", w: 6 },
+        { color: "#111111", w: 6 },
+        { color: "#C81E24", w: 6 },
+        { color: "#F2C91D", w: 6 },
+        { color: "#4E8FC7", w: 18 }
+      ],
+      presets: [
+        "GWOT EXPEDITIONARY",
+        "GLOBAL WAR ON TERRORISM",
+        "ENDURING FREEDOM"
+      ]
+    }
+  ];
+
+  // Deep clone so presets can be reset cleanly
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+
+  // Filter strictly to conflicts a living U.S. veteran could have participated in (post-WWII)
+  function isLivingVeteranConflict(item) {
+    if (!item || !item.dates) return false;
+    if (item.dates === "Custom") return true;
+    const match = String(item.dates).match(/\b(19|20)\d{2}\b/);
+    if (!match) return false;
+    const startYear = Number(match[0]);
+    return startYear >= 1945;
+  }
+
+  const streamers = clone(INITIAL_STREAMERS).filter(isLivingVeteranConflict);
+
+  // Global Studio settings applied to the active preview (and gallery defaults)
+  const TEXT_PRESETS = {
+    "black-white": { fill: "#000000", stroke: "#FFFFFF", width: 2.6 },
+    "white-black": { fill: "#FFFFFF", stroke: "#000000", width: 2.6 },
+    "gold-embossed": { fill: "#F2CE5B", stroke: "#3B2905", width: 2.2 },
+    "solid-black": { fill: "#000000", stroke: "#000000", width: 0 },
+    "solid-white": { fill: "#FFFFFF", stroke: "#FFFFFF", width: 0 }
+  };
+
+  const SIZE_PRESETS = {
+    standard: { width: 860, height: 88, cutDepth: 64, fontSize: 26 },
+    compact: { width: 720, height: 76, cutDepth: 52, fontSize: 22 },
+    wide: { width: 1060, height: 96, cutDepth: 76, fontSize: 30 }
+  };
+
+  // Global Studio settings applied to the active preview (and gallery defaults)
+  const studio = {
+    selectedId: streamers[0].id,
+    fontFamily: "'Quicksand', 'Nunito', ui-rounded, 'Hiragino Maru Gothic ProN', 'Comfortaa', sans-serif",
+    fontWeight: "700",
+    letterWidth: 0.94,
+    textPreset: "black-white",
+    textFill: "#000000",
+    textStroke: "#FFFFFF",
+    outlineWidth: 2.6,
+    sizePreset: "standard",
+    fontSize: 26,
+    letterSpacing: 0.09,
+    width: 860,
+    height: 88,
+    cutDepth: 64,
+    grommetEnd: "square",
+    grommet: true,
+    silk: true,
+    stitch: true,
+    shadow: true,
+    search: "",
+    conflictFilter: ""
+  };
+
+  // DOM references
+  const els = {
+    conflictSelect: document.getElementById("conflictSelect"),
+    conflictEditorSelect: document.getElementById("conflictEditorSelect"),
+    searchInput: document.getElementById("searchInput"),
+    addCustomBtn: document.getElementById("addCustomBtn"),
+    stageTitle: document.getElementById("stageTitle"),
+    stageSub: document.getElementById("stageSub"),
+    stageCanvas: document.getElementById("stageCanvas"),
+    stageCopySvg: document.getElementById("stageCopySvg"),
+    stageDownloadSvg: document.getElementById("stageDownloadSvg"),
+    stageDownloadPng: document.getElementById("stageDownloadPng"),
+    galleryCount: document.getElementById("galleryCount"),
+    galleryList: document.getElementById("galleryList"),
+    inscriptionInput: document.getElementById("inscriptionInput"),
+    presetChips: document.getElementById("presetChips"),
+    fontFamilySelect: document.getElementById("fontFamilySelect"),
+    textPresetSelect: document.getElementById("textPresetSelect"),
+    sizePresetSelect: document.getElementById("sizePresetSelect"),
+    grommetEndSelect: document.getElementById("grommetEndSelect"),
+    grommetToggle: document.getElementById("grommetToggle"),
+    silkToggle: document.getElementById("silkToggle"),
+    shadowToggle: document.getElementById("shadowToggle"),
+    stripesInput: document.getElementById("stripesInput"),
+    applyStripesBtn: document.getElementById("applyStripesBtn"),
+    resetStreamerBtn: document.getElementById("resetStreamerBtn"),
+    editorCopySvg: document.getElementById("editorCopySvg"),
+    editorDownloadSvg: document.getElementById("editorDownloadSvg"),
+    editorDownloadPng: document.getElementById("editorDownloadPng"),
+    toast: document.getElementById("toast")
+  };
+
+  // Utility helpers
+  function escapeXml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&apos;");
+  }
+
+  function showToast(msg) {
+    els.toast.textContent = msg;
+    els.toast.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => els.toast.classList.remove("show"), 2000);
+  }
+
+  function getSelected() {
+    return streamers.find(s => s.id === studio.selectedId) || streamers[0];
+  }
+
+  function populateConflictDropdowns() {
+    const eligible = streamers.filter(isLivingVeteranConflict);
+
+    const prevHeader = studio.conflictFilter;
+    els.conflictSelect.innerHTML = `<option value="">All Living-Veteran Conflicts (${eligible.length})</option>`;
+    eligible.forEach(item => {
+      const opt = document.createElement("option");
+      opt.value = item.id;
+      opt.textContent = `${item.name} (${item.dates})`;
+      els.conflictSelect.appendChild(opt);
+    });
+    els.conflictSelect.value = eligible.some(s => s.id === prevHeader) ? prevHeader : "";
+
+    els.conflictEditorSelect.innerHTML = "";
+    eligible.forEach(item => {
+      const opt = document.createElement("option");
+      opt.value = item.id;
+      opt.textContent = `${item.name} (${item.dates})`;
+      els.conflictEditorSelect.appendChild(opt);
+    });
+    els.conflictEditorSelect.value = studio.selectedId;
+  }
+
+  // Compute readable text color from average luminance of center stripes
+  function computeCenterLuminance(stripes) {
+    if (!stripes || !stripes.length) return 0.5;
+    const mid = stripes[Math.floor(stripes.length / 2)] || stripes[0];
+    const hex = (mid.color || "#888888").replace("#", "");
+    const full = hex.length === 3 ? hex.split("").map(c => c + c).join("") : hex;
+    const r = parseInt(full.slice(0, 2), 16) / 255;
+    const g = parseInt(full.slice(2, 4), 16) / 255;
+    const b = parseInt(full.slice(4, 6), 16) / 255;
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+
+  function buildStreamerSVG(item, opts = {}) {
+    const w = opts.width || studio.width;
+    const h = opts.height || studio.height;
+    const cut = Math.min(opts.cutDepth ?? studio.cutDepth, w * 0.25);
+    const pointDepth = studio.grommetEnd === "pointed" ? Math.min(34, h * 0.42) : 0;
+    const padX = pointDepth + 6;
+    const totalW = w + padX + 12;
+    const totalH = h + 20;
+    const y0 = 10;
+    const x0 = padX;
+    const x1 = x0 + w;
+    const midY = y0 + h / 2;
+
+    const leftEdge = studio.grommetEnd === "pointed"
+      ? `M ${x0 - pointDepth} ${midY} L ${x0} ${y0} L ${x1} ${y0} L ${x1 - cut} ${midY} L ${x1} ${y0 + h} L ${x0} ${y0 + h} Z`
+      : `M ${x0} ${y0} L ${x1} ${y0} L ${x1 - cut} ${midY} L ${x1} ${y0 + h} L ${x0} ${y0 + h} Z`;
+
+    const clipId = `clip-${item.id}-${Math.random().toString(36).slice(2, 7)}`;
+    const stripes = item.stripes && item.stripes.length ? item.stripes : [{ color: "#4E8FC7", w: 1 }];
+    const totalWeight = stripes.reduce((acc, s) => acc + (Number(s.w) || 1), 0);
+
+    let cursorY = y0;
+    const stripeRects = stripes.map((s) => {
+      const sh = (h * (Number(s.w) || 1)) / totalWeight;
+      const rect = `<rect x="${x0 - pointDepth - 2}" y="${cursorY.toFixed(2)}" width="${(w + pointDepth + 6).toFixed(2)}" height="${(sh + 0.6).toFixed(2)}" fill="${escapeXml(s.color)}" />`;
+      cursorY += sh;
+      return rect;
+    }).join("");
+
+    const grommetSvg = studio.grommet ? `
+      <g transform="translate(${(x0 + (studio.grommetEnd === "pointed" ? 4 : 18)).toFixed(1)}, ${midY.toFixed(1)})">
+        <circle r="10.5" fill="#8C6D1F" stroke="#3B2B06" stroke-width="1.5" />
+        <circle r="8.2" fill="#D4AF37" stroke="#FFF2B2" stroke-width="0.9" />
+        <circle r="4.6" fill="#0E1218" stroke="#5E4710" stroke-width="1.2" />
+      </g>` : "";
+
+    const silkSvg = studio.silk ? `
+      <g clip-path="url(#${clipId})" opacity="0.22" pointer-events="none">
+        <rect x="${x0 - pointDepth}" y="${y0}" width="${w + pointDepth}" height="${h}" fill="url(#silkGrad-${clipId})" />
+      </g>` : "";
+
+    const stitchSvg = studio.stitch ? `
+      <g clip-path="url(#${clipId})" opacity="0.35" pointer-events="none">
+        <line x1="${x0 - pointDepth + 4}" y1="${y0 + 3}" x2="${x1 - 6}" y2="${y0 + 3}" stroke="#FFFFFF" stroke-width="1.2" stroke-dasharray="4 3" />
+        <line x1="${x0 - pointDepth + 4}" y1="${y0 + h - 3}" x2="${x1 - 6}" y2="${y0 + h - 3}" stroke="#FFFFFF" stroke-width="1.2" stroke-dasharray="4 3" />
+      </g>` : "";
+
+    const shadowFilter = studio.shadow
+      ? `<filter id="shadow-${clipId}" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.55" /></filter>`
+      : "";
+
+    const textX = x0 + (w - cut * 0.55) / 2;
+    const strokeAttr = studio.outlineWidth > 0
+      ? `stroke="${escapeXml(studio.textStroke)}" stroke-width="${studio.outlineWidth}" paint-order="stroke fill" stroke-linejoin="round" stroke-linecap="round"`
+      : "";
+
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${totalW.toFixed(0)} ${totalH.toFixed(0)}" width="${totalW.toFixed(0)}" height="${totalH.toFixed(0)}" role="img" aria-label="${escapeXml(item.name)} campaign streamer">
+      <defs>
+        ${shadowFilter}
+        <clipPath id="${clipId}">
+          <path d="${leftEdge}" />
+        </clipPath>
+        <linearGradient id="silkGrad-${clipId}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.7" />
+          <stop offset="28%" stop-color="#FFFFFF" stop-opacity="0.08" />
+          <stop offset="55%" stop-color="#000000" stop-opacity="0.18" />
+          <stop offset="82%" stop-color="#FFFFFF" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#000000" stop-opacity="0.35" />
+        </linearGradient>
+      </defs>
+      <g ${studio.shadow ? `filter="url(#shadow-${clipId})"` : ""}>
+        <g clip-path="url(#${clipId})">
+          ${stripeRects}
+        </g>
+        ${silkSvg}
+        ${stitchSvg}
+        <path d="${leftEdge}" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="1.2" />
+        ${grommetSvg}
+        <text x="${textX.toFixed(1)}" y="${midY.toFixed(1)}" dy="0.35em" text-anchor="middle" fill="${escapeXml(studio.textFill)}" ${strokeAttr} font-family="${escapeXml(studio.fontFamily)}" font-weight="${escapeXml(studio.fontWeight)}" font-size="${studio.fontSize}" letter-spacing="${studio.letterSpacing}em" transform="translate(${textX.toFixed(1)}, ${midY.toFixed(1)}) scale(${studio.letterWidth}, 1) translate(${(-textX).toFixed(1)}, ${(-midY).toFixed(1)})">${escapeXml(String(item.inscription || "").toUpperCase())}</text>
+      </g>
+    </svg>`;
+  }
+
+  function renderStage() {
+    const item = getSelected();
+    els.stageTitle.textContent = item.name;
+    els.stageSub.textContent = `${item.subtitle} · ${item.dates}`;
+    els.stageCanvas.innerHTML = buildStreamerSVG(item);
+  }
+
+  function renderEditor() {
+    const item = getSelected();
+    els.conflictEditorSelect.value = item.id;
+    els.inscriptionInput.value = item.inscription;
+    els.fontFamilySelect.value = studio.fontFamily;
+    els.textPresetSelect.value = studio.textPreset;
+    els.sizePresetSelect.value = studio.sizePreset;
+    els.grommetEndSelect.value = studio.grommetEnd;
+    els.grommetToggle.checked = studio.grommet;
+    els.silkToggle.checked = studio.silk;
+    els.shadowToggle.checked = studio.shadow;
+    els.stripesInput.value = item.stripes.map(s => `${s.color}:${s.w}`).join("\n");
+
+    els.presetChips.innerHTML = "";
+    (item.presets || [item.inscription]).forEach(preset => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip";
+      btn.textContent = preset;
+      btn.addEventListener("click", () => {
+        item.inscription = preset;
+        els.inscriptionInput.value = preset;
+        renderStage();
+        renderGallery();
+      });
+      els.presetChips.appendChild(btn);
+    });
+  }
+
+  function renderGallery() {
+    const q = studio.search.trim().toLowerCase();
+    const filtered = streamers.filter(s => {
+      if (!isLivingVeteranConflict(s)) return false;
+      if (studio.conflictFilter && s.id !== studio.conflictFilter) return false;
+      if (!q) return true;
+      return (
+        s.name.toLowerCase().includes(q) ||
+        s.dates.toLowerCase().includes(q) ||
+        s.inscription.toLowerCase().includes(q) ||
+        s.subtitle.toLowerCase().includes(q)
+      );
+    });
+
+    els.galleryCount.textContent = `Campaign Streamers (${filtered.length})`;
+    els.galleryList.innerHTML = "";
+
+    filtered.forEach(item => {
+      const card = document.createElement("article");
+      card.className = `streamer-card ${item.id === studio.selectedId ? "active" : ""}`;
+      card.innerHTML = `
+        <div class="card-top">
+          <div class="card-meta">
+            <h3>${escapeXml(item.name)}</h3>
+            <span>${escapeXml(item.dates)} · ${escapeXml(item.subtitle)}</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-sm copy-btn" type="button">Copy SVG</button>
+            <button class="btn btn-sm dl-btn" type="button">SVG</button>
+          </div>
+        </div>
+        <div class="card-preview">${buildStreamerSVG(item, { width: 760, height: 66, cutDepth: 52 })}</div>
+      `;
+      card.addEventListener("click", () => {
+        studio.selectedId = item.id;
+        renderStage();
+        renderEditor();
+        renderGallery();
+      });
+      card.querySelector(".copy-btn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        copySvg(item);
+      });
+      card.querySelector(".dl-btn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        downloadSvg(item);
+      });
+      els.galleryList.appendChild(card);
+    });
+  }
+
+  function parseStripes(text) {
+    const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const parsed = [];
+    for (const line of lines) {
+      const [rawColor, rawW] = line.split(":");
+      const color = (rawColor || "").trim();
+      const w = parseFloat(rawW);
+      if (/^#[0-9a-fA-F]{3,8}$/.test(color)) {
+        parsed.push({ color, w: Number.isFinite(w) && w > 0 ? w : 10 });
+      }
+    }
+    return parsed;
+  }
+
+  function copySvg(item) {
+    const svg = buildStreamerSVG(item);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(svg).then(() => showToast("SVG copied to clipboard")).catch(() => fallbackCopy(svg));
+    } else {
+      fallbackCopy(svg);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast("SVG copied to clipboard");
+    } catch (_) {
+      showToast("Copy failed");
+    }
+    document.body.removeChild(ta);
+  }
+
+  function downloadSvg(item) {
+    const svg = buildStreamerSVG(item);
+    const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${item.id}-streamer.svg`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(`Saved ${item.id}-streamer.svg`);
+  }
+
+  function downloadPng(item) {
+    const svg = buildStreamerSVG(item);
+    const img = new Image();
+    const svgBlob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(svgBlob);
+    img.onload = () => {
+      const scale = 2;
+      const canvas = document.createElement("canvas");
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(scale, scale);
+      ctx.drawImage(img, 0, 0);
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const pngUrl = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = pngUrl;
+        a.download = `${item.id}-streamer.png`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(pngUrl), 1000);
+        showToast(`Saved ${item.id}-streamer.png`);
+      }, "image/png");
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+  }
+
+  // Event bindings
+  els.conflictSelect.addEventListener("change", (e) => {
+    studio.conflictFilter = e.target.value;
+    if (studio.conflictFilter) {
+      studio.selectedId = studio.conflictFilter;
+      renderStage();
+      renderEditor();
+    }
+    renderGallery();
+  });
+
+  els.conflictEditorSelect.addEventListener("change", (e) => {
+    studio.selectedId = e.target.value;
+    renderStage();
+    renderEditor();
+    renderGallery();
+  });
+
+  els.searchInput.addEventListener("input", (e) => {
+    studio.search = e.target.value;
+    renderGallery();
+  });
+
+  els.inscriptionInput.addEventListener("input", (e) => {
+    getSelected().inscription = e.target.value;
+    renderStage();
+    renderGallery();
+  });
+
+  els.fontFamilySelect.addEventListener("change", (e) => {
+    studio.fontFamily = e.target.value;
+    renderStage();
+    renderGallery();
+  });
+
+  els.textPresetSelect.addEventListener("change", (e) => {
+    const key = e.target.value;
+    const preset = TEXT_PRESETS[key] || TEXT_PRESETS["black-white"];
+    studio.textPreset = key;
+    studio.textFill = preset.fill;
+    studio.textStroke = preset.stroke;
+    studio.outlineWidth = preset.width;
+    renderStage();
+    renderGallery();
+  });
+
+  els.sizePresetSelect.addEventListener("change", (e) => {
+    const key = e.target.value;
+    const preset = SIZE_PRESETS[key] || SIZE_PRESETS.standard;
+    studio.sizePreset = key;
+    studio.width = preset.width;
+    studio.height = preset.height;
+    studio.cutDepth = preset.cutDepth;
+    studio.fontSize = preset.fontSize;
+    renderStage();
+  });
+
+  els.grommetEndSelect.addEventListener("change", (e) => {
+    studio.grommetEnd = e.target.value;
+    renderStage();
+    renderGallery();
+  });
+
+  els.grommetToggle.addEventListener("change", (e) => { studio.grommet = e.target.checked; renderStage(); renderGallery(); });
+  els.silkToggle.addEventListener("change", (e) => {
+    studio.silk = e.target.checked;
+    studio.stitch = e.target.checked;
+    renderStage();
+    renderGallery();
+  });
+  els.shadowToggle.addEventListener("change", (e) => { studio.shadow = e.target.checked; renderStage(); renderGallery(); });
+
+  els.applyStripesBtn.addEventListener("click", () => {
+    const parsed = parseStripes(els.stripesInput.value);
+    if (!parsed.length) {
+      showToast("Enter at least one #HEX:weight line");
+      return;
+    }
+    getSelected().stripes = parsed;
+    renderStage();
+    renderGallery();
+    showToast("Stripes updated");
+  });
+
+  els.resetStreamerBtn.addEventListener("click", () => {
+    const current = getSelected();
+    const orig = INITIAL_STREAMERS.find(s => s.id === current.id);
+    if (!orig) return;
+    const idx = streamers.findIndex(s => s.id === current.id);
+    streamers[idx] = clone(orig);
+    renderStage();
+    renderEditor();
+    renderGallery();
+    showToast("Reset to default preset");
+  });
+
+  els.addCustomBtn.addEventListener("click", () => {
+    const id = `custom-${Date.now()}`;
+    const item = {
+      id,
+      name: "Custom Campaign Streamer",
+      dates: "Custom",
+      subtitle: "User-defined ribbon bands",
+      inscription: "CUSTOM CAMPAIGN",
+      textColor: "#000000",
+      stripes: [
+        { color: "#1B365D", w: 20 },
+        { color: "#D4AF37", w: 12 },
+        { color: "#8B1E24", w: 36 },
+        { color: "#D4AF37", w: 12 },
+        { color: "#1B365D", w: 20 }
+      ],
+      presets: ["CUSTOM CAMPAIGN", "TASK FORCE", "SPECIAL OPERATIONS"]
+    };
+    streamers.unshift(item);
+    studio.selectedId = item.id;
+    populateConflictDropdowns();
+    renderStage();
+    renderEditor();
+    renderGallery();
+    showToast(`Added ${item.name}`);
+  });
+
+  // Export button bindings
+  els.stageCopySvg.addEventListener("click", () => copySvg(getSelected()));
+  els.editorCopySvg.addEventListener("click", () => copySvg(getSelected()));
+  els.stageDownloadSvg.addEventListener("click", () => downloadSvg(getSelected()));
+  els.editorDownloadSvg.addEventListener("click", () => downloadSvg(getSelected()));
+  els.stageDownloadPng.addEventListener("click", () => downloadPng(getSelected()));
+  els.editorDownloadPng.addEventListener("click", () => downloadPng(getSelected()));
+
+  // Initial render
+  populateConflictDropdowns();
+  renderStage();
+  renderEditor();
+  renderGallery();
+})();
+</script>
+</body>
+</html>

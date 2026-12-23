@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0" width="179.253" height="176.275" viewBox="422.372 51.556 179.253 176.273">
+  <defs>
+    <radialGradient xlink:href="#a" id="c" cx="253.836" cy="461.769" fx="253.836" fy="461.769" r="26.299" gradientTransform="matrix(1.67995 2.15126 -1.5275 2.22965 532.755 -1113.884)" gradientUnits="userSpaceOnUse"/>
+    <radialGradient r="26.299" fy="461.77" fx="253.836" cy="461.77" cx="253.836" gradientTransform="matrix(-1.54166 -2.21242 1.70902 -2.22599 -144.011 2051.257)" gradientUnits="userSpaceOnUse" id="d" xlink:href="#a"/>
+    <radialGradient r="26.299" fy="461.769" fx="253.836" cy="461.769" cx="253.836" gradientTransform="matrix(1.50244 2.22666 -1.72562 2.17645 669.302 -1108.452)" gradientUnits="userSpaceOnUse" id="e" xlink:href="#b"/>
+    <linearGradient id="a">
+      <stop style="stop-color:#905a35;stop-opacity:1" offset="0"/>
+      <stop style="stop-color:#502d16;stop-opacity:1" offset="1"/>
+    </linearGradient>
+    <linearGradient id="b">
+      <stop style="stop-color:#623928;stop-opacity:1" offset="0"/>
+      <stop style="stop-color:#77432e;stop-opacity:1" offset="1"/>
+    </linearGradient>
+  </defs>
+  <g style="font-size:99px;font-style:normal;font-variant:normal;font-weight:400;font-stretch:normal;line-height:125%;letter-spacing:0;word-spacing:0;writing-mode:lr-tb;fill:url(#c);fill-opacity:1;stroke:#351b10;stroke-width:3.34263492;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;font-family:Purista;-inkscape-font-specification:Purista" transform="matrix(3.31761 0 0 2.4266 -330.13 -980.838)">
+    <path d="M264.429 458.107h-19.8q-3.678-.04-5.779-2.141t-2.14-5.78v-8.018q.04-3.678 2.14-5.78 2.1-2.1 5.78-2.14h18.413q3.678.04 5.779 2.14 2.1 2.102 2.14 5.78v9.674h8.218v-9.971q-.096-6.77-4.072-10.717t-10.68-4.034h-21.185q-6.704.087-10.68 4.034-3.975 3.948-4.07 10.717v8.613q.095 6.704 4.07 10.68t10.68 4.07h19.8q3.679.047 5.779 2.19 2.1 2.145 2.14 5.83v8.018q-.04 3.75-2.14 5.866t-5.779 2.153h-18.414q-3.678-.037-5.779-2.153t-2.14-5.866v-9.575h-8.218v9.971q.096 6.705 4.072 10.68t10.68 4.071h21.185q6.705-.096 10.68-4.071t4.07-10.68v-8.81q-.095-6.705-4.07-10.68t-10.68-4.071z" style="fill:url(#d);fill-opacity:1;stroke:url(#e);stroke-width:3.34279537;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none"/>
+  </g>
+</svg>

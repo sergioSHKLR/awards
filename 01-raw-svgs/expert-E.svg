@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0" width="177.647" height="177.647" viewBox="423.177 50.867 177.647 177.645">
+  <defs>
+    <radialGradient r="55.918" fy="188.856" fx="549.505" cy="188.856" cx="549.505" gradientTransform="rotate(135.75 2878.762 -87.01)scale(8.3621 8.14853)" gradientUnits="userSpaceOnUse" id="c" xlink:href="#a"/>
+    <radialGradient r="93.078" fy="139.69" fx="512" cy="139.69" cx="512" gradientUnits="userSpaceOnUse" id="d" xlink:href="#b"/>
+    <linearGradient id="a">
+      <stop style="stop-color:#fff;stop-opacity:1" offset="0"/>
+      <stop style="stop-color:#afafaf;stop-opacity:1" offset="1"/>
+    </linearGradient>
+    <linearGradient id="b">
+      <stop style="stop-color:#9d9d9d;stop-opacity:1" offset="0"/>
+      <stop style="stop-color:#b3b3b3;stop-opacity:1" offset="1"/>
+    </linearGradient>
+  </defs>
+  <path style="font-size:555px;font-style:normal;font-weight:400;line-height:125%;letter-spacing:0;word-spacing:0;writing-mode:lr-tb;fill:url(#c);fill-opacity:1;stroke:url(#d);stroke-width:3.99756885;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;font-family:Sans" d="M425.176 226.513V180.77h17.08V98.61h-17.08V52.866h173.648v49.08H550.18V90.511h-70.921v28.597h60.687v36.384H479.26v33.376h70.92v-11.436h48.645v49.081z"/>
+</svg>

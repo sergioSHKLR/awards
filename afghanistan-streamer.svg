@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 108" width="912" height="108" role="img" aria-label="Afghanistan Campaign campaign streamer">
+      <defs>
+        <filter id="shadow-clip-afghanistan-sukso" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.55" /></filter>
+        <clipPath id="clip-afghanistan-sukso">
+          <path d="M 6 54 L 40 10 L 900 10 L 836 54 L 900 98 L 40 98 Z" />
+        </clipPath>
+        <linearGradient id="silkGrad-clip-afghanistan-sukso" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.7" />
+          <stop offset="28%" stop-color="#FFFFFF" stop-opacity="0.08" />
+          <stop offset="55%" stop-color="#000000" stop-opacity="0.18" />
+          <stop offset="82%" stop-color="#FFFFFF" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#000000" stop-opacity="0.35" />
+        </linearGradient>
+      </defs>
+      <g filter="url(#shadow-clip-afghanistan-sukso)">
+        <g clip-path="url(#clip-afghanistan-sukso)">
+          <rect x="4" y="10.00" width="900.00" height="9.86" fill="#0F6B36" /><rect x="4" y="19.26" width="900.00" height="6.00" fill="#B81D24" /><rect x="4" y="24.67" width="900.00" height="6.00" fill="#111111" /><rect x="4" y="30.07" width="900.00" height="17.58" fill="#FFFFFF" /><rect x="4" y="47.05" width="900.00" height="2.92" fill="#B81D24" /><rect x="4" y="49.37" width="900.00" height="2.53" fill="#FFFFFF" /><rect x="4" y="51.30" width="900.00" height="6.00" fill="#0B3D91" /><rect x="4" y="56.70" width="900.00" height="2.53" fill="#FFFFFF" /><rect x="4" y="58.63" width="900.00" height="2.92" fill="#B81D24" /><rect x="4" y="60.95" width="900.00" height="17.58" fill="#FFFFFF" /><rect x="4" y="77.93" width="900.00" height="6.00" fill="#111111" /><rect x="4" y="83.33" width="900.00" height="6.00" fill="#B81D24" /><rect x="4" y="88.74" width="900.00" height="9.86" fill="#0F6B36" />
+        </g>
+        
+      <g clip-path="url(#clip-afghanistan-sukso)" opacity="0.22" pointer-events="none">
+        <rect x="6" y="10" width="894" height="88" fill="url(#silkGrad-clip-afghanistan-sukso)" />
+      </g>
+        
+      <g clip-path="url(#clip-afghanistan-sukso)" opacity="0.35" pointer-events="none">
+        <line x1="10" y1="13" x2="894" y2="13" stroke="#FFFFFF" stroke-width="1.2" stroke-dasharray="4 3" />
+        <line x1="10" y1="95" x2="894" y2="95" stroke="#FFFFFF" stroke-width="1.2" stroke-dasharray="4 3" />
+      </g>
+        <path d="M 6 54 L 40 10 L 900 10 L 836 54 L 900 98 L 40 98 Z" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="1.2" />
+        
+      <g transform="translate(44.0, 54.0)">
+        <circle r="10.5" fill="#8C6D1F" stroke="#3B2B06" stroke-width="1.5" />
+        <circle r="8.2" fill="#D4AF37" stroke="#FFF2B2" stroke-width="0.9" />
+        <circle r="4.6" fill="#0E1218" stroke="#5E4710" stroke-width="1.2" />
+      </g>
+        <text x="452.4" y="54.0" dy="0.35em" text-anchor="middle" fill="#000000" stroke="#FFFFFF" stroke-width="2.6" paint-order="stroke fill" stroke-linejoin="round" stroke-linecap="round" font-family="&apos;Quicksand&apos;, &apos;Nunito&apos;, ui-rounded, &apos;Hiragino Maru Gothic ProN&apos;, &apos;Comfortaa&apos;, sans-serif" font-weight="700" font-size="41" letter-spacing="0.09em" transform="translate(452.4, 54.0) scale(0.94, 1) translate(-452.4, -54.0)">AFGHANISTAN 2010 &amp; 2012</text>
+      </g>
+    </svg>

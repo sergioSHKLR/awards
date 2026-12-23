@@ -1,0 +1,13 @@
+
+# Heavy MIL-DTL-11589 PDFs & regenerable pipeline outputs
+*.pdf
+01_raw_pdfs/
+02-raw-slash-sheets/
+02-raw-slash-sheets-unique/
+02_extracted_text/
+04_renamed_pdfs/
+out_catalog/
+out_126/
+
+*.tar.gz
+*.zip

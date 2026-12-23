@@ -1,0 +1,2003 @@
+{
+  "schema_version": 4,
+  "exported_at": "2026-12-21T12:46:48.551Z",
+  "qcSeedVersion": 2,
+  "source_registry_records": 150,
+  "canonical_awards": 150,
+  "audit": {
+    "award:DSM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:NDSM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:DSSM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:DFC": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:AmnM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:SM": {
+      "geometry": "BAD",
+      "colors": "BAD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:NMCM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:DMSM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:AM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:AAM (AF)": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:ARCOM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:AAM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:CGPUC": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:JMUA": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "GOOD"
+    },
+    "award:VUA": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "GOOD"
+    },
+    "award:MUC (AR)": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "GOOD"
+    },
+    "award:CGMUC": {
+      "geometry": "BAD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:ASUA": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "GOOD"
+    },
+    "award:CGUC": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:ACAM": {
+      "geometry": "GOOD",
+      "colors": "BAD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:APCAM": {
+      "geometry": "BAD",
+      "colors": "BAD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:WWIIVM": {
+      "geometry": "BAD",
+      "colors": "BAD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:AOM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:MHA": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:KSM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:AFEM": {
+      "geometry": "BAD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:NEM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:MCEM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:VSM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:SWASM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:KCM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:AFSM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:MOVSM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:AGCM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:MCGCM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:ARCAM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:NRM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:NRMSM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:SMCRM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:MCRM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:AFRMSM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD"
+    },
+    "award:AFTR": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:AFESR": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:ASR": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:AOSR": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:ANCOPDR": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:ASDR": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:NMOSR": {
+      "geometry": "BAD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:NASR": {
+      "geometry": "BAD",
+      "colors": "BAD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:NRSR": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:NCGR": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:MCRCR": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:MCDISR": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:MCSGR": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:CGSSR": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:CGSOSR": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:CGRDR": {
+      "geometry": "GOOD",
+      "colors": "BAD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:CGRSR": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:MOH": {
+      "geometry": "BAD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:AFC": {
+      "source": "GOOD",
+      "devices": "N/A",
+      "geometry": "GOOD",
+      "colors": "GOOD"
+    },
+    "award:NC": {
+      "source": "GOOD",
+      "devices": "N/A",
+      "geometry": "GOOD",
+      "colors": "GOOD"
+    },
+    "award:DSC": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:DDSM": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:SS": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:LOM": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:BSM": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:PH": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:MSM": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:JSCM": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:NCM": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:NAM": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:MUC (N)": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:NDSM-Def": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:ASM": {
+      "source": "GOOD",
+      "devices": "N/A",
+      "geometry": "BAD",
+      "colors": "BAD"
+    },
+    "award:ACM": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:ICM": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:GWOTEM": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:GWOTSM": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:HSM": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:JSAM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD"
+    },
+    "award:AFAM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD"
+    },
+    "award:CGAM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD"
+    },
+    "award:CGCA": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD"
+    },
+    "award:GLSM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD"
+    },
+    "award:SLSM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD"
+    },
+    "award:GUA": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD"
+    },
+    "award:MUA (AF)": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD"
+    },
+    "award:AFOCA": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD"
+    },
+    "award:CGBUC": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD"
+    },
+    "award:NOSM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD"
+    },
+    "award:ASCM": {
+      "geometry": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD",
+      "colors": "GOOD"
+    },
+    "award:AFGCM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD"
+    },
+    "award:NGCM": {
+      "geometry": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD",
+      "colors": "GOOD"
+    },
+    "award:CGRGCM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD"
+    },
+    "award:AFLSA": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD"
+    },
+    "award:AFOSR": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:AFSDR": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD"
+    },
+    "award:AFSAMR": {
+      "geometry": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD",
+      "colors": "GOOD"
+    },
+    "award:FMFR": {
+      "geometry": "BAD",
+      "colors": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD"
+    },
+    "award:CGASM": {
+      "geometry": "GOOD",
+      "colors": "BAD",
+      "devices": "N/A",
+      "source": "GOOD"
+    },
+    "award:AFDSM": {
+      "colors": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD",
+      "geometry": "GOOD"
+    },
+    "award:CGDSM": {
+      "colors": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD",
+      "geometry": "GOOD"
+    },
+    "award:CGCM": {
+      "colors": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD",
+      "geometry": "GOOD"
+    },
+    "award:AFCA": {
+      "geometry": "BAD",
+      "colors": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD"
+    },
+    "award:CAR": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD"
+    },
+    "award:POWM": {
+      "colors": "BAD",
+      "devices": "N/A",
+      "source": "GOOD",
+      "geometry": "BAD"
+    },
+    "award:EAMECAM": {
+      "geometry": "BAD",
+      "colors": "BAD",
+      "devices": "N/A",
+      "source": "GOOD"
+    },
+    "award:NDOSM": {
+      "colors": "GOOD",
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "devices": "N/A"
+    },
+    "award:AFOSR-ST": {
+      "colors": "BAD",
+      "geometry": "BAD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:KDSM": {
+      "colors": "GOOD",
+      "geometry": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:NRTR": {
+      "colors": "GOOD",
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "devices": "N/A"
+    },
+    "award:AFNCOA": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:MCCIR": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:AFCM": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "GOOD"
+    },
+    "award:NRSSR": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:AFRM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:CGM": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:NPUC": {
+      "geometry": "BAD",
+      "colors": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD"
+    },
+    "award:NEPSR": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD"
+    },
+    "award:NERMR": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "source": "GOOD",
+      "devices": "N/A"
+    },
+    "award:CGC": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:APUC": {
+      "source": "GOOD",
+      "devices": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD"
+    },
+    "award:NUC": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:ADSM": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:CRM": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:AFBMTHG": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:NBMTHG": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:CGBTHG": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:SSDR": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:CGOSR": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:ARR": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:CGRMR": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:CGPMR": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:IRCM": {
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A",
+      "source": "GOOD"
+    },
+    "award:NPMR": {
+      "source": "GOOD",
+      "devices": "N/A",
+      "geometry": "GOOD",
+      "colors": "GOOD"
+    },
+    "award:NRMR": {
+      "source": "GOOD",
+      "devices": "N/A",
+      "geometry": "GOOD",
+      "colors": "GOOD"
+    },
+    "award:NATSR": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:RVNGC": {
+      "source": "GOOD",
+      "geometry": "BAD",
+      "colors": "BAD",
+      "devices": "GOOD"
+    },
+    "award:RVNCAM": {
+      "source": "GOOD",
+      "devices": "GOOD",
+      "colors": "GOOD",
+      "geometry": "GOOD"
+    },
+    "award:KPUC": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "GOOD"
+    },
+    "award:UNKSM": {
+      "source": "GOOD",
+      "devices": "N/A",
+      "geometry": "GOOD",
+      "colors": "GOOD"
+    },
+    "award:RVNCM": {
+      "source": "GOOD",
+      "devices": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD"
+    },
+    "award:KLMSA": {
+      "source": "GOOD",
+      "devices": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD"
+    },
+    "award:NATO": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "BAD",
+      "devices": "N/A"
+    },
+    "award:MFO": {
+      "source": "GOOD",
+      "geometry": "GOOD",
+      "colors": "GOOD",
+      "devices": "N/A"
+    },
+    "award:KLMK": {
+      "source": "GOOD",
+      "geometry": "BAD",
+      "colors": "GOOD"
+    }
+  },
+  "patterns": {},
+  "patternReviewed": {},
+  "ribbonClassifications": {
+    "MOH": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AFC": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NC": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "DSC": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "DDSM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AFDSM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "DSM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NDSM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "SS": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "DSSM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "DFC": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AmnM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "SM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NMCM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "CGM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "DMSM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AAM (AF)": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AFCM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "ARCOM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "JSAM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AFAM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AAM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NAM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "CGAM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "GLSM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "SLSM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "POWM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "CGPUC": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "JMUA": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": true
+    },
+    "VUA": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": true
+    },
+    "GUA": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "MUC (AR)": {
+      "symmetry": "symmetric",
+      "orientation": "horizontal",
+      "framed": true
+    },
+    "CGMUC": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "ASUA": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": true
+    },
+    "CGUC": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "ACAM": {
+      "symmetry": "asymmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "APCAM": {
+      "symmetry": "asymmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "WWIIVM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AOM": {
+      "symmetry": "asymmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "MHA": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "KSM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "ASM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AFEM": {
+      "symmetry": "asymmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NEM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "MCEM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "VSM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "SWASM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "KCM": {
+      "symmetry": "asymmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "ACM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "ICM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "GWOTEM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "KDSM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AFSM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "MOVSM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NDOSM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "ASCM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AGCM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "MCGCM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "ARCAM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NRM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NRMSM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "SMCRM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "MCRM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AFRMSM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AFTR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AFESR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "ASR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AOSR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "ANCOPDR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "ASDR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "FMFR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NMOSR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NASR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NRSR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NRTR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NCGR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "MCRCR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "MCDISR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "MCSGR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "MCCIR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "CGSSR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "CGSOSR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "CGRDR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "CGRSR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AFCA": {
+      "symmetry": "asymmetric",
+      "orientation": "diagonal",
+      "framed": false
+    },
+    "CGDSM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "LOM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "BSM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "PH": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "MSM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "JSCM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NCM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "CGCM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "CGCA": {
+      "symmetry": "asymmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NPUC": {
+      "symmetry": "symmetric",
+      "orientation": "horizontal",
+      "framed": false
+    },
+    "MUA (AF)": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "MUC (N)": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AFOCA": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "CGBUC": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "EAMECAM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NOSM": {
+      "symmetry": "asymmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NDSM-Def": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "GWOTSM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "HSM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AFGCM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NGCM": {
+      "symmetry": "symmetric",
+      "orientation": "horizontal",
+      "framed": false
+    },
+    "CGRGCM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AFLSA": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AFOSR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AFOSR-ST": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AFSDR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AFSAMR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NRSSR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "CGASM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AFRM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "CAR": {
+      "symmetry": "asymmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AFNCOA": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NEPSR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NERMR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "APUC": {
+      "symmetry": "symmetric",
+      "orientation": "horizontal",
+      "framed": true
+    },
+    "AFPUC": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": true
+    },
+    "CGC": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NUC": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "ADSM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "IRCM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "CRM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "AFBMTHG": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NBMTHG": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "CGBTHG": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "SSDR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "CGOSR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "ARR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NPMR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "CGRMR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "CGPMR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NRMR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "MFO": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NATO": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "UNM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "KLMK": {
+      "symmetry": "symmetric",
+      "orientation": "other",
+      "framed": false
+    },
+    "KLMSA": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "KPUC": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": true
+    },
+    "RVNCAM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": true
+    },
+    "RVNGC": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": true
+    },
+    "UNKSM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "RVNCM": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NATSR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "NE": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "CGE": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    },
+    "ARCOTR": {
+      "symmetry": "symmetric",
+      "orientation": "vertical",
+      "framed": false
+    }
+  },
+  "paletteOverrides": {},
+  "mappings": {
+    "MOH": "MIL-DTL-11589/83",
+    "AFC": "MIL-DTL-11589/2",
+    "NC": "MIL-DTL-11589/101",
+    "DSC": "MIL-DTL-11589/50",
+    "CGC": "MIL-DTL-11589/641",
+    "DDSM": "MIL-DTL-11589/182",
+    "AFDSM": "MIL-DTL-11589/51",
+    "DSM": "MIL-DTL-11589/52",
+    "NDSM": "MIL-DTL-11589/102",
+    "CGDSM": "MIL-DTL-11589/28",
+    "SS": "MIL-DTL-11589/136",
+    "DSSM": "MIL-DTL-11589/220",
+    "LOM": "MIL-DTL-11589/80",
+    "DFC": "MIL-DTL-11589/47",
+    "AmnM": "MIL-DTL-11589/6",
+    "SM": "MIL-DTL-11589/137",
+    "NMCM": "MIL-DTL-11589/106",
+    "CGM": "MIL-DTL-11589/32",
+    "BSM": "MIL-DTL-11589/18",
+    "PH": "MIL-DTL-11589/126",
+    "DMSM": "MIL-DTL-11589/234",
+    "MSM": "MIL-DTL-11589/172",
+    "AM": "MIL-DTL-11589/7",
+    "AAM (AF)": "MIL-DTL-11589/333",
+    "JSCM": "MIL-DTL-11589/77",
+    "AFCM": "MIL-DTL-11589/1",
+    "ARCOM": "MIL-DTL-11589/37",
+    "NCM": "MIL-DTL-11589/100",
+    "CGCM": "MIL-DTL-11589/27",
+    "JSAM": "MIL-DTL-11589/293",
+    "AFAM": "MIL-DTL-11589/274",
+    "AAM": "MIL-DTL-11589/280",
+    "NAM": "MIL-DTL-11589/133",
+    "CGAM": "MIL-DTL-11589/134",
+    "AFCA": "MIL-DTL-11589/617",
+    "CGCA": "MIL-DTL-11589/625",
+    "CAR": "MIL-DTL-11589/171",
+    "GLSM": "MIL-DTL-11589/66",
+    "SLSM": "MIL-DTL-11589/135",
+    "POWM": "MIL-DTL-11589/319",
+    "NPUC": "MIL-DTL-11589/125",
+    "CGPUC": "MIL-DTL-11589/607",
+    "APUC": "MIL-DTL-11589/54",
+    "JMUA": "MIL-DTL-11589/289",
+    "VUA": "MIL-DTL-11589/155",
+    "NUC": "MIL-DTL-11589/107",
+    "GUA": "MIL-DTL-11589/582",
+    "MUA (AF)": "MIL-DTL-11589/581",
+    "MUC (AR)": "MIL-DTL-11589/92",
+    "MUC (N)": "MIL-DTL-11589/167",
+    "CGMUC": "MIL-DTL-11589/205",
+    "ASUA": "MIL-DTL-11589/304",
+    "AFOCA": "MIL-DTL-11589/4",
+    "CGUC": "MIL-DTL-11589/145",
+    "CGBUC": "MIL-DTL-11589/350",
+    "ADSM": "MIL-DTL-11589/10",
+    "ACAM": "MIL-DTL-11589/9",
+    "APCAM": "MIL-DTL-11589/17",
+    "EAMECAM": "MIL-DTL-11589/57",
+    "WWIIVM": "MIL-DTL-11589/149",
+    "AOM": "MIL-DTL-11589/112",
+    "NOSM": "MIL-DTL-11589/379",
+    "MHA": "MIL-DTL-11589/85",
+    "NDSM-Def": "MIL-DTL-11589/97",
+    "KSM": "MIL-DTL-11589/78",
+    "ASM": "MIL-DTL-11589/11",
+    "AFEM": "MIL-DTL-11589/12",
+    "NEM": "MIL-DTL-11589/103",
+    "MCEM": "MIL-DTL-11589/81",
+    "VSM": "MIL-DTL-11589/151",
+    "SWASM": "MIL-DTL-11589/356",
+    "KCM": "MIL-DTL-11589/532",
+    "ACM": "MIL-DTL-11589/593",
+    "ICM": "MIL-DTL-11589/594",
+    "IRCM": "MIL-DTL-11589/674",
+    "GWOTEM": "MIL-DTL-11589/579",
+    "GWOTSM": "MIL-DTL-11589/580",
+    "KDSM": "MIL-DTL-11589/585",
+    "AFSM": "MIL-DTL-11589/467",
+    "HSM": "MIL-DTL-11589/233",
+    "MOVSM": "MIL-DTL-11589/374",
+    "NDOSM": "MIL-DTL-11589/660",
+    "ASCM": "MIL-DTL-11589/577",
+    "AFGCM": "MIL-DTL-11589/67",
+    "AGCM": "MIL-DTL-11589/68",
+    "MCGCM": "MIL-DTL-11589/69",
+    "NGCM": "MIL-DTL-11589/70",
+    "CGRGCM": "MIL-DTL-11589/91",
+    "AFRM": "MIL-DTL-11589/13",
+    "ARCAM": "MIL-DTL-11589/196",
+    "NRM": "MIL-DTL-11589/98",
+    "NRMSM": "MIL-DTL-11589/99",
+    "SMCRM": "MIL-DTL-11589/113",
+    "MCRM": "MIL-DTL-11589/82",
+    "AFRMSM": "MIL-DTL-11589/8",
+    "AFLSA": "MIL-DTL-11589/3",
+    "CRM": "MIL-DTL-11589/34",
+    "AFTR": "MIL-DTL-11589/275",
+    "AFBMTHG": "MIL-DTL-11589/221",
+    "AFOSR": "MIL-DTL-11589/277",
+    "AFOSR-ST": "MIL-DTL-11589/278",
+    "AFESR": "MIL-DTL-11589/586",
+    "AFSDR": "MIL-DTL-11589/661",
+    "AFNCOA": "MIL-DTL-11589/109",
+    "AFSAMR": "MIL-DTL-11589/5",
+    "ASR": "MIL-DTL-11589/281",
+    "AOSR": "MIL-DTL-11589/282",
+    "ANCOPDR": "MIL-DTL-11589/283",
+    "ASDR": "MIL-DTL-11589/603",
+    "SSDR": "MIL-DTL-11589/273",
+    "FMFR": "MIL-DTL-11589/294",
+    "NMOSR": "MIL-DTL-11589/324",
+    "CGOSR": "MIL-DTL-11589/626",
+    "NASR": "MIL-DTL-11589/318",
+    "NRSSR": "MIL-DTL-11589/327",
+    "ARR": "MIL-DTL-11589/723",
+    "NRSR": "MIL-DTL-11589/343",
+    "NRTR": "MIL-DTL-11589/509",
+    "NATSR": "MIL-DTL-11589/509",
+    "NBMTHG": "MIL-DTL-11589/663",
+    "CGBTHG": "MIL-DTL-11589/301",
+    "NCGR": "MIL-DTL-11589/589",
+    "NPMR": "MIL-DTL-11589/104",
+    "NEPSR": "MIL-DTL-11589/104",
+    "NRMR": "MIL-DTL-11589/105",
+    "NERMR": "MIL-DTL-11589/105",
+    "CGRMR": "MIL-DTL-11589/30",
+    "CGPMR": "MIL-DTL-11589/29",
+    "MCRCR": "MIL-DTL-11589/395",
+    "MCDISR": "MIL-DTL-11589/498",
+    "MCSGR": "MIL-DTL-11589/499",
+    "MCCIR": "MIL-DTL-11589/658",
+    "CGSSR": "MIL-DTL-11589/299",
+    "CGASM": "MIL-DTL-11589/232",
+    "CGSOSR": "MIL-DTL-11589/330",
+    "CGRDR": "MIL-DTL-11589/300",
+    "CGRSR": "MIL-DTL-11589/474",
+    "RVNGC": "MIL-DTL-11589/173",
+    "RVNCAM": "MIL-DTL-11589/181",
+    "KPUC": "MIL-DTL-11589/127",
+    "UNKSM": "MIL-DTL-11589/146",
+    "RVNCM": "MIL-DTL-11589/158",
+    "KLMSA": "MIL-DTL-11589/365",
+    "KLMK": "MIL-DTL-11589/466",
+    "NATO": "MIL-DTL-11589/613",
+    "MFO": "MIL-DTL-11589/334",
+    "NE": "MIL-DTL-11589/227",
+    "CGE": "MIL-DTL-11589/355",
+    "ARCOTR": "MIL-DTL-11589/295"
+  },
+  "ribbonGroups": [
+    {
+      "heading": "Cross",
+      "awards": [
+        "AFC",
+        "NC",
+        "DSC",
+        "CGC"
+      ]
+    },
+    {
+      "heading": "Distinguished Service",
+      "awards": [
+        "DDSM",
+        "AFDSM",
+        "DSM",
+        "NDSM",
+        "CGDSM"
+      ]
+    },
+    {
+      "heading": "Soldier's Medal",
+      "awards": [
+        "AmnM",
+        "SM",
+        "NMCM",
+        "CGM"
+      ]
+    },
+    {
+      "heading": "Meritorious Service",
+      "awards": [
+        "DMSM",
+        "MSM"
+      ]
+    },
+    {
+      "heading": "Commendation",
+      "awards": [
+        "JSCM",
+        "AFCM",
+        "ARCOM",
+        "NCM",
+        "CGCM"
+      ]
+    },
+    {
+      "heading": "Achievement",
+      "awards": [
+        "JSAM",
+        "AFAM",
+        "AAM",
+        "NAM",
+        "CGAM"
+      ]
+    },
+    {
+      "heading": "Combat Action",
+      "awards": [
+        "AFCA",
+        "CGCA",
+        "CAR"
+      ]
+    },
+    {
+      "heading": "Lifesaving Medal",
+      "awards": [
+        "GLSM",
+        "SLSM"
+      ]
+    },
+    {
+      "heading": "Presidential Unit Citation",
+      "awards": [
+        "NPUC",
+        "CGPUC",
+        "APUC"
+      ]
+    },
+    {
+      "heading": "Meritorious Unit",
+      "awards": [
+        "MUA (AF)",
+        "MUC (AR)",
+        "MUC (N)",
+        "CGMUC"
+      ]
+    },
+    {
+      "heading": "\"E\" Ribbon",
+      "awards": [
+        "NE",
+        "CGE"
+      ]
+    },
+    {
+      "heading": "Occupation",
+      "awards": [
+        "AOM",
+        "NOSM"
+      ]
+    },
+    {
+      "heading": "Expeditionary Medal",
+      "awards": [
+        "NEM",
+        "MCEM"
+      ]
+    },
+    {
+      "heading": "Global War on Terrorism",
+      "awards": [
+        "GWOTEM",
+        "GWOTSM"
+      ]
+    },
+    {
+      "heading": "Good Conduct",
+      "awards": [
+        "AFGCM",
+        "AGCM",
+        "MCGCM",
+        "NGCM",
+        "CGRGCM"
+      ]
+    },
+    {
+      "heading": "Overseas",
+      "awards": [
+        "AFOSR",
+        "AFOSR-ST",
+        "AOSR",
+        "NMOSR",
+        "CGOSR"
+      ]
+    },
+    {
+      "heading": "Training",
+      "awards": [
+        "AFTR",
+        "NRTR",
+        "ARCOTR",
+        "AFBMTHG",
+        "NATSR",
+        "NBMTHG",
+        "CGBTHG"
+      ]
+    },
+    {
+      "heading": "Professional Development",
+      "awards": [
+        "AFNCOA",
+        "ANCOPDR"
+      ]
+    },
+    {
+      "heading": "Marksmanship",
+      "awards": [
+        "AFSAMR",
+        "NPMR",
+        "NEPSR",
+        "NRMR",
+        "NERMR",
+        "CGRMR",
+        "CGPMR"
+      ]
+    },
+    {
+      "heading": "Sea Service",
+      "awards": [
+        "ASDR",
+        "NRSSR",
+        "CGSSR",
+        "SSDR"
+      ]
+    },
+    {
+      "heading": "Arctic Service",
+      "awards": [
+        "NASR",
+        "CGASM"
+      ]
+    },
+    {
+      "heading": "Recruiting",
+      "awards": [
+        "NRSR",
+        "MCRCR",
+        "CGRSR",
+        "ARR"
+      ]
+    },
+    {
+      "heading": "Foreign",
+      "awards": [
+        "RVNGC",
+        "RVNCAM",
+        "KPUC",
+        "UNKSM",
+        "RVNCM",
+        "KLMSA",
+        "KLMK",
+        "UNM",
+        "NATO",
+        "MFO"
+      ]
+    }
+  ]
+}
